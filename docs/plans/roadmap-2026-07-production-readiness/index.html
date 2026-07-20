@@ -1,0 +1,1630 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="CLI-first, Odoo-aware control plane for self-hosted Odoo on Docker Compose">
+      
+      
+      
+        <link rel="canonical" href="https://odooctl.github.io/docs/plans/roadmap-2026-07-production-readiness/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/favicon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Production Readiness Roadmap — from feature-complete alpha to 1.0 GA - odooctl</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Geist:300,300i,400,400i,700,700i%7CGeist+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Geist";--md-code-font:"Geist Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/vercel.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#production-readiness-roadmap-from-feature-complete-alpha-to-10-ga" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="https://odooctl.github.io/" title="odooctl" class="md-header__button md-logo" aria-label="odooctl" data-md-component="logo">
+      
+  <img src="../../assets/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            odooctl
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Production Readiness Roadmap — from feature-complete alpha to 1.0 GA
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/odooctl/odooctl" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    odooctl/odooctl
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="https://odooctl.github.io/" title="odooctl" class="md-nav__button md-logo" aria-label="odooctl" data-md-component="logo">
+      
+  <img src="../../assets/logo.svg" alt="logo">
+
+    </a>
+    odooctl
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/odooctl/odooctl" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    odooctl/odooctl
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../execution-modes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Execution modes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Operations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backup-restore/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backup & restore
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../staging-clone/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Staging clones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rollback/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rollback
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../environments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Environments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../doctor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Doctor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../disaster-recovery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Disaster recovery
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../odoo-versions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Odoo versions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration & upgrades
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Platform
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Platform
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../web-ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web UI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runner-architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runner architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../domains-ssl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domains & SSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../catalog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catalog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Security
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security notes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rbac/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RBAC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Project
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CONTRIBUTING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CODE_OF_CONDUCT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Code of conduct
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SECURITY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security policy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#0-ground-truth-as-of-2026-07-19-verified-on-this-machine-head-ee52ff4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0. Ground truth as of 2026-07-19 (verified on this machine, HEAD ee52ff4)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-definition-of-100-production-ready" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Definition of "100% production ready"
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-phases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Phases
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Phases">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#phase-0-ci-honest-signals-small-do-first" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 0 — CI + honest signals (small, do first)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-1-security-hardening-p1-findings-all-confirmed-live" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 1 — Security hardening (P1 findings; all confirmed live)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-2-safety-correctness-polish-p2p3-findings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 2 — Safety &amp; correctness polish (P2/P3 findings)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-3-real-odoo-integration-harness-uses-this-machines-resources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 3 — Real-Odoo integration harness (uses this machine's resources)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-4-product-ux-polish-parallel-with-phase-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 4 — Product &amp; UX polish (parallel with Phase 3)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-5-open-source-launch-release-engineering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 5 — Open-source launch &amp; release engineering
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-6-ga-gate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 6 — GA gate
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-sequencing-effort-snapshot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Sequencing &amp; effort snapshot
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="production-readiness-roadmap-from-feature-complete-alpha-to-10-ga">Production Readiness Roadmap — from feature-complete alpha to 1.0 GA<a class="headerlink" href="#production-readiness-roadmap-from-feature-complete-alpha-to-10-ga" title="Permanent link">&para;</a></h1>
+<p>Date: 2026-07-19
+Status: PROPOSED
+Supersedes: <code>experiments/2026-05-31-kanban-scan-suite/report-4-opus-next-steps-synthesis.md</code> (as the working backlog; the report remains the audit record)</p>
+<h2 id="0-ground-truth-as-of-2026-07-19-verified-on-this-machine-head-ee52ff4">0. Ground truth as of 2026-07-19 (verified on this machine, HEAD <code>ee52ff4</code>)<a class="headerlink" href="#0-ground-truth-as-of-2026-07-19-verified-on-this-machine-head-ee52ff4" title="Permanent link">&para;</a></h2>
+<p>Before planning, the audit record was re-verified against the current tree:</p>
+<table>
+<thead>
+<tr>
+<th>Claim from the May 31 audits</th>
+<th>Verified status today</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C1: <code>--project</code>/<code>--project-dir</code> not propagated; 14 tests failing</td>
+<td><strong>Does not reproduce.</strong> Full suite: <strong>723 passed, 0 failed</strong>. Functional check: <code>--project-dir ../proj validate</code> resolves the sibling config correctly under <code>CliRunner</code>. Likely environment-dependent in the audit run (exported <code>ODOOCTL_*</code> vars / stale registry). The regression matrix is still worth adding (P0.3 below) because <code>main.py:55</code> still uses <code>click.get_current_context()</code> implicitly.</td>
+</tr>
+<tr>
+<td>C2: <code>runner --once</code> exits 0 on failed operations</td>
+<td><strong>Confirmed still present.</strong> <code>RunnerWorker.run_loop(once=True)</code> (<code>odooctl/runner/worker.py:221-233</code>) returns <code>None</code> regardless of outcome; <code>commands/runner.py</code> never inspects it.</td>
+</tr>
+<tr>
+<td>C3/F1: <code>sh -lc</code> command-injection sinks</td>
+<td><strong>Confirmed still present</strong>: <code>odooctl/adapters/filestore.py:99</code>, <code>filestore.py:113</code>, <code>odooctl/adapters/db.py:124</code>.</td>
+</tr>
+<tr>
+<td>C4/F2: literal <code>== "production"</code> guards instead of <code>is_protected()</code></td>
+<td><strong>Confirmed still present</strong> at <code>odooctl/odoo/db_swap.py:52</code>, <code>commands/env.py:124</code>, <code>commands/env.py:286</code>, <code>services/clone.py:41</code>, <code>services/deploy.py:72</code>, <code>services/deploy.py:103</code> (config.py:173/237 and branch.py:58 are definitional, not guards).</td>
+</tr>
+<tr>
+<td>Suite size / maturity</td>
+<td>723 tests (~11.7k LOC of tests vs ~9.9k LOC of source), no stubs/TODOs anywhere. Feature-complete alpha.</td>
+</tr>
+</tbody>
+</table>
+<p>Launch-infrastructure gaps found during verification:</p>
+<ul>
+<li><strong>No CI</strong>: <code>.github/workflows/</code> contains only the example deploy workflow — nothing runs pytest/ruff/build on push or PR.</li>
+<li><strong>Repo is private</strong> (<code>github.com/Rami-0/odooctl</code> returns 404 unauthenticated) — the "open source" part has not happened yet.</li>
+<li><strong>PyPI name <code>odooctl</code> is unclaimed</strong> (404 on pypi.org) — claim it early.</li>
+<li><strong><code>SECURITY.md</code> contact is still the <code>&lt;MAINTAINER_SECURITY_EMAIL&gt;</code> placeholder.</strong></li>
+<li><strong>README is stale</strong>: says "Status: M5" while the tree is at M15 (API, runner, web UI, domains, DR, migration all exist but are not mentioned).</li>
+</ul>
+<h2 id="1-definition-of-100-production-ready">1. Definition of "100% production ready"<a class="headerlink" href="#1-definition-of-100-production-ready" title="Permanent link">&para;</a></h2>
+<p>1.0 GA is declared when all of the following hold:</p>
+<ol>
+<li><strong>Green, enforced CI</strong> — lint + full unit suite on Python 3.11/3.12/3.13, on every PR, with a coverage floor.</li>
+<li><strong>Zero open HIGH/MEDIUM audit findings</strong> — every P1/P2 item from reports 1–4 fixed or explicitly risk-accepted in <code>SECURITY.md</code>.</li>
+<li><strong>Proven against real Odoo</strong> — an opt-in Docker integration suite passes the full operator lifecycle on Odoo 17, 18, and 19, on this machine and in CI (nightly).</li>
+<li><strong>CLI/API/runner parity</strong> — every operation the UI can enqueue succeeds through the runner exactly as it does through the CLI, and the runner reports failure honestly.</li>
+<li><strong>A 10-minute first-run experience</strong> — a newcomer or an existing self-hoster gets from <code>pipx install odooctl</code> to a working, sanitized staging clone in under 10 minutes following only the docs.</li>
+<li><strong>Published and governed</strong> — public repo, PyPI releases via trusted publishing, semver + changelog discipline, issue templates, filled-in security policy.</li>
+</ol>
+<h2 id="2-phases">2. Phases<a class="headerlink" href="#2-phases" title="Permanent link">&para;</a></h2>
+<p>Ordering rationale: make quality <em>visible</em> first (CI), then make the tool <em>safe</em> (security), then make claims <em>provable</em> (integration), then make it <em>lovable</em> (UX), then <em>launch</em>. Phases 3 and 4 can run in parallel.</p>
+<hr />
+<h3 id="phase-0-ci-honest-signals-small-do-first">Phase 0 — CI + honest signals (small, do first)<a class="headerlink" href="#phase-0-ci-honest-signals-small-do-first" title="Permanent link">&para;</a></h3>
+<p>Everything later depends on a trustworthy red/green signal.</p>
+<ul>
+<li><strong>0.1 CI workflow</strong> (<code>.github/workflows/ci.yml</code>): ruff check, pytest (3.11/3.12/3.13 matrix), <code>python -m build</code>, wheel smoke-install (<code>odooctl --version</code>). Add <code>pytest-cov</code> with an initial floor (~85%) and ratchet up.</li>
+<li><strong>0.2 Fix C2 — runner exit code</strong>: <code>run_loop(once=True)</code> returns whether the processed op succeeded; <code>odooctl runner --once</code> exits non-zero on a failed op. Add a <code>--fail-fast</code> option for loop mode. Unit tests for both.</li>
+<li><strong>0.3 <code>--project</code>/<code>--project-dir</code> regression matrix</strong>: parametrized test crossing every destructive command × selector flags × (cwd has config / cwd empty / registry set). Refactor <code>_context_config</code> (<code>main.py:55</code>) to thread <code>typer.Context</code> explicitly instead of <code>click.get_current_context()</code> — this closes C1 structurally, whatever caused the audit-run failures.</li>
+<li><strong>0.4 Root-cause the API/runner enqueued-backup failure</strong> from report 3 (failed on both Odoo 18 and 19 while the CLI path passed). Reproduce with a disposable stack on this machine; fix; add to the integration suite (Phase 3).</li>
+<li><strong>0.5 Environment hygiene for tests</strong>: fixtures that isolate <code>HOME</code>, <code>ODOOCTL_*</code> env vars, and the global registry, so the suite result cannot depend on the operator's shell (the most likely cause of the audit-run RED).</li>
+</ul>
+<p>Exit criteria: CI required on PRs; runner failure = non-zero exit; regression matrix green.</p>
+<hr />
+<h3 id="phase-1-security-hardening-p1-findings-all-confirmed-live">Phase 1 — Security hardening (P1 findings; all confirmed live)<a class="headerlink" href="#phase-1-security-hardening-p1-findings-all-confirmed-live" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>1.1 Remove the <code>sh -lc</code> sinks</strong> (C3/F1). Config-boundary validators first (charset/length for env names, db names, volume names, hostnames — Pydantic validators in <code>config.py</code>), then replace the three shell-string sinks with list-argv sequences or Python-side archive handling:</li>
+<li><code>adapters/filestore.py:99</code> (<code>rm -rf</code> composition), <code>filestore.py:113</code> (<code>cp -a</code> composition), <code>adapters/db.py:124</code> (dump/restore script).</li>
+<li><strong>1.2 <code>is_protected()</code> everywhere</strong> (C4/F2). Replace the six literal <code>"production"</code> guards listed in §0; add a test asserting no <code>== "production"</code> guard exists outside <code>config.py</code> (grep-based guard test, same pattern as <code>runner_contract</code>).</li>
+<li><strong>1.3 Verify-before-destroy + rollback</strong> (L1/F3/F4): <code>run_restore</code>/<code>swap_temp_database</code> restore into a temp DB, verify, then swap (mirror <code>restore_to_env</code>); failed protected-env deploy triggers restore of its own pre-deploy backup; <code>ALLOW_CONNECTIONS false</code> on retired DBs.</li>
+<li><strong>1.4 Secrets off argv and out of errors</strong> (L2/F5): DB password via env/<code>.pgpass</code> only; redact <code>CommandError</code> args before persist/stream; single shared redactor (also resolves F17).</li>
+<li><strong>1.5 Traefik <code>Host()</code> rule built from validated hostname</strong> (F8) — falls out of 1.1's validators.</li>
+<li><strong>1.6 Decide and document the <code>odooctl.yml</code> trust model</strong> — the audits' biggest severity multiplier. Proposed stance for v1: <em>the config file is trusted; anyone who can write it is an operator.</em> Document in <code>docs/security.md</code> + threat model section; validators from 1.1 still apply as defense in depth.</li>
+</ul>
+<p>Exit criteria: reports 1 &amp; 2 HIGH findings all closed with tests; a re-scan (fresh adversarial review) finds no new HIGHs.</p>
+<hr />
+<h3 id="phase-2-safety-correctness-polish-p2p3-findings">Phase 2 — Safety &amp; correctness polish (P2/P3 findings)<a class="headerlink" href="#phase-2-safety-correctness-polish-p2p3-findings" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>2.1 Typed confirmation / <code>--yes</code> on <code>restore</code> and <code>rollback --mode full</code></strong> (F11); <code>--dry-run</code> on all destructive commands (F23).</li>
+<li><strong>2.2 Sanitization completeness</strong> (F7): freeze <code>web.base.url</code>, cover <code>payment_acquirer</code> legacy table, OAuth providers, SMS gateways, and <strong>Odoo 19 <code>auth_passkey</code> credentials</strong>; keep crons disabled under <code>minimal</code>.</li>
+<li><strong>2.3 RBAC tightening</strong> (C5/F6): <code>Action.CANCEL</code> as a write action; project scoping on reads/cancels (org_id enforcement stays post-v1, documented).</li>
+<li><strong>2.4 Path containment</strong> (F10/F19/F20): registry paths, backup ids, migration report paths, <code>import --output</code> resolved and contained under expected roots.</li>
+<li><strong>2.5 Token/audit hardening</strong> (F12/F13/F24): capability TTL → 300s + nonce purge; HMAC-keyed audit chain head; key-strength floor for <code>ODOOCTL_API_KEY</code>/<code>ODOOCTL_RUNNER_KEY</code>.</li>
+<li><strong>2.6 Healthcheck strictness</strong> (F15): require 2xx, don't follow redirects.</li>
+<li><strong>2.7 Docs drift sweep</strong> (F21/F22): <code>token mint</code> env-var docs, <code>serve</code> host guidance, runner-supported operation kinds table, plus the maintainer follow-ups already logged in <code>docs/plans/progress.md</code> (events <code>max_polls</code> clamp, <code>index.html</code> caching, <code>DomainService.attach</code> defaults, <code>temp_db != target_db</code> guard).</li>
+</ul>
+<p>Exit criteria: zero open MEDIUMs; progress.md follow-up list empty or explicitly deferred with rationale.</p>
+<hr />
+<h3 id="phase-3-real-odoo-integration-harness-uses-this-machines-resources">Phase 3 — Real-Odoo integration harness (uses this machine's resources)<a class="headerlink" href="#phase-3-real-odoo-integration-harness-uses-this-machines-resources" title="Permanent link">&para;</a></h3>
+<p>The single biggest credibility gap: all 723 tests are unit tests with fakes. Report 3 proved the value of dynamic testing (it found C2).</p>
+<ul>
+<li><strong>3.1 Integration suite</strong> under <code>tests/integration/</code> (marker <code>integration</code>+<code>docker</code>, excluded by default, run with <code>pytest -m integration</code>): spins up disposable Compose stacks from the official <code>odoo:17</code>/<code>odoo:18</code>/<code>odoo:19</code> + <code>postgres:16</code> images into throwaway dirs/volumes; tears down completely.</li>
+<li><strong>3.2 Lifecycle scenarios per version</strong>: <code>init → validate → doctor → deploy → backup --verify → clone --sanitize (assert sanitization SQL effects) → update-modules → restore --to → promote → rollback (code &amp; full) → env destroy</code>; plus <code>import</code> against a pre-built "foreign" compose project; plus <strong>API/runner parity</strong>: enqueue each supported kind via the API, run <code>runner --once</code>, assert success <em>and</em> exit codes (locks in 0.2/0.4).</li>
+<li><strong>3.3 Resource budget for this host</strong> (4 cores / 7.2 GB RAM / 334 GB free): one Odoo stack at a time, sequential version matrix (~15–25 min total); prune volumes/images between versions. Existing stopped containers on the box (<code>community-sh-*</code>, <code>odoo19-community-staging-*</code>) must not be touched — the harness uses unique compose project names and asserts it only ever removes resources it created.</li>
+<li><strong>3.4 Nightly job on this machine</strong> (cron or CI self-hosted fallback): full integration matrix + result file committed to <code>docs/operations/integration-status.md</code> style log, so "works on 17/18/19" is a continuously renewed claim, not a one-time experiment.</li>
+<li><strong>3.5 Version-support policy doc</strong>: which Odoo versions are supported, how new majors get added (rerun matrix + sanitization review — e.g. the <code>auth_passkey</code> lesson from Odoo 19).</li>
+</ul>
+<p>Exit criteria: matrix green on 17/18/19 twice in a row; enqueued-backup bug (0.4) covered by a regression scenario.</p>
+<hr />
+<h3 id="phase-4-product-ux-polish-parallel-with-phase-3">Phase 4 — Product &amp; UX polish (parallel with Phase 3)<a class="headerlink" href="#phase-4-product-ux-polish-parallel-with-phase-3" title="Permanent link">&para;</a></h3>
+<p>"An amazing environment to manage Odoo" — the code is there; the experience needs finishing.</p>
+<ul>
+<li><strong>4.1 README rewrite</strong>: pitch the real product (Odoo.sh-style control plane for self-hosters), feature overview incl. web UI/API/import/migration, screenshots of the SPA, quickstart for both personas (newcomer via <code>setup</code>, existing self-hoster via <code>import</code>), comparison table (odoo.sh / doodba / plain compose). The current "Status: M5" text undersells the tree by ten milestones.</li>
+<li><strong>4.2 Docs site</strong>: MkDocs Material from the existing <code>docs/</code> (they're extensive already), deployed via GitHub Pages workflow. Task-oriented landing: "Adopt an existing deployment in 10 minutes", "Create staging you can trust", "Upgrade rehearsal".</li>
+<li><strong>4.3 CLI polish</strong>: shell completion enabled (<code>add_completion=False</code> today), <code>--json</code> on remaining read commands, consistent Rich tables/error rendering, de-overload <code>-p</code> (F23), actionable error messages for the top 10 failure modes (missing docker, missing pg_dump → suggest docker execution mode, bad compose path…).</li>
+<li><strong>4.4 Web UI pass</strong>: keep the no-build vanilla SPA (it's a feature for auditability); polish: empty states, operation progress UX, the M15 follow-up (hide Migrate action for operators on protected envs), mobile-usable layout, favicon/name. Screenshot set for README/docs.</li>
+<li><strong>4.5 First-run measurement</strong>: script the two personas' paths end-to-end on a clean VM/container; fix every papercut until each is &lt; 10 min. This becomes a doc <em>and</em> an integration test.</li>
+</ul>
+<p>Exit criteria: a stranger can succeed from README alone; screenshots/docs published.</p>
+<hr />
+<h3 id="phase-5-open-source-launch-release-engineering">Phase 5 — Open-source launch &amp; release engineering<a class="headerlink" href="#phase-5-open-source-launch-release-engineering" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>5.1 Governance files</strong>: fill <code>SECURITY.md</code> contact, add issue/PR templates, <code>CODEOWNERS</code>, enable Dependabot (uv lock + Actions), branch protection requiring CI.</li>
+<li><strong>5.2 Release pipeline</strong>: tag-driven GitHub Actions release — build, integration smoke, publish to PyPI via <strong>trusted publishing</strong> (no long-lived token), GitHub Release with changelog section. Claim the <code>odooctl</code> PyPI name with the first alpha immediately (it is free today; names get squatted).</li>
+<li><strong>5.3 Versioning policy</strong>: 0.2.0 = post-hardening alpha (end of Phase 2), 0.9.x = public beta at launch (end of Phase 4), 1.0.0 = GA when §1 criteria all hold. Semver + <code>CHANGELOG.md</code> discipline; config-schema compatibility policy documented.</li>
+<li><strong>5.4 Go public</strong>: make the repo public after Phase 1 (security fixes) lands — publishing known command-injection sinks before fixing them is the wrong order. Prepare launch posts (Odoo community forum, r/odoo, Hacker News "Show HN") for the beta.</li>
+<li>Immediately after going public, enable branch protection on <code>master</code> (blocked on private repos without GitHub Pro — attempted 2026-07-19, HTTP 403): require PRs + CI checks (<code>lint</code>, <code>build</code>, <code>test (3.11/3.12/3.13)</code>), <code>enforce_admins</code>, no force pushes/deletions, required conversation resolution.</li>
+<li><strong>5.5 Adoption funnel</strong>: "good first issue" seeding, roadmap.md public (post-v1: SSH/multi-host runners, Nginx/Caddy adapters, PITR via WAL archiving, org-scoped multi-tenancy — currently modeled but unenforced).</li>
+</ul>
+<p>Exit criteria: v0.9.0 on PyPI from a public repo through the automated pipeline.</p>
+<hr />
+<h3 id="phase-6-ga-gate">Phase 6 — GA gate<a class="headerlink" href="#phase-6-ga-gate" title="Permanent link">&para;</a></h3>
+<p>Run the §1 checklist as a formal review: fresh adversarial security re-scan of the final tree, integration matrix green, first-run timing re-measured, docs audit. Fix or explicitly waive every finding, then tag 1.0.0.</p>
+<h2 id="3-sequencing-effort-snapshot">3. Sequencing &amp; effort snapshot<a class="headerlink" href="#3-sequencing-effort-snapshot" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Depends on</th>
+<th>Rough size</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 CI + honest signals</td>
+<td>—</td>
+<td>1–2 days</td>
+</tr>
+<tr>
+<td>1 Security hardening</td>
+<td>0</td>
+<td>3–5 days</td>
+</tr>
+<tr>
+<td>2 Safety polish</td>
+<td>1</td>
+<td>3–4 days</td>
+</tr>
+<tr>
+<td>3 Integration harness</td>
+<td>0 (0.4 feeds it)</td>
+<td>4–6 days, mostly machine time</td>
+</tr>
+<tr>
+<td>4 Product &amp; UX</td>
+<td>0</td>
+<td>4–6 days, parallel with 3</td>
+</tr>
+<tr>
+<td>5 Launch</td>
+<td>1 (public), 2–4 (beta)</td>
+<td>2–3 days</td>
+</tr>
+<tr>
+<td>6 GA gate</td>
+<td>all</td>
+<td>1–2 days</td>
+</tr>
+</tbody>
+</table>
+<p>Critical path: 0 → 1 → 2 → 5-beta → 6; Phases 3/4 overlap. Order of first three work items when execution starts: <strong>0.1 CI</strong>, <strong>0.2 runner exit code</strong>, <strong>1.1 shell-sink removal</strong>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "content.code.copy", "search.suggest"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>
