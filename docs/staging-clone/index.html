@@ -6,14 +6,14 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="CLI-first, Odoo-aware control plane for self-hosted Odoo on Docker Compose">
+        <meta name="description" content="CLI-first, Odoo-aware control plane for self-hosted Odoo on Compose and Kubernetes">
       
       
       
         <link rel="canonical" href="https://odooctl.github.io/docs/staging-clone/">
       
       
-        <link rel="prev" href="../backup-restore/">
+        <link rel="prev" href="../filestore-storage/">
       
       
         <link rel="next" href="../rollback/">
@@ -567,6 +567,62 @@
                 
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../pitr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PostgreSQL PITR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../filestore-storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Object-storage filestores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
     
   
   
@@ -628,6 +684,17 @@
       Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#native-neutralization-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Native neutralization policy
+      
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#built-in-sanitization-coverage" class="md-nav__link">
@@ -947,6 +1014,118 @@
     
   
     Runner architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kubernetes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kubernetes runtime
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gitops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitOps & PR environments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../progressive-deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Progressive deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-simulation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    k3d + Tilt simulation
   
 
     
@@ -1308,6 +1487,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#native-neutralization-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Native neutralization policy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#built-in-sanitization-coverage" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1339,19 +1529,49 @@
 
 
 <h1 id="staging-clone">Staging Clone<a class="headerlink" href="#staging-clone" title="Permanent link">&para;</a></h1>
-<p><code>odooctl clone production staging --sanitize</code> dumps production, restores into staging, copies filestore, applies built-in and project SQL sanitizers, updates configured modules, restarts Odoo, and checks the configured health path (default <code>/web/health</code>).</p>
+<p><code>odooctl clone production staging --sanitize</code> probes the configured Odoo
+runtime for its native <code>neutralize</code> command before changing data, restores
+production into a temporary database, runs native neutralization plus
+odooctl's extension checks, copies the filestore, swaps the verified database,
+updates configured modules, restarts Odoo, and checks the configured health
+path (default <code>/web/health</code>).</p>
 <p>Sanitization is enabled by default because staging must not send real emails, call live payment APIs, or trigger production webhooks.</p>
+<h2 id="native-neutralization-policy">Native neutralization policy<a class="headerlink" href="#native-neutralization-policy" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="nt">sanitization</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">native_neutralize</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">preferred</span><span class="w">  </span><span class="c1"># required | preferred | disabled</span>
+</code></pre></div>
+<ul>
+<li><code>required</code> refuses the clone when the Odoo image does not expose the native
+  command.</li>
+<li><code>preferred</code> uses the native command when available and falls back to the
+  odooctl extension pass only when the command is explicitly unsupported.</li>
+<li><code>disabled</code> runs only the odooctl extension pass.</li>
+</ul>
+<p>Connection, configuration, and execution errors are fatal under both
+<code>required</code> and <code>preferred</code>; they are never mistaken for an unsupported
+command. Odoo runs inside the configured Compose service so its installed
+modules and their <code>neutralize.sql</code> files participate. Database credentials are
+supplied through <code>PGPASSWORD</code>, never process arguments.</p>
+<p>The result is written under <code>.odooctl/sanitizations/</code> after the verified
+temporary database is promoted. It records the policy, whether native
+neutralization executed, the extension profile, and the completed verification
+checks without recording credentials.</p>
 <h2 id="built-in-sanitization-coverage">Built-in sanitization coverage<a class="headerlink" href="#built-in-sanitization-coverage" title="Permanent link">&para;</a></h2>
 <p>All built-in statements are guarded (<code>to_regclass</code> / <code>information_schema.columns</code>) so they no-op on Odoo versions where a table or column does not exist.</p>
 <p>Every profile (<code>minimal</code>, <code>normal</code>, <code>strict</code>) applies the mandatory baseline:</p>
 <ul>
-<li>Disables outgoing mail servers (<code>ir_mail_server</code>) and incoming mail (<code>fetchmail_server</code>).</li>
+<li>Disables real outgoing mail servers (<code>ir_mail_server</code>) while keeping exactly
+  one active <code>invalid</code> neutralization sink. The sink prevents Odoo from falling
+  back to SMTP values passed on its command line. Incoming mail
+  (<code>fetchmail_server</code>) is disabled.</li>
 <li>Disables all crons (<code>ir_cron</code>) — including under <code>minimal</code>; a cloned production database with live crons can send mail and charge cards.</li>
 <li>Disables payment providers in both the modern <code>payment_provider</code> table (Odoo 16+) and the legacy <code>payment_acquirer</code> table (pre-16).</li>
 <li>Cancels pending <code>queue_job</code> records and disables <code>base_automation</code> rules.</li>
 <li>Purges the unsent mail queue (<code>mail_mail</code>).</li>
 <li>Scrubs webhook/callback/endpoint URLs and <code>api_key</code>/<code>secret</code>/<code>token</code>/<code>password</code> system parameters.</li>
 <li>Rewrites <code>web.base.url</code> to the staging domain and sets <code>web.base.url.freeze = True</code> (inserting the parameter if missing) so Odoo cannot rewrite the URL back to production on the next admin login.</li>
+<li>Sets and verifies Odoo's standard <code>database.is_neutralized</code> flag so the
+  database displays the familiar neutralized-state warning.</li>
 </ul>
 <p><code>normal</code> (the default) and <code>strict</code> additionally scrub credential material carried over from production:</p>
 <ul>
@@ -1360,6 +1580,10 @@
 <li>Deletes WebAuthn passkeys (<code>auth_passkey_key</code>, Odoo 19 <code>auth_passkey</code> module) so production passkeys cannot unlock staging; no-ops on older versions.</li>
 </ul>
 <p><code>strict</code> also blanks every <code>auth_%</code> system parameter.</p>
+<p>Before the database swap, odooctl verifies the SMTP sink, incoming mail,
+scheduled actions, payment providers, base URL/freeze state, and the standard
+neutralized flag. Any failed check leaves the previous target database in
+place.</p>
 
 
 

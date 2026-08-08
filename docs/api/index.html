@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="CLI-first, Odoo-aware control plane for self-hosted Odoo on Docker Compose">
+        <meta name="description" content="CLI-first, Odoo-aware control plane for self-hosted Odoo on Compose and Kubernetes">
       
       
       
@@ -568,6 +568,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../pitr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PostgreSQL PITR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../filestore-storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Object-storage filestores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../staging-clone/" class="md-nav__link">
         
   
@@ -1013,6 +1069,23 @@
   
 </li>
         
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#snapshot-operations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Snapshot operations
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Snapshot operations">
+      <ul class="md-nav__list">
+        
           <li class="md-nav__item">
   <a href="#get-operationsidevents" class="md-nav__link">
     <span class="md-ellipsis">
@@ -1080,6 +1153,118 @@
     
   
     Runner architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kubernetes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kubernetes runtime
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gitops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitOps & PR environments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../progressive-deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Progressive deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-simulation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    k3d + Tilt simulation
   
 
     
@@ -1541,6 +1726,23 @@
   
 </li>
         
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#snapshot-operations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Snapshot operations
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Snapshot operations">
+      <ul class="md-nav__list">
+        
           <li class="md-nav__item">
   <a href="#get-operationsidevents" class="md-nav__link">
     <span class="md-ellipsis">
@@ -1711,7 +1913,7 @@ deliberately uses a separate signing domain.</p>
 <tbody>
 <tr>
 <td><code>viewer</code></td>
-<td>Read-only: projects, environments, status, backups, audit</td>
+<td>Read-only: projects, environments, status, backup/snapshot manifests, audit</td>
 </tr>
 <tr>
 <td><code>operator</code></td>
@@ -1768,6 +1970,24 @@ deliberately uses a separate signing domain.</p>
 <td><code>/projects/{project}/backups</code></td>
 <td>viewer</td>
 <td>List backup manifests</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/projects/{project}/snapshots</code></td>
+<td>viewer</td>
+<td>List local snapshot manifests</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/projects/{project}/snapshots/{id}</code></td>
+<td>viewer</td>
+<td>Read one snapshot and exact IDs</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/projects/{project}/restore-points</code></td>
+<td>viewer</td>
+<td>List portable restore points</td>
 </tr>
 <tr>
 <td>GET</td>
@@ -1863,6 +2083,54 @@ design:</p>
 <td></td>
 </tr>
 <tr>
+<td><code>snapshot_create</code></td>
+<td>yes</td>
+<td>yes</td>
+<td>uses the config-bound snapshot environment</td>
+</tr>
+<tr>
+<td><code>snapshot_reconcile</code></td>
+<td>yes</td>
+<td>yes</td>
+<td>requires <code>params.snapshot_id</code></td>
+</tr>
+<tr>
+<td><code>snapshot_restore</code></td>
+<td>yes</td>
+<td>yes</td>
+<td>plan-only unless <code>params.execute</code> is <code>true</code></td>
+</tr>
+<tr>
+<td><code>pitr_base_create</code></td>
+<td>yes</td>
+<td>yes</td>
+<td>creates and verifies a physical base backup</td>
+</tr>
+<tr>
+<td><code>pitr_reconcile</code></td>
+<td>yes</td>
+<td>yes</td>
+<td>reconciles the configured recovery graph</td>
+</tr>
+<tr>
+<td><code>pitr_restore</code></td>
+<td>yes</td>
+<td>yes</td>
+<td>requires a safe <code>params.plan_id</code></td>
+</tr>
+<tr>
+<td><code>pitr_cutover</code></td>
+<td>yes</td>
+<td>yes</td>
+<td>requires exact typed confirmations</td>
+</tr>
+<tr>
+<td><code>filestore_migrate</code></td>
+<td>yes</td>
+<td>yes</td>
+<td>action-specific params; see below</td>
+</tr>
+<tr>
 <td><code>migrate_rehearsal</code></td>
 <td>yes</td>
 <td>yes</td>
@@ -1919,6 +2187,16 @@ these workflows involve interactive confirmation and host-level judgment and
 are intentionally kept on the CLI for now.</p>
 <p>User-supplied <code>params</code> are redacted (via <code>odooctl.security.redaction.redact</code>)
 before being recorded in the operation store and queue entry.</p>
+<p><code>filestore_migrate</code> accepts <code>action</code> values <code>plan</code>, <code>sync</code>, <code>verify</code>,
+<code>cutover</code>, <code>download</code>, <code>delete_source</code>, and <code>delete_remote_marker</code>. Every
+action except <code>plan</code> requires a safe <code>migration_id</code>. Cutover additionally
+requires the exact <code>confirm_environment</code> and
+<code>confirm_source_retained: true</code>; source deletion requires exact environment
+and migration confirmations plus <code>delete_source: true</code>. The configured
+environment must have an explicit <code>object_mirror</code>, <code>posix_object_mount</code>, or
+<code>odoo_module</code> backend. Queued downloads accept only a safe project-relative
+destination; the runner repeats this containment check even if a queue entry
+bypasses the API. Protected environments retain restore-class RBAC.</p>
 <p>Response (202 Accepted):</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">&quot;op_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;abc123def456&quot;</span><span class="p">,</span>
@@ -1929,6 +2207,102 @@ before being recorded in the operation store and queue entry.</p>
 <span class="w">  </span><span class="nt">&quot;created_at&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2026-05-30T12:00:00+00:00&quot;</span>
 <span class="p">}</span>
 </code></pre></div>
+<h3 id="snapshot-operations">Snapshot operations<a class="headerlink" href="#snapshot-operations" title="Permanent link">&para;</a></h3>
+<p>All three snapshot operation kinds require <code>environment</code> to equal
+<code>snapshots.environment</code>. That setting binds one project environment to one
+provider source; the API rejects a different label before queueing, and the
+runner rechecks the environment while holding its lock. <code>snapshot_create</code> and
+<code>snapshot_reconcile</code> use backup-class RBAC. <code>snapshot_restore</code> uses
+restore-class RBAC, so a protected bound environment requires an <code>admin</code> or
+<code>owner</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Kind</th>
+<th><code>params</code></th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>snapshot_create</code></td>
+<td><code>{}</code></td>
+<td>Requests a provider snapshot and emits its manifest ID/status.</td>
+</tr>
+<tr>
+<td><code>snapshot_reconcile</code></td>
+<td><code>{"snapshot_id": "..."}</code></td>
+<td>Refreshes a requested/pending manifest without creating a new snapshot.</td>
+</tr>
+<tr>
+<td><code>snapshot_restore</code></td>
+<td><code>{"snapshot_id": "...", "execute": false}</code></td>
+<td>Generates and emits a local recovery plan; no provider command or credentials are required.</td>
+</tr>
+<tr>
+<td><code>snapshot_restore</code></td>
+<td><code>{"snapshot_id": "...", "execute": true, "confirm_snapshot": "...", "confirm_resource": "..."}</code></td>
+<td>Executes only when both confirmations exactly match the stored identities.</td>
+</tr>
+</tbody>
+</table>
+<p>Use a plan-then-execute workflow:</p>
+<ol>
+<li>Read the local manifest and exact confirmation identities:</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="err">GET /projects/my-project/snapshots?environment=production</span>
+<span class="err">GET /projects/my-project/snapshots/production-20260730T120000Z-deadbeef</span>
+</code></pre></div>
+<p>The detail response includes <code>snapshot_id</code>, <code>source_resource_id</code>, provider
+   resource IDs, consistency, and status. Listing and detail reads do not call
+   the provider.</p>
+<ol>
+<li>Queue a plan-only restore:</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;kind&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;snapshot_restore&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;environment&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;production&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;params&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;snapshot_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;production-20260730T120000Z-deadbeef&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;execute&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<ol>
+<li>
+<p>Stream <code>GET /operations/{op_id}/events</code> and inspect the
+   <code>snapshot_restore</code> event. Its <code>data</code> includes the canonical
+   <code>source_resource_id</code>, <code>status</code>, <code>message</code>, restored IDs (if any), and a
+   structured <code>plan</code> containing <code>provider</code>, <code>commands</code>, <code>destructive</code>, and
+   <code>notes</code>. Planning reads local state only, which allows review even when AWS
+   or Hetzner credentials are unavailable.</p>
+</li>
+<li>
+<p>Queue a second operation only after reviewing that event:</p>
+</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;kind&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;snapshot_restore&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;environment&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;production&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;params&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;snapshot_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;production-20260730T120000Z-deadbeef&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;execute&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;confirm_snapshot&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;production-20260730T120000Z-deadbeef&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;confirm_resource&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;i-0123456789abcdef0&quot;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><code>execute</code> must be a JSON boolean; strings such as <code>"false"</code> are rejected by
+   the runner. Both confirmation values must match exactly. Execution requires
+   the provider CLI and credentials documented in
+   <a href="../disaster-recovery/">Disaster recovery</a>.</p>
+<p>A successfully handled provider request can still report <code>pending</code>. For
+snapshot creation, queue <code>snapshot_reconcile</code> for the same manifest before
+considering another create. For recovery, the result event and restore metadata
+retain every created resource ID; retrying the same typed execution uses
+provider idempotency markers to discover that recovery set. Provider snapshots
+and recovery resources are not deleted or retained by the API and can remain
+billable.</p>
 <h4 id="get-operationsidevents">GET /operations/{id}/events<a class="headerlink" href="#get-operationsidevents" title="Permanent link">&para;</a></h4>
 <p>Returns a <code>text/event-stream</code> (SSE) response. Each event is a JSON-encoded
 operation event:</p>

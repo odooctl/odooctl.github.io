@@ -6,31 +6,35 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="CLI-first, Odoo-aware control plane for self-hosted Odoo on Docker Compose">
+        <meta name="description" content="CLI-first, Odoo-aware control plane for self-hosted Odoo on Compose and Kubernetes">
       
       
       
-        <link rel="canonical" href="https://odooctl.github.io/docs/plans/m7-operation-engine/">
+        <link rel="canonical" href="https://odooctl.github.io/docs/gitops/">
       
       
+        <link rel="prev" href="../kubernetes/">
+      
+      
+        <link rel="next" href="../progressive-deployment/">
       
       
         
       
       
-      <link rel="icon" href="../../assets/favicon.svg">
+      <link rel="icon" href="../assets/favicon.svg">
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
       
-        <title>M7 — Operation Engine, Events, Audit, Locks - odooctl</title>
+        <title>GitOps & PR environments - odooctl</title>
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
       
       
 
@@ -49,9 +53,9 @@
       
     
     
-      <link rel="stylesheet" href="../../stylesheets/vercel.css">
+      <link rel="stylesheet" href="../stylesheets/vercel.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -74,7 +78,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#m7-operation-engine-events-audit-locks" class="md-skip">
+        <a href="#gitops-and-pull-request-environments" class="md-skip">
           Skip to content
         </a>
       
@@ -92,7 +96,7 @@
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="https://odooctl.github.io/" title="odooctl" class="md-header__button md-logo" aria-label="odooctl" data-md-component="logo">
       
-  <img src="../../assets/logo.svg" alt="logo">
+  <img src="../assets/logo.svg" alt="logo">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -109,7 +113,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              M7 — Operation Engine, Events, Audit, Locks
+              GitOps & PR environments
             
           </span>
         </div>
@@ -203,7 +207,7 @@
   <label class="md-nav__title" for="__drawer">
     <a href="https://odooctl.github.io/" title="odooctl" class="md-nav__button md-logo" aria-label="odooctl" data-md-component="logo">
       
-  <img src="../../assets/logo.svg" alt="logo">
+  <img src="../assets/logo.svg" alt="logo">
 
     </a>
     odooctl
@@ -230,7 +234,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../.." class="md-nav__link">
+      <a href=".." class="md-nav__link">
         
   
   
@@ -309,7 +313,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../installation/" class="md-nav__link">
+      <a href="../installation/" class="md-nav__link">
         
   
   
@@ -337,7 +341,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../getting-started/" class="md-nav__link">
+      <a href="../getting-started/" class="md-nav__link">
         
   
   
@@ -365,7 +369,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../configuration/" class="md-nav__link">
+      <a href="../configuration/" class="md-nav__link">
         
   
   
@@ -393,7 +397,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../execution-modes/" class="md-nav__link">
+      <a href="../execution-modes/" class="md-nav__link">
         
   
   
@@ -421,7 +425,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../examples/" class="md-nav__link">
+      <a href="../examples/" class="md-nav__link">
         
   
   
@@ -508,7 +512,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../deployment/" class="md-nav__link">
+      <a href="../deployment/" class="md-nav__link">
         
   
   
@@ -536,7 +540,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../backup-restore/" class="md-nav__link">
+      <a href="../backup-restore/" class="md-nav__link">
         
   
   
@@ -564,7 +568,63 @@
   
   
     <li class="md-nav__item">
-      <a href="../../staging-clone/" class="md-nav__link">
+      <a href="../pitr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PostgreSQL PITR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../filestore-storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Object-storage filestores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../staging-clone/" class="md-nav__link">
         
   
   
@@ -592,7 +652,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../rollback/" class="md-nav__link">
+      <a href="../rollback/" class="md-nav__link">
         
   
   
@@ -620,7 +680,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../environments/" class="md-nav__link">
+      <a href="../environments/" class="md-nav__link">
         
   
   
@@ -648,7 +708,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../doctor/" class="md-nav__link">
+      <a href="../doctor/" class="md-nav__link">
         
   
   
@@ -676,7 +736,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../disaster-recovery/" class="md-nav__link">
+      <a href="../disaster-recovery/" class="md-nav__link">
         
   
   
@@ -704,7 +764,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../odoo-versions/" class="md-nav__link">
+      <a href="../odoo-versions/" class="md-nav__link">
         
   
   
@@ -732,7 +792,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../migration/" class="md-nav__link">
+      <a href="../migration/" class="md-nav__link">
         
   
   
@@ -764,8 +824,10 @@
       
   
   
+    
   
   
+  
     
     
     
@@ -776,11 +838,11 @@
       
     
     
-    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
         
           
           <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
@@ -801,7 +863,7 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
           <label class="md-nav__title" for="__nav_4">
             <span class="md-nav__icon md-icon"></span>
             
@@ -819,7 +881,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../web-ui/" class="md-nav__link">
+      <a href="../web-ui/" class="md-nav__link">
         
   
   
@@ -847,7 +909,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../api/" class="md-nav__link">
+      <a href="../api/" class="md-nav__link">
         
   
   
@@ -875,7 +937,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../runner-architecture/" class="md-nav__link">
+      <a href="../runner-architecture/" class="md-nav__link">
         
   
   
@@ -903,7 +965,199 @@
   
   
     <li class="md-nav__item">
-      <a href="../../domains-ssl/" class="md-nav__link">
+      <a href="../kubernetes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kubernetes runtime
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitOps & PR environments
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitOps & PR environments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#environment-overlays" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Environment overlays
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pull-request-overlays" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pull-request overlays
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#expiry-and-cleanup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Expiry and cleanup
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../progressive-deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Progressive deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-simulation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    k3d + Tilt simulation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../domains-ssl/" class="md-nav__link">
         
   
   
@@ -931,7 +1185,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../catalog/" class="md-nav__link">
+      <a href="../catalog/" class="md-nav__link">
         
   
   
@@ -1018,7 +1272,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../security/" class="md-nav__link">
+      <a href="../security/" class="md-nav__link">
         
   
   
@@ -1046,7 +1300,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../rbac/" class="md-nav__link">
+      <a href="../rbac/" class="md-nav__link">
         
   
   
@@ -1133,7 +1387,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../CONTRIBUTING/" class="md-nav__link">
+      <a href="../CONTRIBUTING/" class="md-nav__link">
         
   
   
@@ -1161,7 +1415,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../CODE_OF_CONDUCT/" class="md-nav__link">
+      <a href="../CODE_OF_CONDUCT/" class="md-nav__link">
         
   
   
@@ -1189,7 +1443,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../SECURITY/" class="md-nav__link">
+      <a href="../SECURITY/" class="md-nav__link">
         
   
   
@@ -1244,10 +1498,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#goal" class="md-nav__link">
+  <a href="#environment-overlays" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Goal
+        Environment overlays
       
     </span>
   </a>
@@ -1255,10 +1509,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#why" class="md-nav__link">
+  <a href="#pull-request-overlays" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Why
+        Pull-request overlays
       
     </span>
   </a>
@@ -1266,76 +1520,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#files-to-create" class="md-nav__link">
+  <a href="#expiry-and-cleanup" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Files to create
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#operation-model" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Operation model
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#event-model" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Event model
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#audit-model" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Audit model
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#lock-model" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Lock model
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#cli" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        CLI
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#acceptance-criteria" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Acceptance criteria
+        Expiry and cleanup
       
     </span>
   </a>
@@ -1362,85 +1550,60 @@
   
 
 
-<h1 id="m7-operation-engine-events-audit-locks">M7 — Operation Engine, Events, Audit, Locks<a class="headerlink" href="#m7-operation-engine-events-audit-locks" title="Permanent link">&para;</a></h1>
-<h2 id="goal">Goal<a class="headerlink" href="#goal" title="Permanent link">&para;</a></h2>
-<p>Make every mutating action a durable operation with events, audit trail, and concurrency locks.</p>
-<h2 id="why">Why<a class="headerlink" href="#why" title="Permanent link">&para;</a></h2>
-<p>A web UI needs progress streaming. A platform needs auditability. Operators need safe concurrency. Long-running operations cannot remain anonymous command executions.</p>
-<h2 id="files-to-create">Files to create<a class="headerlink" href="#files-to-create" title="Permanent link">&para;</a></h2>
-<ul>
-<li><code>odooctl/operations/__init__.py</code></li>
-<li><code>odooctl/operations/models.py</code></li>
-<li><code>odooctl/operations/store.py</code></li>
-<li><code>odooctl/operations/events.py</code></li>
-<li><code>odooctl/operations/locks.py</code></li>
-<li><code>odooctl/operations/audit.py</code></li>
-<li><code>odooctl/operations/engine.py</code></li>
-<li><code>odooctl/commands/ops.py</code></li>
-</ul>
-<h2 id="operation-model">Operation model<a class="headerlink" href="#operation-model" title="Permanent link">&para;</a></h2>
-<p>Fields:</p>
-<ul>
-<li><code>id</code></li>
-<li><code>kind</code>: deploy, backup, restore, clone, promote, import, env_create, env_destroy, update_modules, rollback, migrate</li>
-<li><code>project</code></li>
-<li><code>environment</code></li>
-<li><code>status</code>: queued, running, succeeded, failed, cancelled</li>
-<li><code>actor</code></li>
-<li><code>params_redacted</code></li>
-<li><code>result_ref</code></li>
-<li><code>error</code></li>
-<li>timestamps</li>
-</ul>
-<h2 id="event-model">Event model<a class="headerlink" href="#event-model" title="Permanent link">&para;</a></h2>
-<p>Append JSONL events:</p>
-<ul>
-<li>operation id</li>
-<li>sequence</li>
-<li>timestamp</li>
-<li>level</li>
-<li>phase</li>
-<li>message</li>
-<li>structured data</li>
-</ul>
-<h2 id="audit-model">Audit model<a class="headerlink" href="#audit-model" title="Permanent link">&para;</a></h2>
-<p>Append-only audit entries with hash chain:</p>
-<ul>
-<li>previous hash</li>
-<li>current hash</li>
-<li>actor</li>
-<li>action</li>
-<li>target</li>
-<li>redacted params</li>
-<li>outcome</li>
-<li>operation id</li>
-</ul>
-<h2 id="lock-model">Lock model<a class="headerlink" href="#lock-model" title="Permanent link">&para;</a></h2>
-<p>Use per-project/environment file locks under <code>.odooctl/locks/</code>.</p>
-<p>Examples:</p>
-<ul>
-<li>backup production: lock production read/write according to operation design</li>
-<li>clone production → staging: lock target staging, read source production</li>
-<li>restore staging: lock staging</li>
-<li>promote staging → production: lock production</li>
-</ul>
-<h2 id="cli">CLI<a class="headerlink" href="#cli" title="Permanent link">&para;</a></h2>
-<p>Add:</p>
-<ul>
-<li><code>odooctl ops list</code></li>
-<li><code>odooctl ops show &lt;id&gt;</code></li>
-<li><code>odooctl ops logs &lt;id&gt;</code></li>
-<li><code>odooctl ops logs &lt;id&gt; --follow</code></li>
-<li><code>odooctl ops cancel &lt;id&gt;</code></li>
-</ul>
-<h2 id="acceptance-criteria">Acceptance criteria<a class="headerlink" href="#acceptance-criteria" title="Permanent link">&para;</a></h2>
-<ul>
-<li>Every mutating command writes an operation record.</li>
-<li>Events are visible through <code>ops logs</code>.</li>
-<li>Audit chain verifies and detects tampering.</li>
-<li>Concurrent conflicting clone/restore/deploy fails safely.</li>
-<li>Live Odoo backup and clone create complete operation timelines.</li>
-</ul>
+<h1 id="gitops-and-pull-request-environments">GitOps and pull-request environments<a class="headerlink" href="#gitops-and-pull-request-environments" title="Permanent link">&para;</a></h1>
+<p>GitOps mode renders the canonical Kubernetes resources without contacting a
+cluster. Argo CD, Flux, or another reconciler can consume the output.</p>
+<div class="highlight"><pre><span></span><code><span class="nt">gitops</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="nt">output_path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">deploy/gitops</span>
+<span class="w">  </span><span class="nt">preview_base_domain</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">preview.example.com</span>
+<span class="w">  </span><span class="nt">preview_source_environment</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">staging</span>
+<span class="w">  </span><span class="nt">preview_ttl_hours</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">24</span>
+<span class="w">  </span><span class="nt">initializer_image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">registry.example.com/platform/odooctl:0.2.0</span>
+<span class="w">  </span><span class="nt">preview_image_template</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;registry.example.com/acme/odoo:pr-{revision}&quot;</span>
+</code></pre></div>
+<p>The initializer image must contain <code>odooctl</code>, the same Odoo addons used by the
+target image, PostgreSQL client tools, and any configured native neutralization
+support.</p>
+<h2 id="environment-overlays">Environment overlays<a class="headerlink" href="#environment-overlays" title="Permanent link">&para;</a></h2>
+<p>Render a declared environment:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>odooctl<span class="w"> </span>gitops<span class="w"> </span>render<span class="w"> </span>--env<span class="w"> </span>production
+<span class="go">deploy/gitops/environments/production</span>
+</code></pre></div>
+<p>The directory contains <code>resources.yaml</code> and <code>kustomization.yaml</code>. Rendering is
+purely declarative: it does not invoke kubectl or apply resources.</p>
+<h2 id="pull-request-overlays">Pull-request overlays<a class="headerlink" href="#pull-request-overlays" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>odooctl<span class="w"> </span>gitops<span class="w"> </span>preview<span class="w"> </span>--pr<span class="w"> </span><span class="m">123</span><span class="w"> </span>--sha<span class="w"> </span>abcdef0123456789
+<span class="go">deploy/gitops/previews/pr-123-abcdef01</span>
+</code></pre></div>
+<p>The identity is deterministic from the PR number and first eight hexadecimal
+revision characters. Each preview receives a separate namespace, domain,
+database name, filestore PVC, and expiry annotation. The overlay also contains
+a PostSync initialization Job that runs the normal fail-closed sanitized clone
+path. Its generated ConfigMap contains environment-variable and Kubernetes
+Secret references, never secret values.</p>
+<p><code>metadata.yaml</code> records the source, PR revision, created/expiry timestamps,
+database, filestore, domain, sanitization requirement, and native
+neutralization policy.</p>
+<p><code>preview_image_template</code> may use <code>{revision}</code> and <code>{pull_request}</code>. Publish the
+corresponding immutable PR image before allowing Argo CD to sync the overlay.</p>
+<h2 id="expiry-and-cleanup">Expiry and cleanup<a class="headerlink" href="#expiry-and-cleanup" title="Permanent link">&para;</a></h2>
+<p>Planning is the default:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>odooctl<span class="w"> </span>gitops<span class="w"> </span>cleanup
+<span class="go">expired: pr-123-abcdef01</span>
+</code></pre></div>
+<p>Direct teardown is explicit:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>odooctl<span class="w"> </span>gitops<span class="w"> </span>cleanup<span class="w"> </span>--apply<span class="w"> </span>--yes
+<span class="go">deleted: pr-123-abcdef01</span>
+</code></pre></div>
+<p>Before deleting a namespace, odooctl verifies the same project, environment,
+component, and managed-by labels used during creation. An absent namespace is
+an idempotent no-op; a mismatched namespace fails closed.</p>
+<p>In repository-driven Argo CD flows, removing an expired preview directory lets
+the ApplicationSet prune the corresponding Application and owned resources.
+The example workflow uses a short-lived GitHub App token and a protected
+<code>preview</code> environment; it does not store a kubeconfig or cluster credential.</p>
+<p>See <code>examples/gitops/</code> for GitHub Actions and Argo CD examples.</p>
 
 
 
@@ -1496,10 +1659,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "content.code.copy", "search.suggest"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "content.code.copy", "search.suggest"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
       
     
   </body>

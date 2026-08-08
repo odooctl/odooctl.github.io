@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="CLI-first, Odoo-aware control plane for self-hosted Odoo on Docker Compose">
+        <meta name="description" content="CLI-first, Odoo-aware control plane for self-hosted Odoo on Compose and Kubernetes">
       
       
       
@@ -568,6 +568,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../pitr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PostgreSQL PITR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../filestore-storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Object-storage filestores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../staging-clone/" class="md-nav__link">
         
   
@@ -907,6 +963,118 @@
   
   
     <li class="md-nav__item">
+      <a href="../kubernetes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kubernetes runtime
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gitops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitOps & PR environments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../progressive-deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Progressive deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-simulation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    k3d + Tilt simulation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../domains-ssl/" class="md-nav__link">
         
   
@@ -1111,6 +1279,28 @@
     <span class="md-ellipsis">
       
         Boundaries that ARE enforced
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#remote-backup-boundary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Remote-backup boundary
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dr-drill-boundary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DR-drill boundary
       
     </span>
   </a>
@@ -1381,6 +1571,28 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#remote-backup-boundary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Remote-backup boundary
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dr-drill-boundary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DR-drill boundary
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#audit-trail-integrity-optional-hmac-keying" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1424,7 +1636,9 @@
 <li>Redaction intentionally skips short/common values from <code>redaction.ignore_values</code> such as <code>odoo</code>; otherwise logs become unreadable in local Odoo stacks. Use strong, unique production secrets.</li>
 <li>Run <code>odooctl doctor</code> after exporting env vars. It warns when referenced secrets are shorter than <code>redaction.min_secret_length</code> or ignored by the redaction policy.</li>
 <li>Protect local backup directories with host filesystem permissions.</li>
-<li>Install <code>odooctl[s3]</code> and configure real S3 credentials for off-host backup copies. If remote upload cannot run, <code>odooctl</code> warns and writes a local mirror under <code>.odooctl/remote-backups/</code>.</li>
+<li>Install <code>odooctl[s3]</code>, configure real S3 credentials, and choose
+  <code>backups.remote.policy</code> explicitly for off-host backup copies. Remote
+  failures never change the configured destination.</li>
 <li>Never clone production into staging without sanitization unless you fully understand the risk.</li>
 <li>Staging sanitization disables mail servers, fetchmail, crons, payment providers, queue jobs, and pending outbound mail by default.</li>
 </ul>
@@ -1470,6 +1684,64 @@ finding, so it is stated here explicitly.</p>
 <li><strong>Secrets</strong>: referenced by env-var name in config, resolved only at execution
   time in the privileged process, redacted from logs, errors, and streamed
   operation events.</li>
+</ul>
+<h3 id="remote-backup-boundary">Remote-backup boundary<a class="headerlink" href="#remote-backup-boundary" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>required</code> makes upload, immediate byte verification, and retention failures
+  fail backup creation after the validated local backup has been safely
+  published. <code>best_effort</code> keeps local backup creation successful but records
+  and warns about a degraded remote result. <code>disabled</code> creates no remote
+  client. Explicit <code>backup-remote verify</code> always exits non-zero on a retention
+  reconciliation alert, under either active policy, so monitors cannot miss
+  cleanup failures.</li>
+<li>New objects are written below a deterministic project-scoped namespace, and
+  completion manifests are validated against the configured project and
+  environment before list/latest/download/delete operations. GFS retention
+  re-checks ownership immediately before deletion. These checks prevent
+  accidental cross-project deletion; S3 IAM and bucket policy remain the
+  security boundary against a hostile bucket writer who could forge object
+  contents.</li>
+<li>Local manifest filesystem time and remote completion-marker provider time
+  enforce <code>retention.grace_hours</code> before deletion. Together with explicit
+  protection of the caller's new ID, this prevents concurrent publishers from
+  mutually deleting just-completed backups; a later pass applies the
+  deterministic GFS result.</li>
+<li>A payload-only prefix is not a backup: the final manifest is the completion
+  marker. <code>orphan_grace_hours</code> only delays cleanup. Automatic deletion also
+  requires a valid identity-bound abandonment marker from the publisher and a
+  second inventory check. An old prefix without that marker is preserved and
+  raises a manual-review alert, because age is not proof that another host has
+  stopped uploading.</li>
+<li><code>verify_after_upload: true</code> reads and hashes the stored bytes before marking
+  an upload complete. <code>backup-remote verify</code> performs the same byte-level
+  verification on demand, and <code>backup-remote download</code> verifies before staging
+  and atomically publishing a local directory.</li>
+<li>Encryption key values, S3 access keys, endpoint credentials, and generated
+  drill database passwords stay out of argv and manifests. Only non-secret
+  encryption metadata and environment-variable references are recorded.</li>
+</ul>
+<h3 id="dr-drill-boundary">DR-drill boundary<a class="headerlink" href="#dr-drill-boundary" title="Permanent link">&para;</a></h3>
+<ul>
+<li>A drill restores unsanitized backup data only into a disposable PostgreSQL
+  container on tmpfs and a dedicated filestore volume. An internal Docker
+  network gives isolated Odoo access to that PostgreSQL peer but no external
+  egress; PostgreSQL has no published port and Odoo exposes only an ephemeral
+  loopback healthcheck port.</li>
+<li>The selected backup must belong to the configured project and requested
+  environment. A newer foreign-project backup in a shared root is skipped,
+  then the selected backup's identity and checksums are validated before any
+  Docker mutation.</li>
+<li>The live Compose database/Odoo services, networks, and data volumes are
+  never joined or used as restore targets. Cleanup attempts every drill
+  container, volume, network, temporary config, and in-memory credential even
+  after partial setup; an incomplete cleanup fails the drill.</li>
+<li>The isolated Odoo container deliberately does not inherit live Compose bind
+  mounts. Custom addons must exist inside the configured image at
+  <code>odoo.addons_paths</code>. Treat a missing-addon drill failure as an image
+  packaging issue rather than attaching live mounts and weakening isolation.</li>
+<li>This isolates the drill from the application stack, not from the Docker
+  host. Anyone who controls the Docker daemon or the operator-trusted config
+  remains privileged under the trust model above.</li>
 </ul>
 <h3 id="audit-trail-integrity-optional-hmac-keying">Audit-trail integrity (optional HMAC keying)<a class="headerlink" href="#audit-trail-integrity-optional-hmac-keying" title="Permanent link">&para;</a></h3>
 <p>The audit trail (<code>.odooctl/audit.jsonl</code>) chains entries with a hash so

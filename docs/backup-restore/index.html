@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="CLI-first, Odoo-aware control plane for self-hosted Odoo on Docker Compose">
+        <meta name="description" content="CLI-first, Odoo-aware control plane for self-hosted Odoo on Compose and Kubernetes">
       
       
       
@@ -16,7 +16,7 @@
         <link rel="prev" href="../deployment/">
       
       
-        <link rel="next" href="../staging-clone/">
+        <link rel="next" href="../pitr/">
       
       
         
@@ -613,10 +613,60 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#gfs-retention" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GFS retention
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#remote-s3-copies" class="md-nav__link">
     <span class="md-ellipsis">
       
         Remote S3 copies
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Remote S3 copies">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#namespace-and-completion-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Namespace and completion model
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#inspect-verify-and-retrieve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inspect, verify, and retrieve
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scheduling-backups-verification-and-drills" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scheduling backups, verification, and drills
       
     </span>
   </a>
@@ -627,6 +677,62 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pitr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PostgreSQL PITR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../filestore-storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Object-storage filestores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -958,6 +1064,118 @@
     
   
     Runner architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kubernetes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kubernetes runtime
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gitops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitOps & PR environments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../progressive-deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Progressive deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-simulation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    k3d + Tilt simulation
   
 
     
@@ -1330,10 +1548,60 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#gfs-retention" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GFS retention
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#remote-s3-copies" class="md-nav__link">
     <span class="md-ellipsis">
       
         Remote S3 copies
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Remote S3 copies">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#namespace-and-completion-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Namespace and completion model
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#inspect-verify-and-retrieve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inspect, verify, and retrieve
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scheduling-backups-verification-and-drills" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scheduling backups, verification, and drills
       
     </span>
   </a>
@@ -1371,6 +1639,12 @@
 <li><code>manifest.json</code> with checksums</li>
 </ul>
 <p><code>odooctl restore staging --backup latest</code> recreates the target database, restores the dump, restores the filestore, applies target-safe config through the Odoo project config, and runs health checks.</p>
+<p>Backups are assembled under a hidden staging directory, checked for non-empty
+artifacts and matching SHA-256 digests, then published with an atomic rename.
+Each ID has the form
+<code>&lt;environment&gt;_&lt;UTC timestamp&gt;_&lt;random 24-hex suffix&gt;</code>. The random suffix is
+always present so independent hosts publishing at the same second do not reuse
+an ID.</p>
 <h2 id="execution-modes">Execution modes<a class="headerlink" href="#execution-modes" title="Permanent link">&para;</a></h2>
 <p>For Docker Compose stacks, prefer:</p>
 <div class="highlight"><pre><span></span><code><span class="nt">runtime</span><span class="p">:</span>
@@ -1381,23 +1655,141 @@
 </code></pre></div>
 <p>In Docker mode, <code>odooctl</code> runs PostgreSQL dump/restore through <code>docker compose exec -T &lt;db-service&gt;</code> and keeps custom-format dumps binary-safe. This works when PostgreSQL is not exposed on the host.</p>
 <p>Host mode runs <code>pg_dump</code>, <code>pg_restore</code>, and <code>psql</code> on the operator host and requires host PostgreSQL client tools plus network access to the DB.</p>
+<h2 id="gfs-retention">GFS retention<a class="headerlink" href="#gfs-retention" title="Permanent link">&para;</a></h2>
+<p>Local and remote retention use the same UTC grandfather-father-son policy:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">backups</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">retention</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">daily</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">7</span>
+<span class="w">    </span><span class="nt">weekly</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">4</span>
+<span class="w">    </span><span class="nt">monthly</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">6</span>
+<span class="w">    </span><span class="nt">grace_hours</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+</code></pre></div>
+<p>Each tier retains the newest completed backup in each represented UTC
+day, ISO week, or month. The union of those sets is retained, and the newest
+owned backup is always kept even when every tier is zero. Selection and
+deletion validate the manifest's project and environment, so a shared backup
+root or bucket prefix does not grant authority over another project's backup.
+<code>grace_hours</code> also preserves every newly published local or remote backup for
+at least that long. This lets concurrent publishers finish before a later,
+deterministic retention pass removes points outside the GFS union.</p>
 <h2 id="remote-s3-copies">Remote S3 copies<a class="headerlink" href="#remote-s3-copies" title="Permanent link">&para;</a></h2>
-<p>Add the optional dependency and configure <code>backups.remote</code> for real S3 upload:</p>
+<p>Add the optional dependency and configure <code>backups.remote</code>:</p>
 <div class="highlight"><pre><span></span><code>pipx<span class="w"> </span>install<span class="w"> </span><span class="s1">&#39;odooctl[s3]&#39;</span>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><span class="nt">backups</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">retention</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">daily</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">7</span>
+<span class="w">    </span><span class="nt">weekly</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">4</span>
+<span class="w">    </span><span class="nt">monthly</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">6</span>
+<span class="w">    </span><span class="nt">grace_hours</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
 <span class="w">  </span><span class="nt">remote</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">s3</span>
 <span class="w">    </span><span class="nt">bucket</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">acme-odoo-backups</span>
-<span class="w">    </span><span class="nt">prefix</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">acme/production</span>
+<span class="w">    </span><span class="nt">prefix</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">acme</span>
 <span class="w">    </span><span class="nt">region</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">eu-central-1</span>
+<span class="w">    </span><span class="nt">policy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">required</span>
+<span class="w">    </span><span class="nt">verify_after_upload</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">orphan_grace_hours</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">24</span>
 </code></pre></div>
 <p>Credentials use normal AWS resolution, or explicit env references:</p>
 <div class="highlight"><pre><span></span><code><span class="w">    </span><span class="nt">access_key_env</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ODOO_S3_ACCESS_KEY</span>
 <span class="w">    </span><span class="nt">secret_key_env</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ODOO_S3_SECRET_KEY</span>
 <span class="w">    </span><span class="nt">endpoint_env</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ODOO_S3_ENDPOINT</span>
 </code></pre></div>
-<p>If <code>boto3</code> or remote credentials are unavailable, backup creation continues and a warning explains that the remote copy was mirrored locally under <code>.odooctl/remote-backups/</code>.</p>
+<p>There is no substitute destination when S3 dependencies, credentials, or the
+provider are unavailable. Choose the failure behavior explicitly:</p>
+<table>
+<thead>
+<tr>
+<th>Policy</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>required</code></td>
+<td>A remote upload, byte-verification, or retention failure makes the command fail. The already validated local backup remains available. Upload/verification failure records <code>remote_status: failed</code>; a retention alert is recorded separately from the verified-copy status.</td>
+</tr>
+<tr>
+<td><code>best_effort</code></td>
+<td>The local backup succeeds. Upload/verification failure records <code>remote_status: degraded</code>; a retention alert leaves a verified copy marked complete but records and warns about the reconciliation error. This is the default.</td>
+</tr>
+<tr>
+<td><code>disabled</code></td>
+<td>No remote client is created and no remote operation is attempted. A bucket is not required.</td>
+</tr>
+</tbody>
+</table>
+<p><code>verify_after_upload</code> defaults to <code>true</code>: it streams every uploaded payload
+object and the final manifest back from S3 and hashes the actual bytes before
+declaring the remote copy complete. With <code>false</code>, publication still checks
+object identity, size/checksum metadata, and completion-marker ordering, but skips that
+immediate read-back. Run <code>backup-remote verify</code> later for a full byte check.</p>
+<h3 id="namespace-and-completion-model">Namespace and completion model<a class="headerlink" href="#namespace-and-completion-model" title="Permanent link">&para;</a></h3>
+<p>New objects are stored below a deterministic project namespace:</p>
+<div class="highlight"><pre><span></span><code>&lt;prefix&gt;/projects/&lt;project-slug&gt;-&lt;project-hash&gt;/&lt;backup-id&gt;/
+</code></pre></div>
+<p>The payload is uploaded first. <code>manifest.json</code> is published last and is the
+completion marker; list, latest, verify, download, and retention operations
+consider only completed manifests whose project and environment match the
+active configuration. Existing owned backups in the older unscoped prefix
+remain readable for migration, but new writes and automatic retention use the
+project-scoped namespace.</p>
+<p>An interrupted upload may leave payload objects without a completion marker.
+When the publisher knows it has abandoned that globally unique backup ID, it
+tries to publish an identity-bound abandonment marker. Retention deletes
+such an incomplete prefix only after <code>orphan_grace_hours</code>, after re-reading the
+objects and validating that marker. Age alone is never deletion authority:
+an old markerless prefix without an abandonment marker is left untouched and
+reported as requiring manual review. This prevents cleanup from deleting a
+slow upload that is still active on another host.</p>
+<h3 id="inspect-verify-and-retrieve">Inspect, verify, and retrieve<a class="headerlink" href="#inspect-verify-and-retrieve" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="c1"># Completed backups owned by this project/environment</span>
+odooctl<span class="w"> </span>backup-remote<span class="w"> </span>list<span class="w"> </span>production
+odooctl<span class="w"> </span>backup-remote<span class="w"> </span>list<span class="w"> </span>production<span class="w"> </span>--json
+
+<span class="c1"># Stream and hash every remote object; &quot;latest&quot; is the default</span>
+odooctl<span class="w"> </span>backup-remote<span class="w"> </span>verify<span class="w"> </span>production
+odooctl<span class="w"> </span>backup-remote<span class="w"> </span>verify<span class="w"> </span>production<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--backup<span class="w"> </span>production_2026-07-30_020000_deadbeefcafefeed01234567
+
+<span class="c1"># Verify first, then stage, fsync, and atomically publish the local download</span>
+odooctl<span class="w"> </span>backup-remote<span class="w"> </span>download<span class="w"> </span>production<span class="w"> </span>--backup<span class="w"> </span>latest
+odooctl<span class="w"> </span>backup-remote<span class="w"> </span>download<span class="w"> </span>production<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--backup<span class="w"> </span>production_2026-07-30_020000_deadbeefcafefeed01234567<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--destination<span class="w"> </span>recovered-backups
+</code></pre></div>
+<p><code>backup-remote verify</code> also reconciles remote GFS retention. A retention alert
+is recorded without pretending that a verified upload is corrupt. The explicit
+verify command exits non-zero on any reconciliation alert under both
+<code>required</code> and <code>best_effort</code>, so scheduled verification reliably alerts an
+operator. The policy difference applies to backup creation: <code>best_effort</code>
+keeps the validated local backup command successful with a warning, while
+<code>required</code> fails it. Downloads refuse to overwrite an existing backup
+directory.</p>
+<h2 id="scheduling-backups-verification-and-drills">Scheduling backups, verification, and drills<a class="headerlink" href="#scheduling-backups-verification-and-drills" title="Permanent link">&para;</a></h2>
+<p><code>odooctl schedule</code> renders systemd service/timer pairs or cron entries; it does
+not install them. Supported schedule names are <code>backup</code>,
+<code>backup-remote-verify</code>, <code>dr-drill</code>, and <code>doctor</code>. Generated backup invocations
+always include <code>--verify</code>.</p>
+<div class="highlight"><pre><span></span><code>odooctl<span class="w"> </span>schedule<span class="w"> </span>backup<span class="w"> </span>--env<span class="w"> </span>production<span class="w"> </span>--interval<span class="w"> </span>daily<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--environment-file<span class="w"> </span>/etc/odooctl/acme.env
+odooctl<span class="w"> </span>schedule<span class="w"> </span>backup-remote-verify<span class="w"> </span>--env<span class="w"> </span>production<span class="w"> </span>--interval<span class="w"> </span>weekly<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--environment-file<span class="w"> </span>/etc/odooctl/acme.env
+odooctl<span class="w"> </span>schedule<span class="w"> </span>dr-drill<span class="w"> </span>--env<span class="w"> </span>production<span class="w"> </span>--interval<span class="w"> </span>weekly<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--environment-file<span class="w"> </span>/etc/odooctl/acme.env
+
+<span class="c1"># Render a cron entry instead</span>
+odooctl<span class="w"> </span>schedule<span class="w"> </span>backup<span class="w"> </span>--env<span class="w"> </span>production<span class="w"> </span>--format<span class="w"> </span>cron<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--environment-file<span class="w"> </span>/etc/odooctl/acme.env
+</code></pre></div>
+<p>For systemd, the generated service contains
+<code>EnvironmentFile=/etc/odooctl/acme.env</code>. For cron, the generated command
+sources the file with <code>set -a</code> so its assignments are exported. Use simple
+<code>NAME=value</code> entries compatible with both formats, restrict the file to the
+service account (normally mode <code>0600</code>), and never commit it. Unit names include
+a project/root identity hash so separate checkouts do not overwrite one
+another's schedules.</p>
 
 
 

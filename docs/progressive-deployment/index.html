@@ -6,31 +6,35 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="CLI-first, Odoo-aware control plane for self-hosted Odoo on Docker Compose">
+        <meta name="description" content="CLI-first, Odoo-aware control plane for self-hosted Odoo on Compose and Kubernetes">
       
       
       
-        <link rel="canonical" href="https://odooctl.github.io/docs/plans/m10-onboarding-catalog/">
+        <link rel="canonical" href="https://odooctl.github.io/docs/progressive-deployment/">
       
       
+        <link rel="prev" href="../gitops/">
+      
+      
+        <link rel="next" href="../local-simulation/">
       
       
         
       
       
-      <link rel="icon" href="../../assets/favicon.svg">
+      <link rel="icon" href="../assets/favicon.svg">
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
       
-        <title>M10 — Onboarding Catalog and Templates - odooctl</title>
+        <title>Progressive deployment - odooctl</title>
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
       
       
 
@@ -49,9 +53,9 @@
       
     
     
-      <link rel="stylesheet" href="../../stylesheets/vercel.css">
+      <link rel="stylesheet" href="../stylesheets/vercel.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -74,7 +78,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#m10-onboarding-catalog-and-templates" class="md-skip">
+        <a href="#progressive-deployment-and-rollback" class="md-skip">
           Skip to content
         </a>
       
@@ -92,7 +96,7 @@
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="https://odooctl.github.io/" title="odooctl" class="md-header__button md-logo" aria-label="odooctl" data-md-component="logo">
       
-  <img src="../../assets/logo.svg" alt="logo">
+  <img src="../assets/logo.svg" alt="logo">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -109,7 +113,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              M10 — Onboarding Catalog and Templates
+              Progressive deployment
             
           </span>
         </div>
@@ -203,7 +207,7 @@
   <label class="md-nav__title" for="__drawer">
     <a href="https://odooctl.github.io/" title="odooctl" class="md-nav__button md-logo" aria-label="odooctl" data-md-component="logo">
       
-  <img src="../../assets/logo.svg" alt="logo">
+  <img src="../assets/logo.svg" alt="logo">
 
     </a>
     odooctl
@@ -230,7 +234,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../.." class="md-nav__link">
+      <a href=".." class="md-nav__link">
         
   
   
@@ -309,7 +313,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../installation/" class="md-nav__link">
+      <a href="../installation/" class="md-nav__link">
         
   
   
@@ -337,7 +341,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../getting-started/" class="md-nav__link">
+      <a href="../getting-started/" class="md-nav__link">
         
   
   
@@ -365,7 +369,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../configuration/" class="md-nav__link">
+      <a href="../configuration/" class="md-nav__link">
         
   
   
@@ -393,7 +397,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../execution-modes/" class="md-nav__link">
+      <a href="../execution-modes/" class="md-nav__link">
         
   
   
@@ -421,7 +425,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../examples/" class="md-nav__link">
+      <a href="../examples/" class="md-nav__link">
         
   
   
@@ -508,7 +512,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../deployment/" class="md-nav__link">
+      <a href="../deployment/" class="md-nav__link">
         
   
   
@@ -536,7 +540,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../backup-restore/" class="md-nav__link">
+      <a href="../backup-restore/" class="md-nav__link">
         
   
   
@@ -564,7 +568,63 @@
   
   
     <li class="md-nav__item">
-      <a href="../../staging-clone/" class="md-nav__link">
+      <a href="../pitr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PostgreSQL PITR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../filestore-storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Object-storage filestores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../staging-clone/" class="md-nav__link">
         
   
   
@@ -592,7 +652,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../rollback/" class="md-nav__link">
+      <a href="../rollback/" class="md-nav__link">
         
   
   
@@ -620,7 +680,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../environments/" class="md-nav__link">
+      <a href="../environments/" class="md-nav__link">
         
   
   
@@ -648,7 +708,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../doctor/" class="md-nav__link">
+      <a href="../doctor/" class="md-nav__link">
         
   
   
@@ -676,7 +736,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../disaster-recovery/" class="md-nav__link">
+      <a href="../disaster-recovery/" class="md-nav__link">
         
   
   
@@ -704,7 +764,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../odoo-versions/" class="md-nav__link">
+      <a href="../odoo-versions/" class="md-nav__link">
         
   
   
@@ -732,7 +792,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../migration/" class="md-nav__link">
+      <a href="../migration/" class="md-nav__link">
         
   
   
@@ -764,8 +824,10 @@
       
   
   
+    
   
   
+  
     
     
     
@@ -776,11 +838,11 @@
       
     
     
-    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
         
           
           <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
@@ -801,7 +863,7 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
           <label class="md-nav__title" for="__nav_4">
             <span class="md-nav__icon md-icon"></span>
             
@@ -819,7 +881,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../web-ui/" class="md-nav__link">
+      <a href="../web-ui/" class="md-nav__link">
         
   
   
@@ -847,7 +909,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../api/" class="md-nav__link">
+      <a href="../api/" class="md-nav__link">
         
   
   
@@ -875,7 +937,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../runner-architecture/" class="md-nav__link">
+      <a href="../runner-architecture/" class="md-nav__link">
         
   
   
@@ -903,7 +965,188 @@
   
   
     <li class="md-nav__item">
-      <a href="../../domains-ssl/" class="md-nav__link">
+      <a href="../kubernetes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kubernetes runtime
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gitops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitOps & PR environments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Progressive deployment
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Progressive deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#capability-matrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Capability matrix
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#database-migration-limitation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Database migration limitation
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-simulation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    k3d + Tilt simulation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../domains-ssl/" class="md-nav__link">
         
   
   
@@ -931,7 +1174,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../catalog/" class="md-nav__link">
+      <a href="../catalog/" class="md-nav__link">
         
   
   
@@ -1018,7 +1261,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../security/" class="md-nav__link">
+      <a href="../security/" class="md-nav__link">
         
   
   
@@ -1046,7 +1289,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../rbac/" class="md-nav__link">
+      <a href="../rbac/" class="md-nav__link">
         
   
   
@@ -1133,7 +1376,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../CONTRIBUTING/" class="md-nav__link">
+      <a href="../CONTRIBUTING/" class="md-nav__link">
         
   
   
@@ -1161,7 +1404,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../CODE_OF_CONDUCT/" class="md-nav__link">
+      <a href="../CODE_OF_CONDUCT/" class="md-nav__link">
         
   
   
@@ -1189,7 +1432,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../SECURITY/" class="md-nav__link">
+      <a href="../SECURITY/" class="md-nav__link">
         
   
   
@@ -1244,10 +1487,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#goal" class="md-nav__link">
+  <a href="#capability-matrix" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Goal
+        Capability matrix
       
     </span>
   </a>
@@ -1255,54 +1498,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#files-to-create" class="md-nav__link">
+  <a href="#database-migration-limitation" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Files to create
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#manifest-types" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Manifest types
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#rules" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Rules
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#cli" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        CLI
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#acceptance-criteria" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Acceptance criteria
+        Database migration limitation
       
     </span>
   </a>
@@ -1329,49 +1528,74 @@
   
 
 
-<h1 id="m10-onboarding-catalog-and-templates">M10 — Onboarding Catalog and Templates<a class="headerlink" href="#m10-onboarding-catalog-and-templates" title="Permanent link">&para;</a></h1>
-<h2 id="goal">Goal<a class="headerlink" href="#goal" title="Permanent link">&para;</a></h2>
-<p>Turn the useful <code>community-sh</code> template idea into an Odoo ecosystem catalog for stacks, addons, and companion services.</p>
-<h2 id="files-to-create">Files to create<a class="headerlink" href="#files-to-create" title="Permanent link">&para;</a></h2>
-<ul>
-<li><code>odooctl/catalog/__init__.py</code></li>
-<li><code>odooctl/catalog/schema.py</code></li>
-<li><code>odooctl/catalog/registry.py</code></li>
-<li><code>odooctl/catalog/render.py</code></li>
-<li><code>odooctl/catalog/manifests/odoo-19-community.yaml</code></li>
-<li><code>odooctl/catalog/manifests/odoo-18-community.yaml</code></li>
-<li><code>odooctl/catalog/manifests/oca-web.yaml</code></li>
-<li><code>odooctl/catalog/manifests/companions.yaml</code></li>
-<li><code>odooctl/commands/catalog.py</code></li>
-<li><code>docs/catalog.md</code></li>
-</ul>
-<h2 id="manifest-types">Manifest types<a class="headerlink" href="#manifest-types" title="Permanent link">&para;</a></h2>
-<ul>
-<li><code>StackTemplate</code>: Odoo image, Postgres image, compose defaults, ports, volumes.</li>
-<li><code>AddonSource</code>: OCA/private/Enterprise repo, ref, subpath, auth env.</li>
-<li><code>AddonPack</code>: grouped addon sources.</li>
-<li><code>CompanionService</code>: pgAdmin, MailHog, Metabase, n8n, MinIO, monitoring.</li>
-</ul>
-<h2 id="rules">Rules<a class="headerlink" href="#rules" title="Permanent link">&para;</a></h2>
-<ul>
-<li>Prefer pinned image digests/versions.</li>
-<li>No floating <code>latest</code> in bundled production templates.</li>
-<li>Private credentials are env/secret references only.</li>
-<li>Catalog is declarative, not a package manager.</li>
-</ul>
-<h2 id="cli">CLI<a class="headerlink" href="#cli" title="Permanent link">&para;</a></h2>
-<ul>
-<li><code>odooctl catalog list</code></li>
-<li><code>odooctl catalog show &lt;id&gt;</code></li>
-<li><code>odooctl catalog add &lt;manifest&gt;</code></li>
-</ul>
-<h2 id="acceptance-criteria">Acceptance criteria<a class="headerlink" href="#acceptance-criteria" title="Permanent link">&para;</a></h2>
-<ul>
-<li>Catalog entries validate.</li>
-<li>Setup wizard consumes catalog.</li>
-<li>User manifests can extend bundled catalog.</li>
-<li>A catalog-generated project validates and deploys.</li>
-</ul>
+<h1 id="progressive-deployment-and-rollback">Progressive deployment and rollback<a class="headerlink" href="#progressive-deployment-and-rollback" title="Permanent link">&para;</a></h1>
+<p>Each environment selects a rollout strategy:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">runtime</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">kubernetes</span>
+<span class="w">  </span><span class="nt">canary_provider</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nginx</span>
+
+<span class="nt">environments</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">production</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">rollout_strategy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">blue_green</span>
+<span class="w">    </span><span class="nt">auto_rollback</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="nt">staging</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">rollout_strategy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">canary</span>
+<span class="w">    </span><span class="nt">canary_percent</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10</span>
+</code></pre></div>
+<h2 id="capability-matrix">Capability matrix<a class="headerlink" href="#capability-matrix" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Runtime</th>
+<th><code>recreate</code></th>
+<th><code>rolling</code></th>
+<th><code>blue_green</code></th>
+<th><code>canary</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Docker Compose</td>
+<td>yes</td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Kubernetes</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>with <code>canary_provider: nginx</code></td>
+</tr>
+</tbody>
+</table>
+<p>Unsupported combinations fail during configuration validation, before a
+deployment mutates data or workloads.</p>
+<p><code>rolling</code> uses Kubernetes Deployment readiness and native <code>rollout undo</code>.
+<code>blue_green</code> creates a revision-named candidate Deployment and Service, waits
+for the Odoo HTTP readiness probe, runs module updates in the candidate,
+switches the stable Service, performs the public health check, and only then
+converges the canonical workload and removes the candidate.</p>
+<p><code>canary</code> adds a temporary NGINX canary Ingress at <code>canary_percent</code>, verifies
+readiness and public health, then follows the same stable-Service promotion.
+Candidate resources carry the normal ownership labels plus an immutable
+revision label. Cleanup and rollback refuse resources with mismatched labels.</p>
+<p>On rollout-status, candidate, or public-health failure, <code>auto_rollback: true</code>
+restores the prior Service selector or runs native Deployment undo. Protected
+environments also restore their pre-deploy portable backup when a database
+mutation may have occurred. Deployment metadata records the selected strategy
+and workload rollback result.</p>
+<h2 id="database-migration-limitation">Database migration limitation<a class="headerlink" href="#database-migration-limitation" title="Permanent link">&para;</a></h2>
+<p>Odoo module updates mutate a database shared by old and new application
+workloads. Keeping the old workload available does not make an incompatible
+schema migration zero-downtime, and application rollback alone cannot reverse
+that schema. odooctl prints this warning for every progressive rollout with
+module updates.</p>
+<p>Use backward-compatible expand/migrate/contract changes across separate
+deployments where uninterrupted service matters. For protected environments,
+the pre-deploy database and filestore backup remains the authoritative rollback
+boundary.</p>
 
 
 
@@ -1427,10 +1651,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "content.code.copy", "search.suggest"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "content.code.copy", "search.suggest"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
       
     
   </body>

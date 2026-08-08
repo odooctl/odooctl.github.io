@@ -6,31 +6,35 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="CLI-first, Odoo-aware control plane for self-hosted Odoo on Docker Compose">
+        <meta name="description" content="CLI-first, Odoo-aware control plane for self-hosted Odoo on Compose and Kubernetes">
       
       
       
-        <link rel="canonical" href="https://odooctl.github.io/docs/plans/m12-api-runner/">
+        <link rel="canonical" href="https://odooctl.github.io/docs/local-simulation/">
       
       
+        <link rel="prev" href="../progressive-deployment/">
+      
+      
+        <link rel="next" href="../domains-ssl/">
       
       
         
       
       
-      <link rel="icon" href="../../assets/favicon.svg">
+      <link rel="icon" href="../assets/favicon.svg">
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
       
-        <title>M12 — Local API and Privileged Runner - odooctl</title>
+        <title>k3d + Tilt simulation - odooctl</title>
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
       
       
 
@@ -49,9 +53,9 @@
       
     
     
-      <link rel="stylesheet" href="../../stylesheets/vercel.css">
+      <link rel="stylesheet" href="../stylesheets/vercel.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -74,7 +78,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#m12-local-api-and-privileged-runner" class="md-skip">
+        <a href="#k3d-tilt-local-production-simulation" class="md-skip">
           Skip to content
         </a>
       
@@ -92,7 +96,7 @@
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="https://odooctl.github.io/" title="odooctl" class="md-header__button md-logo" aria-label="odooctl" data-md-component="logo">
       
-  <img src="../../assets/logo.svg" alt="logo">
+  <img src="../assets/logo.svg" alt="logo">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -109,7 +113,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              M12 — Local API and Privileged Runner
+              k3d + Tilt simulation
             
           </span>
         </div>
@@ -203,7 +207,7 @@
   <label class="md-nav__title" for="__drawer">
     <a href="https://odooctl.github.io/" title="odooctl" class="md-nav__button md-logo" aria-label="odooctl" data-md-component="logo">
       
-  <img src="../../assets/logo.svg" alt="logo">
+  <img src="../assets/logo.svg" alt="logo">
 
     </a>
     odooctl
@@ -230,7 +234,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../.." class="md-nav__link">
+      <a href=".." class="md-nav__link">
         
   
   
@@ -309,7 +313,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../installation/" class="md-nav__link">
+      <a href="../installation/" class="md-nav__link">
         
   
   
@@ -337,7 +341,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../getting-started/" class="md-nav__link">
+      <a href="../getting-started/" class="md-nav__link">
         
   
   
@@ -365,7 +369,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../configuration/" class="md-nav__link">
+      <a href="../configuration/" class="md-nav__link">
         
   
   
@@ -393,7 +397,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../execution-modes/" class="md-nav__link">
+      <a href="../execution-modes/" class="md-nav__link">
         
   
   
@@ -421,7 +425,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../examples/" class="md-nav__link">
+      <a href="../examples/" class="md-nav__link">
         
   
   
@@ -508,7 +512,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../deployment/" class="md-nav__link">
+      <a href="../deployment/" class="md-nav__link">
         
   
   
@@ -536,7 +540,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../backup-restore/" class="md-nav__link">
+      <a href="../backup-restore/" class="md-nav__link">
         
   
   
@@ -564,7 +568,63 @@
   
   
     <li class="md-nav__item">
-      <a href="../../staging-clone/" class="md-nav__link">
+      <a href="../pitr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PostgreSQL PITR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../filestore-storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Object-storage filestores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../staging-clone/" class="md-nav__link">
         
   
   
@@ -592,7 +652,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../rollback/" class="md-nav__link">
+      <a href="../rollback/" class="md-nav__link">
         
   
   
@@ -620,7 +680,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../environments/" class="md-nav__link">
+      <a href="../environments/" class="md-nav__link">
         
   
   
@@ -648,7 +708,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../doctor/" class="md-nav__link">
+      <a href="../doctor/" class="md-nav__link">
         
   
   
@@ -676,7 +736,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../disaster-recovery/" class="md-nav__link">
+      <a href="../disaster-recovery/" class="md-nav__link">
         
   
   
@@ -704,7 +764,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../odoo-versions/" class="md-nav__link">
+      <a href="../odoo-versions/" class="md-nav__link">
         
   
   
@@ -732,7 +792,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../migration/" class="md-nav__link">
+      <a href="../migration/" class="md-nav__link">
         
   
   
@@ -764,8 +824,10 @@
       
   
   
+    
   
   
+  
     
     
     
@@ -776,11 +838,11 @@
       
     
     
-    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
         
           
           <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
@@ -801,7 +863,7 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
           <label class="md-nav__title" for="__nav_4">
             <span class="md-nav__icon md-icon"></span>
             
@@ -819,7 +881,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../web-ui/" class="md-nav__link">
+      <a href="../web-ui/" class="md-nav__link">
         
   
   
@@ -847,7 +909,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../api/" class="md-nav__link">
+      <a href="../api/" class="md-nav__link">
         
   
   
@@ -875,7 +937,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../runner-architecture/" class="md-nav__link">
+      <a href="../runner-architecture/" class="md-nav__link">
         
   
   
@@ -903,7 +965,210 @@
   
   
     <li class="md-nav__item">
-      <a href="../../domains-ssl/" class="md-nav__link">
+      <a href="../kubernetes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kubernetes runtime
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gitops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitOps & PR environments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../progressive-deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Progressive deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    k3d + Tilt simulation
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    k3d + Tilt simulation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuration
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#render-and-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Render and run
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lifecycle-smoke" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lifecycle smoke
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ownership-safe-teardown" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ownership-safe teardown
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../domains-ssl/" class="md-nav__link">
         
   
   
@@ -931,7 +1196,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../catalog/" class="md-nav__link">
+      <a href="../catalog/" class="md-nav__link">
         
   
   
@@ -1018,7 +1283,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../security/" class="md-nav__link">
+      <a href="../security/" class="md-nav__link">
         
   
   
@@ -1046,7 +1311,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../rbac/" class="md-nav__link">
+      <a href="../rbac/" class="md-nav__link">
         
   
   
@@ -1133,7 +1398,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../CONTRIBUTING/" class="md-nav__link">
+      <a href="../CONTRIBUTING/" class="md-nav__link">
         
   
   
@@ -1161,7 +1426,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../CODE_OF_CONDUCT/" class="md-nav__link">
+      <a href="../CODE_OF_CONDUCT/" class="md-nav__link">
         
   
   
@@ -1189,7 +1454,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../SECURITY/" class="md-nav__link">
+      <a href="../SECURITY/" class="md-nav__link">
         
   
   
@@ -1244,10 +1509,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#goal" class="md-nav__link">
+  <a href="#configuration" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Goal
+        Configuration
       
     </span>
   </a>
@@ -1255,10 +1520,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#locked-technology-and-deployment-scope" class="md-nav__link">
+  <a href="#render-and-run" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Locked technology and deployment scope
+        Render and run
       
     </span>
   </a>
@@ -1266,10 +1531,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#files-to-create" class="md-nav__link">
+  <a href="#lifecycle-smoke" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Files to create
+        Lifecycle smoke
       
     </span>
   </a>
@@ -1277,43 +1542,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#api-routes" class="md-nav__link">
+  <a href="#ownership-safe-teardown" class="md-nav__link">
     <span class="md-ellipsis">
       
-        API routes
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#commands" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Commands
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#queue-model" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Queue model
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#acceptance-criteria" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Acceptance criteria
+        Ownership-safe teardown
       
     </span>
   </a>
@@ -1340,72 +1572,74 @@
   
 
 
-<h1 id="m12-local-api-and-privileged-runner">M12 — Local API and Privileged Runner<a class="headerlink" href="#m12-local-api-and-privileged-runner" title="Permanent link">&para;</a></h1>
-<h2 id="goal">Goal<a class="headerlink" href="#goal" title="Permanent link">&para;</a></h2>
-<p>Expose services over an optional local API and execute mutations through a privileged runner.</p>
-<h2 id="locked-technology-and-deployment-scope">Locked technology and deployment scope<a class="headerlink" href="#locked-technology-and-deployment-scope" title="Permanent link">&para;</a></h2>
+<h1 id="k3d-tilt-local-production-simulation">k3d + Tilt local production simulation<a class="headerlink" href="#k3d-tilt-local-production-simulation" title="Permanent link">&para;</a></h1>
+<p>The local simulation creates one disposable k3d cluster whose name combines
+the configured project name with a hash of the absolute project root. Two
+checkouts of the same project therefore cannot collide.</p>
+<h2 id="configuration">Configuration<a class="headerlink" href="#configuration" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="nt">runtime</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">kubernetes</span>
+<span class="w">  </span><span class="nt">namespace_template</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;{project}-{environment}&quot;</span>
+
+<span class="nt">local_simulation</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="nt">environment</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">development</span>
+<span class="w">  </span><span class="nt">output_path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">.odooctl/local</span>
+<span class="w">  </span><span class="nt">cluster_prefix</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">odooctl</span>
+<span class="w">  </span><span class="nt">k3s_image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rancher/k3s:v1.31.5-k3s1</span>
+<span class="w">  </span><span class="nt">http_port</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">18069</span>
+<span class="w">  </span><span class="nt">postgres_port</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">15432</span>
+<span class="w">  </span><span class="nt">postgres_image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">postgres:16</span>
+<span class="w">  </span><span class="nt">build_context</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">.</span>
+<span class="w">  </span><span class="nt">dockerfile</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Dockerfile</span>
+<span class="w">  </span><span class="nt">live_update_paths</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">addons</span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="nt">rollout_timeout_seconds</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">90</span>
+</code></pre></div>
+<p>Pin the k3s, PostgreSQL, base Odoo, and project image versions to keep the
+simulation reproducible.</p>
+<h2 id="render-and-run">Render and run<a class="headerlink" href="#render-and-run" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>odooctl<span class="w"> </span><span class="nb">local</span><span class="w"> </span>render
+<span class="go">.odooctl/local/odooctl-acme-1a2b3c4d</span>
+
+<span class="gp">$ </span>odooctl<span class="w"> </span><span class="nb">local</span><span class="w"> </span>up
+<span class="go">cluster: odooctl-acme-1a2b3c4d</span>
+<span class="go">tilt: tilt up -f .../Tiltfile</span>
+</code></pre></div>
+<p>Rendering reuses the canonical Namespace, filestore PVC, Odoo Deployment,
+Service, and Ingress used by the production Kubernetes runtime. A disposable
+PostgreSQL Deployment and Service are added for local simulation. PostgreSQL
+uses trust authentication only inside this disposable project namespace, so no
+fake password or Secret value is written into YAML.</p>
+<p>The generated Tiltfile:</p>
 <ul>
-<li>API framework: FastAPI.</li>
-<li>UI delivery: static SPA served by <code>odooctl serve</code>.</li>
-<li>Installation: FastAPI/uvicorn remain optional extras.</li>
-<li>Deployment mode: single-host Docker Compose only in v1.</li>
-<li>Runner: local privileged runner on the same host.</li>
-<li>Out of scope for v1: remote SSH runner, multi-host runner fleet, Kubernetes, hosted SaaS worker pool.</li>
+<li>builds the configured Odoo image from the project Dockerfile;</li>
+<li>live-syncs configured addon paths;</li>
+<li>groups Odoo, PostgreSQL, and ingress resources;</li>
+<li>streams workload logs in the Tilt UI;</li>
+<li>exposes Odoo and PostgreSQL through local port forwards.</li>
 </ul>
-<h2 id="files-to-create">Files to create<a class="headerlink" href="#files-to-create" title="Permanent link">&para;</a></h2>
-<ul>
-<li><code>odooctl/api/__init__.py</code></li>
-<li><code>odooctl/api/app.py</code></li>
-<li><code>odooctl/api/auth.py</code></li>
-<li><code>odooctl/api/routes_projects.py</code></li>
-<li><code>odooctl/api/routes_operations.py</code></li>
-<li><code>odooctl/api/routes_backups.py</code></li>
-<li><code>odooctl/api/queue.py</code></li>
-<li><code>odooctl/runner/__init__.py</code></li>
-<li><code>odooctl/runner/worker.py</code></li>
-<li><code>odooctl/commands/serve.py</code></li>
-<li><code>odooctl/api/static.py</code> or equivalent static asset mount for SPA files</li>
-<li><code>odooctl/commands/runner.py</code></li>
-<li><code>docs/api.md</code></li>
-</ul>
-<h2 id="api-routes">API routes<a class="headerlink" href="#api-routes" title="Permanent link">&para;</a></h2>
-<ul>
-<li><code>GET /projects</code></li>
-<li><code>GET /projects/{project}</code></li>
-<li><code>GET /projects/{project}/environments</code></li>
-<li><code>GET /projects/{project}/environments/{env}</code></li>
-<li><code>GET /projects/{project}/doctor</code></li>
-<li><code>GET /projects/{project}/status</code></li>
-<li><code>POST /projects/{project}/operations</code></li>
-<li><code>GET /operations/{id}</code></li>
-<li><code>GET /operations/{id}/events</code></li>
-<li><code>POST /operations/{id}/cancel</code></li>
-<li><code>GET /projects/{project}/backups</code></li>
-<li><code>GET /projects/{project}/audit</code></li>
-</ul>
-<h2 id="commands">Commands<a class="headerlink" href="#commands" title="Permanent link">&para;</a></h2>
-<ul>
-<li><code>odooctl serve --host 127.0.0.1 --port 8787</code> serves API and static SPA</li>
-<li><code>odooctl runner</code></li>
-<li><code>odooctl runner --once</code></li>
-</ul>
-<h2 id="queue-model">Queue model<a class="headerlink" href="#queue-model" title="Permanent link">&para;</a></h2>
-<ul>
-<li>API writes queued operation records.</li>
-<li>Runner claims queued operations under lock.</li>
-<li>Runner executes service operations.</li>
-<li>Events are streamed from operation store.</li>
-</ul>
-<h2 id="acceptance-criteria">Acceptance criteria<a class="headerlink" href="#acceptance-criteria" title="Permanent link">&para;</a></h2>
-<ul>
-<li>API can list project/environment/status data.</li>
-<li>API can enqueue backup/clone.</li>
-<li>Runner executes queued operation.</li>
-<li>Event streaming works.</li>
-<li>API is localhost-only by default and serves the static SPA from the same process.</li>
-<li>Unauthenticated request fails.</li>
-<li>Viewer token cannot enqueue mutating operation.</li>
-</ul>
+<h2 id="lifecycle-smoke">Lifecycle smoke<a class="headerlink" href="#lifecycle-smoke" title="Permanent link">&para;</a></h2>
+<p>After <code>local up</code>, run:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>odooctl<span class="w"> </span><span class="nb">local</span><span class="w"> </span>smoke
+</code></pre></div>
+<p>The smoke workflow builds and imports the Odoo image, applies the canonical
+resources, waits for PostgreSQL and Odoo readiness, initializes an Odoo
+database, executes native Odoo neutralization, captures a custom-format
+PostgreSQL backup, restores and verifies it in a new database, starts an
+intentionally invalid rolling update, and verifies native rollout undo.</p>
+<p>The real integration test is opt-in because it pulls container images:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span><span class="nv">ODOOCTL_RUN_K3D</span><span class="o">=</span><span class="m">1</span><span class="w"> </span>uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>-m<span class="w"> </span>integration<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>tests/integration/test_k3d_lifecycle.py<span class="w"> </span>-q
+</code></pre></div>
+<h2 id="ownership-safe-teardown">Ownership-safe teardown<a class="headerlink" href="#ownership-safe-teardown" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>odooctl<span class="w"> </span><span class="nb">local</span><span class="w"> </span>down<span class="w"> </span>--yes
+</code></pre></div>
+<p>An <code>ownership.json</code> record is written only after k3d reports successful cluster
+creation. Teardown validates its schema, exact cluster name, project,
+environment, and absolute project root before calling <code>k3d cluster delete</code>
+with that literal name. It refuses a missing, symlinked, malformed, or
+mismatched record and never performs label-wide or prefix-wide deletion.</p>
+<p>See <code>examples/k3d/</code> for a ready-to-run fixture.</p>
 
 
 
@@ -1461,10 +1695,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "content.code.copy", "search.suggest"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "content.code.copy", "search.suggest"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
       
     
   </body>

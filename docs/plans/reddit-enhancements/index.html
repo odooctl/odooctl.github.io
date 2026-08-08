@@ -6,11 +6,11 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="CLI-first, Odoo-aware control plane for self-hosted Odoo on Docker Compose">
+        <meta name="description" content="CLI-first, Odoo-aware control plane for self-hosted Odoo on Compose and Kubernetes">
       
       
       
-        <link rel="canonical" href="https://odooctl.github.io/docs/plans/m13-web-ui-mvp/">
+        <link rel="canonical" href="https://odooctl.github.io/docs/plans/reddit-enhancements/">
       
       
       
@@ -23,7 +23,7 @@
     
     
       
-        <title>M13 — Web UI MVP - odooctl</title>
+        <title>Reddit feedback enhancement program - odooctl</title>
       
     
     
@@ -74,7 +74,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#m13-web-ui-mvp" class="md-skip">
+        <a href="#reddit-feedback-enhancement-program" class="md-skip">
           Skip to content
         </a>
       
@@ -109,7 +109,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              M13 — Web UI MVP
+              Reddit feedback enhancement program
             
           </span>
         </div>
@@ -564,6 +564,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../pitr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PostgreSQL PITR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../filestore-storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Object-storage filestores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../staging-clone/" class="md-nav__link">
         
   
@@ -883,6 +939,118 @@
     
   
     Runner architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../kubernetes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kubernetes runtime
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gitops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitOps & PR environments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../progressive-deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Progressive deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../local-simulation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    k3d + Tilt simulation
   
 
     
@@ -1244,10 +1412,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#goal" class="md-nav__link">
+  <a href="#why-this-program-exists" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Goal
+        Why this program exists
       
     </span>
   </a>
@@ -1255,10 +1423,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#locked-ui-technology" class="md-nav__link">
+  <a href="#compatibility-rules" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Locked UI technology
+        Compatibility rules
       
     </span>
   </a>
@@ -1266,54 +1434,137 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#ux-lessons-to-borrow" class="md-nav__link">
+  <a href="#commit-and-delivery-map" class="md-nav__link">
     <span class="md-ellipsis">
       
-        UX lessons to borrow
+        Commit and delivery map
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Commit and delivery map">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#r1-native-odoo-neutralization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        R1 — Native Odoo neutralization
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#pages" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#r2-snapshot-disaster-recovery-providers" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Pages
+        R2 — Snapshot disaster-recovery providers
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#environment-detail-tabs" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#r3-scheduled-off-site-backup-and-restore-verification" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Environment detail tabs
+        R3 — Scheduled off-site backup and restore verification
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#files-to-create" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#r4-postgresql-wal-archiving-and-pitr" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Files to create
+        R4 — PostgreSQL WAL archiving and PITR
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#acceptance-criteria" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#r5-object-storage-filestore" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Acceptance criteria
+        R5 — Object-storage filestore
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#r6-runtimeorchestrator-abstraction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        R6 — Runtime/orchestrator abstraction
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#r7-k3skubernetes-runtime" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        R7 — k3s/Kubernetes runtime
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#r8-gitops-and-ephemeral-pull-request-environments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        R8 — GitOps and ephemeral pull-request environments
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#r9-progressive-deployment-and-automated-rollback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        R9 — Progressive deployment and automated rollback
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#r10-k3d-tilt-local-production-simulation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        R10 — k3d + Tilt local production simulation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#final-acceptance-gate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Final acceptance gate
       
     </span>
   </a>
@@ -1340,79 +1591,147 @@
   
 
 
-<h1 id="m13-web-ui-mvp">M13 — Web UI MVP<a class="headerlink" href="#m13-web-ui-mvp" title="Permanent link">&para;</a></h1>
-<h2 id="goal">Goal<a class="headerlink" href="#goal" title="Permanent link">&para;</a></h2>
-<p>Build a web dashboard on top of the API that gives users Odoo.sh-like workflows without duplicating backend logic.</p>
-<h2 id="locked-ui-technology">Locked UI technology<a class="headerlink" href="#locked-ui-technology" title="Permanent link">&para;</a></h2>
-<p>Use a <strong>static SPA served by <code>odooctl serve</code></strong>. The backend API is FastAPI from M12.</p>
-<p>Rules:</p>
-<ul>
-<li>UI talks only to API endpoints.</li>
-<li>UI does not shell out to CLI.</li>
-<li>UI does not import service/adapters directly.</li>
-<li>No Django-style monolith.</li>
-<li>No server-rendered app logic that duplicates services.</li>
-<li>Built SPA assets are packaged and served by FastAPI.</li>
-</ul>
-<h2 id="ux-lessons-to-borrow">UX lessons to borrow<a class="headerlink" href="#ux-lessons-to-borrow" title="Permanent link">&para;</a></h2>
-<p>From <code>community-sh</code>, borrow:</p>
-<ul>
-<li>friendly dashboard</li>
-<li>New Instance button</li>
-<li>instance/environment detail page</li>
-<li>tabs for status/logs/backups/domains/modules/operations</li>
-<li>one-click clone/duplicate concept</li>
-<li>visible URLs and copy buttons</li>
-<li>logs and operation feedback</li>
-</ul>
-<p>Do not borrow:</p>
-<ul>
-<li>Docker socket in web tier</li>
-<li>arbitrary console as a casual feature</li>
-<li>weak defaults</li>
-<li>synchronous HTTP deploys</li>
-</ul>
-<h2 id="pages">Pages<a class="headerlink" href="#pages" title="Permanent link">&para;</a></h2>
+<h1 id="reddit-feedback-enhancement-program">Reddit feedback enhancement program<a class="headerlink" href="#reddit-feedback-enhancement-program" title="Permanent link">&para;</a></h1>
+<p>Date: 2026-07-30
+Status: COMPLETE
+Branch: <code>codex/reddit-enhancements</code></p>
+<p>Implemented through: R10 (k3d + Tilt local production simulation)</p>
+<h2 id="why-this-program-exists">Why this program exists<a class="headerlink" href="#why-this-program-exists" title="Permanent link">&para;</a></h2>
+<p>Feedback from the July 2026 r/Odoo discussion highlighted two useful truths:</p>
 <ol>
-<li>Projects page</li>
-<li>Import existing project flow</li>
-<li>New project/setup flow</li>
-<li>Environments page</li>
-<li>Environment detail page</li>
-<li>Operations page</li>
-<li>Backups page/tab</li>
-<li>Doctor page/tab</li>
-<li>Domains page/tab</li>
-<li>Settings/security page</li>
+<li>odooctl should reuse native Odoo behavior when it provides a stable,
+   recognizable outcome instead of reimplementing the same operation.</li>
+<li>The Odoo-specific workflow should not be permanently coupled to Docker
+   Compose. Compose remains the default for a single VM, while the same safety
+   model should be able to target k3s/Kubernetes and GitOps deployments.</li>
 </ol>
-<h2 id="environment-detail-tabs">Environment detail tabs<a class="headerlink" href="#environment-detail-tabs" title="Permanent link">&para;</a></h2>
+<p>This document is the authoritative implementation plan for that feedback. Each
+feature group lands as a separate commit on one branch and is delivered through
+one pull request.</p>
+<h2 id="compatibility-rules">Compatibility rules<a class="headerlink" href="#compatibility-rules" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Overview</li>
-<li>Doctor</li>
-<li>Operations</li>
-<li>Logs</li>
-<li>Backups</li>
-<li>Clone/Promote</li>
-<li>Modules</li>
-<li>Domains/SSL</li>
-<li>Schedule</li>
+<li>Existing <code>runtime.type: docker_compose</code> projects must keep working without
+  configuration changes.</li>
+<li>Existing full backups remain restorable.</li>
+<li>PostgreSQL dumps and matching filestores continue to share one manifest and
+  one backup identity.</li>
+<li>VM or volume snapshots are disaster-recovery artifacts, never substitutes
+  for portable database + filestore backups.</li>
+<li>Production-to-non-production copies must remain fail-closed: if native or
+  extended neutralization cannot complete, the database is not promoted.</li>
+<li>Secrets must not appear in subprocess argv, generated manifests, operation
+  events, logs, or Kubernetes resources generated by odooctl.</li>
+<li>Docker Compose, Kubernetes, and GitOps paths expose the same operation
+  lifecycle and verification result wherever the underlying platform supports
+  it.</li>
 </ul>
-<h2 id="files-to-create">Files to create<a class="headerlink" href="#files-to-create" title="Permanent link">&para;</a></h2>
+<h2 id="commit-and-delivery-map">Commit and delivery map<a class="headerlink" href="#commit-and-delivery-map" title="Permanent link">&para;</a></h2>
+<h3 id="r1-native-odoo-neutralization">R1 — Native Odoo neutralization<a class="headerlink" href="#r1-native-odoo-neutralization" title="Permanent link">&para;</a></h3>
 <ul>
-<li><code>odooctl/web/README.md</code></li>
-<li><code>odooctl/web/</code> app structure</li>
-<li>packaged built assets under <code>odooctl/web/dist/</code></li>
-<li><code>docs/web-ui.md</code></li>
+<li>Detect the native <code>odoo-bin neutralize</code> capability inside the configured Odoo
+  runtime.</li>
+<li>Run it against the temporary database during protected-source clone/restore,
+  before the database swap.</li>
+<li>Keep odooctl's SQL neutralizers as an extension pass for surfaces not covered
+  by native Odoo.</li>
+<li>Support an explicit policy: <code>required</code>, <code>preferred</code>, or <code>disabled</code>.</li>
+<li>Record which native and extended checks ran without storing credentials.</li>
+<li>Test supported, unsupported, failed, and disabled paths across the supported
+  Odoo version configuration.</li>
 </ul>
-<h2 id="acceptance-criteria">Acceptance criteria<a class="headerlink" href="#acceptance-criteria" title="Permanent link">&para;</a></h2>
+<h3 id="r2-snapshot-disaster-recovery-providers">R2 — Snapshot disaster-recovery providers<a class="headerlink" href="#r2-snapshot-disaster-recovery-providers" title="Permanent link">&para;</a></h3>
 <ul>
-<li><code>odooctl serve</code> serves the FastAPI API and packaged static SPA.</li>
-<li>UI reads projects/environments through API.</li>
-<li>Clone production → staging enqueues operation and streams events.</li>
-<li>Backups and operations render live data.</li>
-<li>Destructive actions require typed confirmation.</li>
-<li>UI hides/disables actions based on RBAC.</li>
-<li>UI has no direct Docker/Compose access.</li>
+<li>Add a provider interface for pre-deploy/explicit DR snapshots.</li>
+<li>Ship command providers for documented VM platforms plus a no-provider mode.</li>
+<li>Keep snapshots in a distinct manifest/index from portable backups.</li>
+<li>Require restore commands to be explicit and typed-confirmed.</li>
+<li>Document that snapshot scheduling is coarse DR protection, not an hourly
+  database-backup policy.</li>
+</ul>
+<h3 id="r3-scheduled-off-site-backup-and-restore-verification">R3 — Scheduled off-site backup and restore verification<a class="headerlink" href="#r3-scheduled-off-site-backup-and-restore-verification" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Extend schedules beyond rendering a single command so an hourly/daily backup
+  policy can include upload verification and periodic restore drills.</li>
+<li>Make remote-upload failure honest and configurable; production policies must
+  be able to fail when the configured off-site destination is unavailable.</li>
+<li>Add remote object verification and retention-aware pruning.</li>
+<li>Generate systemd/cron units for backup, remote verification, and DR drills.</li>
+</ul>
+<h3 id="r4-postgresql-wal-archiving-and-pitr">R4 — PostgreSQL WAL archiving and PITR<a class="headerlink" href="#r4-postgresql-wal-archiving-and-pitr" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Configure and validate WAL archive destinations independently of full backup
+  uploads.</li>
+<li>Record base-backup and WAL recovery metadata.</li>
+<li>Add PITR planning and restore-to-new-target operations; never overwrite a
+  live database directly.</li>
+<li>Verify recovery before an atomic database swap.</li>
+<li>Support S3-compatible destinations and document PostgreSQL prerequisites.</li>
+</ul>
+<h3 id="r5-object-storage-filestore">R5 — Object-storage filestore<a class="headerlink" href="#r5-object-storage-filestore" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Add a filestore backend contract: local path/volume, object mirror, or
+  POSIX-mounted object storage.</li>
+<li>Support S3-compatible upload/download/sync with checksums and deletion
+  controls.</li>
+<li>Add migration and verification commands that do not delete the source until
+  an explicit cutover.</li>
+<li>Keep Odoo-module-based object storage as an integration mode without assuming
+  a proprietary module.</li>
+</ul>
+<h3 id="r6-runtimeorchestrator-abstraction">R6 — Runtime/orchestrator abstraction<a class="headerlink" href="#r6-runtimeorchestrator-abstraction" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Replace direct <code>DockerComposeAdapter</code> construction in services with a runtime
+  protocol and factory.</li>
+<li>Preserve the Compose implementation as the default adapter.</li>
+<li>Move exec, rollout, logs, status, and Odoo-command execution behind the
+  protocol.</li>
+</ul>
+<h3 id="r7-k3skubernetes-runtime">R7 — k3s/Kubernetes runtime<a class="headerlink" href="#r7-k3skubernetes-runtime" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Add Kubernetes workload, namespace, service, secret-reference, exec, logs,
+  rollout, and status support.</li>
+<li>Make resources project/environment scoped and label every managed resource.</li>
+<li>Refuse deletion or mutation of resources not owned by the project labels.</li>
+<li>Support externally managed PostgreSQL as the primary production mode and
+  document CloudNativePG integration.</li>
+</ul>
+<h3 id="r8-gitops-and-ephemeral-pull-request-environments">R8 — GitOps and ephemeral pull-request environments<a class="headerlink" href="#r8-gitops-and-ephemeral-pull-request-environments" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Render declarative environment overlays without directly applying them.</li>
+<li>Add deterministic PR environment names, isolated domains/databases/
+  filestores, neutralized clone initialization, TTL metadata, and cleanup.</li>
+<li>Generate GitHub Actions/Argo CD examples that use short-lived credentials and
+  environment protection.</li>
+</ul>
+<h3 id="r9-progressive-deployment-and-automated-rollback">R9 — Progressive deployment and automated rollback<a class="headerlink" href="#r9-progressive-deployment-and-automated-rollback" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Add rollout strategies (<code>recreate</code>, <code>rolling</code>, <code>blue_green</code>, <code>canary</code>) with
+  capability checks per runtime.</li>
+<li>Keep old workloads available until Odoo-level health verification succeeds.</li>
+<li>Roll back automatically on health or rollout failure.</li>
+<li>Make database-mutation limitations explicit: application rollback cannot
+  promise zero downtime for an incompatible schema migration.</li>
+</ul>
+<h3 id="r10-k3d-tilt-local-production-simulation">R10 — k3d + Tilt local production simulation<a class="headerlink" href="#r10-k3d-tilt-local-production-simulation" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Provide a reproducible local cluster definition with unique project naming.</li>
+<li>Render the same Kubernetes resources used in production.</li>
+<li>Add Tilt resources for Odoo, PostgreSQL, ingress, logs, and development
+  rebuilds.</li>
+<li>Include a smoke test and teardown that only removes resources it created.</li>
+</ul>
+<h2 id="final-acceptance-gate">Final acceptance gate<a class="headerlink" href="#final-acceptance-gate" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Every feature group above has its own commit.</li>
+<li>Unit tests cover configuration validation, command construction, fail-closed
+  behavior, and ownership guards.</li>
+<li>Docker Compose lifecycle integration remains green for Odoo 17, 18, and 19.</li>
+<li>A disposable k3d lifecycle exercises deploy, native neutralization, backup,
+  restore verification, and progressive rollback.</li>
+<li>Documentation examples validate under the same configuration schema as the
+  CLI.</li>
+<li>A fresh security review finds no new high/medium issue.</li>
+<li>The branch is pushed and one PR contains the complete ordered commit series.</li>
 </ul>
 
 

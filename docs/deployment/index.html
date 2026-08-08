@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="CLI-first, Odoo-aware control plane for self-hosted Odoo on Docker Compose">
+        <meta name="description" content="CLI-first, Odoo-aware control plane for self-hosted Odoo on Compose and Kubernetes">
       
       
       
@@ -580,6 +580,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../pitr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PostgreSQL PITR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../filestore-storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Object-storage filestores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../staging-clone/" class="md-nav__link">
         
   
@@ -899,6 +955,118 @@
     
   
     Runner architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kubernetes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kubernetes runtime
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gitops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitOps & PR environments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../progressive-deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Progressive deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-simulation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    k3d + Tilt simulation
   
 
     
@@ -1273,6 +1441,24 @@
 
 <h1 id="deployment">Deployment<a class="headerlink" href="#deployment" title="Permanent link">&para;</a></h1>
 <p><code>odooctl deploy production --branch main</code> performs a pre-deploy backup, checks out/pulls the branch, pulls and starts Docker Compose services, runs module updates, performs health checks, and stores deployment metadata.</p>
+<p>When <code>snapshots.pre_deploy</code> is <code>preferred</code> or <code>required</code>, deployment of the
+protected environment bound by <code>snapshots.environment</code> is ordered as follows:</p>
+<ol>
+<li>create the portable database + filestore backup;</li>
+<li>request and verify completion of the configured provider snapshot;</li>
+<li>begin the code/image rollout.</li>
+</ol>
+<p>A required snapshot failure or pending status stops before rollout. With
+<code>preferred</code>, either condition is recorded in deployment metadata and the
+rollout continues; use <code>odooctl dr snapshot reconcile</code> to refresh pending
+provider state. The provider binding represents one infrastructure source, so
+another protected environment still gets its portable pre-deploy backup but
+does not reuse the bound source's provider snapshot.</p>
+<p>The automatic snapshot is tracked by its manifest and the enclosing deploy
+operation/audit record; it does not create a separate <code>snapshot_create</code>
+operation. Provider snapshots are coarse disaster-recovery artifacts, can
+remain billable until removed at the provider, and never replace the portable
+backup. See <a href="../disaster-recovery/">Disaster recovery</a>.</p>
 <p>Deploy refuses to run when the git worktree has uncommitted changes. Commit or stash local edits before deploying so the recorded metadata and checkout/pull steps describe an intentional, reproducible code state.</p>
 <p>If a production deploy fails, <code>odooctl deploy</code> may restart the service as a recovery attempt, but it does not automatically roll back code or data; use <code>odooctl rollback production --mode code</code> or <code>odooctl rollback production --mode full</code> for an explicit rollback.</p>
 <p><code>odooctl deploy staging --branch staging</code> follows the same flow without mandatory production backup.</p>

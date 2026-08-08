@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="CLI-first, Odoo-aware control plane for self-hosted Odoo on Docker Compose">
+        <meta name="description" content="CLI-first, Odoo-aware control plane for self-hosted Odoo on Compose and Kubernetes">
       
       
       
@@ -751,6 +751,62 @@
   
   
     <li class="md-nav__item">
+      <a href="pitr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PostgreSQL PITR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="filestore-storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Object-storage filestores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="staging-clone/" class="md-nav__link">
         
   
@@ -1070,6 +1126,118 @@
     
   
     Runner architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="kubernetes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kubernetes runtime
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="gitops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitOps & PR environments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="progressive-deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Progressive deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="local-simulation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    k3d + Tilt simulation
   
 
     
@@ -1593,11 +1761,24 @@
 <a href="LICENSE"><img alt="License: AGPL v3" src="https://img.shields.io/badge/License-AGPL_v3-blue.svg" /></a>
 <a href="https://github.com/odooctl/odooctl/blob/master/pyproject.toml"><img alt="Python 3.11+" src="https://img.shields.io/badge/python-3.11%2B-blue.svg" /></a>
 <a href="CONTRIBUTING/"><img alt="PRs Welcome" src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" /></a></p>
-<p><code>odooctl</code> is a CLI-first, Odoo-aware control plane for self-hosted Odoo on Docker Compose — think open-source Odoo.sh for your own server. It handles the operational lifecycle generic deploy tools miss: verified backups, sanitized staging clones, module updates, rollback, environment promotion, upgrade rehearsal, and health checks, all Odoo- and PostgreSQL-aware. It runs against the compose stack you already have; you keep your server, your data, and your compose files.</p>
+<p><code>odooctl</code> is a CLI-first, Odoo-aware control plane for self-hosted Odoo on
+Docker Compose or Kubernetes — think open-source Odoo.sh for your own
+infrastructure. It handles the operational lifecycle generic deploy tools miss:
+verified backups, sanitized staging clones, module updates, rollback,
+environment promotion, upgrade rehearsal, and health checks, all Odoo- and
+PostgreSQL-aware. Existing Compose projects remain the zero-migration default.</p>
 <h2 id="why-odooctl">Why odooctl<a class="headerlink" href="#why-odooctl" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Safety by default.</strong> Deploys to protected environments take a database + filestore backup first; failed module updates and failed health checks stop the deployment with a non-zero exit.</li>
 <li><strong>Verify before destroy.</strong> Restores land in a temporary database and are only swapped into place after the restore succeeds — a bad backup never destroys a working environment.</li>
+<li><strong>Off-host backup policy is explicit.</strong> S3 copies can be <code>required</code>,
+  <code>best_effort</code>, or <code>disabled</code>, with byte verification, project-scoped object
+  namespaces, and retention that never treats an unknown old upload as safe to
+  delete.</li>
+<li><strong>Filestore migrations verify every byte.</strong> Local paths and Docker volumes
+  can migrate to a POSIX object mount or a project-scoped S3-compatible
+  generation; cutover is explicit and source deletion is a separate,
+  fully-confirmed operation.</li>
 <li><strong>Staging clones you can trust.</strong> <code>odooctl clone production staging</code> sanitizes by default: mail servers, crons, payment providers, queue jobs, OAuth secrets, IAP tokens, and webhook URLs are neutralized — including wiping Odoo 19 WebAuthn passkeys — so staging cannot email customers or charge cards.</li>
 <li><strong>Adopt what you already run.</strong> <code>odooctl import</code> detects an existing compose deployment read-only, previews the generated config, and only writes on <code>--yes</code> — then registers the project, runs preflight checks, and takes a safety backup.</li>
 <li><strong>Protected environments.</strong> Production-tier environments require elevated confirmation for destructive operations, in the CLI, API, and web UI alike.</li>
@@ -1657,8 +1838,8 @@ odooctl<span class="w"> </span>status
 <td><a href="deployment/">docs/deployment.md</a></td>
 </tr>
 <tr>
-<td>Verified backups, safe restores</td>
-<td><code>odooctl backup --verify</code>, <code>odooctl restore</code></td>
+<td>Verified local/remote backups, safe restores</td>
+<td><code>odooctl backup --verify</code>, <code>odooctl backup-remote</code>, <code>odooctl restore</code></td>
 <td><a href="backup-restore/">docs/backup-restore.md</a></td>
 </tr>
 <tr>
@@ -1687,9 +1868,39 @@ odooctl<span class="w"> </span>status
 <td><a href="migration/">docs/migration.md</a></td>
 </tr>
 <tr>
-<td>Disaster-recovery drills</td>
-<td><code>odooctl dr drill</code></td>
+<td>Disaster recovery and provider snapshots</td>
+<td><code>odooctl dr drill</code>, <code>odooctl dr snapshot</code></td>
 <td><a href="disaster-recovery/">docs/disaster-recovery.md</a></td>
+</tr>
+<tr>
+<td>PostgreSQL WAL archiving and PITR</td>
+<td><code>odooctl pitr</code></td>
+<td><a href="pitr/">docs/pitr.md</a></td>
+</tr>
+<tr>
+<td>Object-storage filestore migration</td>
+<td><code>odooctl filestore</code></td>
+<td><a href="filestore-storage/">docs/filestore-storage.md</a></td>
+</tr>
+<tr>
+<td>Kubernetes runtime and production manifests</td>
+<td><code>odooctl deploy</code>, <code>odooctl logs</code>, <code>odooctl status</code></td>
+<td><a href="kubernetes/">docs/kubernetes.md</a></td>
+</tr>
+<tr>
+<td>GitOps and expiring PR environments</td>
+<td><code>odooctl gitops</code></td>
+<td><a href="gitops/">docs/gitops.md</a></td>
+</tr>
+<tr>
+<td>Progressive rollout and automated rollback</td>
+<td><code>odooctl deploy</code>, <code>odooctl promote</code></td>
+<td><a href="progressive-deployment/">docs/progressive-deployment.md</a></td>
+</tr>
+<tr>
+<td>k3d + Tilt production simulation</td>
+<td><code>odooctl local</code></td>
+<td><a href="local-simulation/">docs/local-simulation.md</a></td>
 </tr>
 <tr>
 <td>Domains / SSL via reverse proxy</td>
@@ -1712,12 +1923,17 @@ odooctl<span class="w"> </span>status
 <td><a href="catalog/">docs/catalog.md</a></td>
 </tr>
 <tr>
-<td>Scheduled backups / checks</td>
+<td>Scheduled backups / checks / DR drills</td>
 <td><code>odooctl schedule</code></td>
-<td><a href="getting-started/">docs/getting-started.md</a></td>
+<td><a href="backup-restore/#scheduling-backups-verification-and-drills">docs/backup-restore.md#scheduling-backups-verification-and-drills</a></td>
 </tr>
 </tbody>
 </table>
+<p>Provider snapshots are deliberately coarse DR artifacts: one provider source is
+bound to one environment, recovery is plan-only by default, and execution
+creates isolated resources only after exact snapshot/source confirmation. They
+supplement rather than replace portable database + filestore backups; see the
+<a href="disaster-recovery/#provider-snapshots">lifecycle and cost notes</a>.</p>
 <h2 id="web-ui">Web UI<a class="headerlink" href="#web-ui" title="Permanent link">&para;</a></h2>
 <p>The optional web UI is a no-build vanilla-JS SPA served by the local API:</p>
 <div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span><span class="s1">&#39;odooctl[api]&#39;</span>
@@ -1742,16 +1958,27 @@ odooctl<span class="w"> </span>--help
 </code></pre></div>
 <p>The host also needs Docker Engine with the Compose plugin and <code>tar</code>. With the recommended <code>execution_mode: docker</code>, PostgreSQL client tools run inside your DB container, so the host needs none. See <a href="installation/">docs/installation.md</a>.</p>
 <h2 id="development">Development<a class="headerlink" href="#development" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code>uv<span class="w"> </span>venv
-uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s1">&#39;.[dev]&#39;</span>
-pytest<span class="w"> </span>-q<span class="w">                              </span><span class="c1"># unit suite</span>
-pytest<span class="w"> </span>-m<span class="w"> </span>integration<span class="w"> </span>tests/integration<span class="w">  </span><span class="c1"># opt-in real-Odoo matrix (needs Docker)</span>
+<div class="highlight"><pre><span></span><code>uv<span class="w"> </span>sync<span class="w"> </span>--frozen<span class="w"> </span>--extra<span class="w"> </span>dev<span class="w"> </span>--extra<span class="w"> </span>api<span class="w">           </span><span class="c1"># exactly what CI installs</span>
+uv<span class="w"> </span>run<span class="w"> </span>--frozen<span class="w"> </span>pytest<span class="w"> </span>-q<span class="w">                          </span><span class="c1"># unit suite</span>
+uv<span class="w"> </span>run<span class="w"> </span>--frozen<span class="w"> </span>ruff<span class="w"> </span>check<span class="w"> </span>odooctl<span class="w"> </span>tests<span class="w">           </span><span class="c1"># lint</span>
+uv<span class="w"> </span>run<span class="w"> </span>--frozen<span class="w"> </span>pytest<span class="w"> </span>-m<span class="w"> </span>integration<span class="w"> </span>tests/integration<span class="w">  </span><span class="c1"># opt-in real-Odoo matrix (needs Docker)</span>
 </code></pre></div>
+<p><code>uv.lock</code> is authoritative — <code>--frozen</code> keeps your environment identical to
+CI's. See <a href="CONTRIBUTING/">CONTRIBUTING.md</a> for changing dependencies.</p>
 <h2 id="safety-defaults">Safety defaults<a class="headerlink" href="#safety-defaults" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Deploys to protected environments create database and filestore backups first.</li>
 <li>Module-update and health-check failures fail the deployment with a non-zero exit.</li>
 <li>Restores go into a temporary database and are swapped in only after success.</li>
+<li>DR drills restore into disposable PostgreSQL and Odoo containers on an
+  internal network with dedicated volumes; live services and data volumes are
+  never restore targets.</li>
+<li>PITR restores into an isolated PostgreSQL runtime and a new verified database
+  before an explicit, OID-fenced cutover. WAL recovery is database-only and
+  never claims to rewind the Odoo filestore.</li>
+<li>Filestore migration cutover re-verifies both the target and unchanged source;
+  source deletion is a separate operation requiring exact environment and
+  migration confirmations.</li>
 <li>Clone sanitization is on by default and disables mail, fetchmail, crons, payment providers, queue jobs, and automation rules; scrubs OAuth/IAP/webhook credentials; deletes Odoo 19 passkeys; and rewrites and freezes <code>web.base.url</code>.</li>
 <li>Secrets are referenced via environment variables (<code>password_env</code>) and redacted from logs, errors, and operation events; never commit secret values.</li>
 <li>The API/runner split is structurally enforced: <code>odooctl security runner-check</code> verifies the API layer imports no privileged adapters.</li>
