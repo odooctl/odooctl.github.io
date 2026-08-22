@@ -6,11 +6,11 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="CLI-first, Odoo-aware control plane for self-hosted Odoo on Compose and Kubernetes">
+        <meta name="description" content="CLI-first, Odoo-aware control plane for self-hosted Odoo on Docker Compose">
       
       
       
-        <link rel="canonical" href="https://odooctl.github.io/docs/migration/">
+        <link rel="canonical" href="https://odooctl.github.io/docs/0.2.0/migration/">
       
       
         <link rel="prev" href="../odoo-versions/">
@@ -55,6 +55,8 @@
     
       <link rel="stylesheet" href="../stylesheets/vercel.css">
     
+      <link rel="stylesheet" href="../_versioning/versioning.css">
+    
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -84,6 +86,23 @@
       
     </div>
     <div data-md-component="announce">
+      
+        <aside class="md-banner">
+          <div class="md-banner__inner md-grid md-typeset">
+            
+            
+<div class="odooctl-version-banner" data-docs-channel="stable">
+  <span><strong>odooctl 0.2.0</strong> · stable documentation</span>
+  
+  <label class="odooctl-version-picker" for="odooctl-version-selector">
+    Version
+    <select id="odooctl-version-selector" aria-label="Documentation version"></select>
+  </label>
+</div>
+
+          </div>
+          
+        </aside>
       
     </div>
     
@@ -550,62 +569,6 @@
     
   
     Backup & restore
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../pitr/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    PostgreSQL PITR
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../filestore-storage/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Object-storage filestores
   
 
     
@@ -1128,118 +1091,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../kubernetes/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Kubernetes runtime
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../gitops/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    GitOps & PR environments
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../progressive-deployment/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Progressive deployment
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../local-simulation/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    k3d + Tilt simulation
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../domains-ssl/" class="md-nav__link">
         
   
@@ -1526,7 +1377,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../SECURITY/" class="md-nav__link">
+      <a href="../security-policy/" class="md-nav__link">
         
   
   
@@ -1839,10 +1690,10 @@ with a clear message and a corrective <code>next_actions</code> entry pointing a
 <p>When <code>--openupgrade</code> is passed, the pinned branch for the target version is used.
 The pinned branches are defined in <code>odooctl/migration/openupgrade.py</code>:</p>
 <div class="highlight"><pre><span></span><code><span class="n">PINNED_BRANCHES</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">"16.0"</span><span class="p">:</span> <span class="s2">"16.0"</span><span class="p">,</span>
-    <span class="s2">"17.0"</span><span class="p">:</span> <span class="s2">"17.0"</span><span class="p">,</span>
-    <span class="s2">"18.0"</span><span class="p">:</span> <span class="s2">"18.0"</span><span class="p">,</span>
-    <span class="s2">"19.0"</span><span class="p">:</span> <span class="s2">"19.0"</span><span class="p">,</span>
+    <span class="s2">&quot;16.0&quot;</span><span class="p">:</span> <span class="s2">&quot;16.0&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;17.0&quot;</span><span class="p">:</span> <span class="s2">&quot;17.0&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;18.0&quot;</span><span class="p">:</span> <span class="s2">&quot;18.0&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;19.0&quot;</span><span class="p">:</span> <span class="s2">&quot;19.0&quot;</span><span class="p">,</span>
     <span class="o">...</span>
 <span class="p">}</span>
 </code></pre></div>
@@ -1867,9 +1718,9 @@ when a new Odoo release gains OpenUpgrade support.</p>
 <p>The <code>migrate_rehearsal</code> operation kind is registered in the API and runner:</p>
 <div class="highlight"><pre><span></span><code>POST /projects/{project}/operations
 {
-  "kind": "migrate_rehearsal",
-  "environment": "production",
-  "params": {"to": "18.0", "openupgrade": false}
+  &quot;kind&quot;: &quot;migrate_rehearsal&quot;,
+  &quot;environment&quot;: &quot;production&quot;,
+  &quot;params&quot;: {&quot;to&quot;: &quot;18.0&quot;, &quot;openupgrade&quot;: false}
 }
 </code></pre></div>
 <p>Requires <code>Action.RESTORE</code> RBAC (admin+ on protected environments).</p>
@@ -1935,6 +1786,8 @@ automation is out of scope.</p>
     
     
       <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../_versioning/versioning.js"></script>
       
     
   </body>

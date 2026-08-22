@@ -6,11 +6,11 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="CLI-first, Odoo-aware control plane for self-hosted Odoo on Compose and Kubernetes">
+        <meta name="description" content="CLI-first, Odoo-aware control plane for self-hosted Odoo on Docker Compose">
       
       
       
-        <link rel="canonical" href="https://odooctl.github.io/docs/CONTRIBUTING/">
+        <link rel="canonical" href="https://odooctl.github.io/docs/0.2.0/CONTRIBUTING/">
       
       
         <link rel="prev" href="../rbac/">
@@ -55,6 +55,8 @@
     
       <link rel="stylesheet" href="../stylesheets/vercel.css">
     
+      <link rel="stylesheet" href="../_versioning/versioning.css">
+    
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -84,6 +86,23 @@
       
     </div>
     <div data-md-component="announce">
+      
+        <aside class="md-banner">
+          <div class="md-banner__inner md-grid md-typeset">
+            
+            
+<div class="odooctl-version-banner" data-docs-channel="stable">
+  <span><strong>odooctl 0.2.0</strong> · stable documentation</span>
+  
+  <label class="odooctl-version-picker" for="odooctl-version-selector">
+    Version
+    <select id="odooctl-version-selector" aria-label="Documentation version"></select>
+  </label>
+</div>
+
+          </div>
+          
+        </aside>
       
     </div>
     
@@ -568,62 +587,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../pitr/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    PostgreSQL PITR
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../filestore-storage/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Object-storage filestores
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../staging-clone/" class="md-nav__link">
         
   
@@ -943,118 +906,6 @@
     
   
     Runner architecture
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../kubernetes/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Kubernetes runtime
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../gitops/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    GitOps & PR environments
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../progressive-deployment/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Progressive deployment
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../local-simulation/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    k3d + Tilt simulation
   
 
     
@@ -1408,23 +1259,6 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Tests, lint, and build">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#changing-dependencies" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Changing dependencies
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
 </li>
       
         <li class="md-nav__item">
@@ -1559,7 +1393,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../SECURITY/" class="md-nav__link">
+      <a href="../security-policy/" class="md-nav__link">
         
   
   
@@ -1654,23 +1488,6 @@
       
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="Tests, lint, and build">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#changing-dependencies" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Changing dependencies
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -1820,51 +1637,25 @@ make sure you have permission to contribute under these terms.</p>
 management.</p>
 <div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/odooctl/odooctl.git
 <span class="nb">cd</span><span class="w"> </span>odooctl
-uv<span class="w"> </span>sync<span class="w"> </span>--frozen<span class="w"> </span>--extra<span class="w"> </span>dev<span class="w"> </span>--extra<span class="w"> </span>api
+uv<span class="w"> </span>venv
+uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s1">&#39;.[dev]&#39;</span>
 </code></pre></div>
-<p><code>--frozen</code> installs exactly what <code>uv.lock</code> pins, which is the same
-environment CI builds. Do not use <code>uv pip install -e '.[dev]'</code> — it
-re-resolves from the lower bounds in <code>pyproject.toml</code> and can give you a
-dependency set that CI never tests.</p>
 <p>Optional extras:</p>
 <ul>
-<li>Add <code>--extra s3</code> to work on the real S3 adapter.</li>
+<li><code>uv pip install -e '.[dev,s3]'</code> to work on the real S3 adapter.</li>
 </ul>
 <p>Python 3.11 or newer is required.</p>
 <h2 id="tests-lint-and-build">Tests, lint, and build<a class="headerlink" href="#tests-lint-and-build" title="Permanent link">&para;</a></h2>
-<p>Run the same checks CI expects before opening a pull request. These are
-the exact commands in <code>.github/workflows/ci.yml</code>:</p>
-<div class="highlight"><pre><span></span><code>uv<span class="w"> </span>run<span class="w"> </span>--frozen<span class="w"> </span>pytest<span class="w"> </span>-q<span class="w"> </span>--cov<span class="o">=</span>odooctl<span class="w"> </span>--cov-fail-under<span class="o">=</span><span class="m">80</span><span class="w">   </span><span class="c1"># unit tests</span>
-<span class="nv">ODOO_DB_PASSWORD</span><span class="o">=</span>odoo<span class="w"> </span>uv<span class="w"> </span>run<span class="w"> </span>--frozen<span class="w"> </span>pytest<span class="w"> </span>-q<span class="w">               </span><span class="c1"># same suite with a secret env var set</span>
-uv<span class="w"> </span>run<span class="w"> </span>--frozen<span class="w"> </span>ruff<span class="w"> </span>check<span class="w"> </span>odooctl<span class="w"> </span>tests<span class="w">                      </span><span class="c1"># lint</span>
-uv<span class="w"> </span>run<span class="w"> </span>--frozen<span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>build<span class="w">                               </span><span class="c1"># sdist + wheel build</span>
+<p>Run the same checks CI expects before opening a pull request:</p>
+<div class="highlight"><pre><span></span><code>uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>-q<span class="w">                                    </span><span class="c1"># unit tests</span>
+<span class="nv">ODOO_DB_PASSWORD</span><span class="o">=</span>odoo<span class="w"> </span>uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>-q<span class="w">              </span><span class="c1"># same suite with a secret env var set</span>
+uv<span class="w"> </span>run<span class="w"> </span>ruff<span class="w"> </span>check<span class="w"> </span>.<span class="w">                                 </span><span class="c1"># lint</span>
+uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>build<span class="w">                              </span><span class="c1"># sdist + wheel build</span>
 </code></pre></div>
-<p>Keep the <code>--frozen</code> flag. Without it <code>uv run</code> may silently update
-<code>uv.lock</code> before running, so a green local check would no longer prove the
-locked environment is green.</p>
-<p>If you touch CLI output or assert on it, also run the suite the way Actions
-does:</p>
-<div class="highlight"><pre><span></span><code><span class="nv">GITHUB_ACTIONS</span><span class="o">=</span><span class="nb">true</span><span class="w"> </span>uv<span class="w"> </span>run<span class="w"> </span>--frozen<span class="w"> </span>pytest<span class="w"> </span>-q
-</code></pre></div>
-<p>Typer enables Rich colour when <code>GITHUB_ACTIONS</code> is set, and Rich's
-highlighter splits option tokens while styling them, so <code>--yes</code> is not
-present as a literal substring in coloured output. Assertions on CLI text
-must go through <code>strip_ansi</code> from <code>tests/conftest.py</code>. Without this env var
-such a test passes locally and fails only on CI.</p>
-<h3 id="changing-dependencies">Changing dependencies<a class="headerlink" href="#changing-dependencies" title="Permanent link">&para;</a></h3>
-<p><code>uv.lock</code> is authoritative. When you add or bump a dependency, edit
-<code>pyproject.toml</code>, run <code>uv lock</code>, and commit the resulting <code>uv.lock</code> in the
-same pull request. Routine refreshes arrive as Dependabot pull requests so
-the lock changes are reviewed rather than applied implicitly during a CI
-run.</p>
-<p>Ruff is deliberately constrained to the <code>0.15.x</code> series. A new Ruff minor
-release enables new rules and can fail an otherwise unchanged commit;
-moving to <code>0.16</code> is a separate, intentional pull request that also fixes
-the findings it introduces.</p>
 <p>Notes:</p>
 <ul>
 <li>The default <code>pytest</code> configuration excludes the <code>integration</code> marker.</li>
-<li>Run integration tests explicitly with <code>uv run --frozen pytest -q -m integration</code>.
+<li>Run integration tests explicitly with <code>uv run pytest -q -m integration</code>.
   They require external services (Docker, a running Odoo stack) and are not
   part of the default PR gate.</li>
 <li>The Docker integration fixture lives under
@@ -1893,8 +1684,8 @@ the findings it introduces.</p>
 <li>Include tests for new behavior or regressions you are fixing.</li>
 <li>Update docs under <code>docs/</code> and <code>examples/</code> when user-visible behavior,
   configuration, or commands change.</li>
-<li>Pass <code>uv run --frozen pytest -q</code>, <code>uv run --frozen ruff check odooctl tests</code>,
-  and <code>uv run --frozen python -m build</code> locally.</li>
+<li>Pass <code>uv run pytest -q</code>, <code>uv run ruff check .</code>, and
+  <code>uv run python -m build</code> locally.</li>
 <li>Note any deliberate skips (for example, integration runs that require a
   live Docker/Odoo fixture you could not reproduce locally).</li>
 </ul>
@@ -1935,7 +1726,7 @@ the findings it introduces.</p>
 <li>Usage questions belong in
   <a href="https://github.com/odooctl/odooctl/discussions">GitHub Discussions</a>, not
   issues.</li>
-<li>For security issues, follow <code>SECURITY.md</code> instead of opening a public
+<li>For security issues, follow <code>security-policy.md</code> instead of opening a public
   issue.</li>
 </ul>
 <h2 id="issue-labels-and-triage">Issue labels and triage<a class="headerlink" href="#issue-labels-and-triage" title="Permanent link">&para;</a></h2>
@@ -2021,6 +1812,8 @@ by its terms.</p>
     
     
       <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../_versioning/versioning.js"></script>
       
     
   </body>

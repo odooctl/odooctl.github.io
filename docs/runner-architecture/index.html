@@ -6,17 +6,17 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="CLI-first, Odoo-aware control plane for self-hosted Odoo on Compose and Kubernetes">
+        <meta name="description" content="CLI-first, Odoo-aware control plane for self-hosted Odoo on Docker Compose">
       
       
       
-        <link rel="canonical" href="https://odooctl.github.io/docs/runner-architecture/">
+        <link rel="canonical" href="https://odooctl.github.io/docs/0.2.0/runner-architecture/">
       
       
         <link rel="prev" href="../api/">
       
       
-        <link rel="next" href="../kubernetes/">
+        <link rel="next" href="../domains-ssl/">
       
       
         
@@ -55,6 +55,8 @@
     
       <link rel="stylesheet" href="../stylesheets/vercel.css">
     
+      <link rel="stylesheet" href="../_versioning/versioning.css">
+    
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -84,6 +86,23 @@
       
     </div>
     <div data-md-component="announce">
+      
+        <aside class="md-banner">
+          <div class="md-banner__inner md-grid md-typeset">
+            
+            
+<div class="odooctl-version-banner" data-docs-channel="stable">
+  <span><strong>odooctl 0.2.0</strong> · stable documentation</span>
+  
+  <label class="odooctl-version-picker" for="odooctl-version-selector">
+    Version
+    <select id="odooctl-version-selector" aria-label="Documentation version"></select>
+  </label>
+</div>
+
+          </div>
+          
+        </aside>
       
     </div>
     
@@ -568,62 +587,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../pitr/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    PostgreSQL PITR
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../filestore-storage/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Object-storage filestores
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../staging-clone/" class="md-nav__link">
         
   
@@ -1062,133 +1025,10 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#workload-runtime-boundary" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Workload runtime boundary
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
       
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../kubernetes/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Kubernetes runtime
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../gitops/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    GitOps & PR environments
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../progressive-deployment/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Progressive deployment
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../local-simulation/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    k3d + Tilt simulation
-  
-
-    
-  </span>
-  
-  
-
-      </a>
     </li>
   
 
@@ -1487,7 +1327,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../SECURITY/" class="md-nav__link">
+      <a href="../security-policy/" class="md-nav__link">
         
   
   
@@ -1601,17 +1441,6 @@
     <span class="md-ellipsis">
       
         Why a stdlib-only crypto core
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#workload-runtime-boundary" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Workload runtime boundary
       
     </span>
   </a>
@@ -1748,46 +1577,6 @@ host-level judgment — and the runner marks them <code>failed</code> at dispatc
 <td>—</td>
 </tr>
 <tr>
-<td><code>snapshot_create</code></td>
-<td>yes</td>
-<td>—</td>
-</tr>
-<tr>
-<td><code>snapshot_reconcile</code></td>
-<td>yes</td>
-<td>—</td>
-</tr>
-<tr>
-<td><code>snapshot_restore</code></td>
-<td>yes</td>
-<td>—</td>
-</tr>
-<tr>
-<td><code>pitr_base_create</code></td>
-<td>yes</td>
-<td>—</td>
-</tr>
-<tr>
-<td><code>pitr_reconcile</code></td>
-<td>yes</td>
-<td>—</td>
-</tr>
-<tr>
-<td><code>pitr_restore</code></td>
-<td>yes</td>
-<td>—</td>
-</tr>
-<tr>
-<td><code>pitr_cutover</code></td>
-<td>yes</td>
-<td>—</td>
-</tr>
-<tr>
-<td><code>filestore_migrate</code></td>
-<td>yes</td>
-<td>—</td>
-</tr>
-<tr>
 <td><code>migrate_rehearsal</code></td>
 <td>yes</td>
 <td>—</td>
@@ -1849,16 +1638,6 @@ scope-limited, expiring tokens for runner authorization. If a future milestone
 introduces remote runners or at-rest requirements that need AES-GCM or
 asymmetric signatures, the <code>secrets</code>/<code>tokens</code> modules are the contained seams to
 upgrade.</p>
-<h2 id="workload-runtime-boundary">Workload runtime boundary<a class="headerlink" href="#workload-runtime-boundary" title="Permanent link">&para;</a></h2>
-<p>Lifecycle code talks to the <code>RuntimeAdapter</code> protocol rather than constructing
-Docker Compose directly. The boundary covers image fetch/build, deployment,
-restart, exec, byte streaming, logs, and workload status. The configured
-runtime is selected by one factory, while <code>docker_compose</code> remains the default
-and requires no configuration migration.</p>
-<p>Database and portable-backup adapters remain separate because their lifecycle
-and credentials are independent from the Odoo workload orchestrator. This is
-also why externally managed PostgreSQL can be paired with a Kubernetes runtime
-without pretending the database is a pod owned by odooctl.</p>
 
 
 
@@ -1918,6 +1697,8 @@ without pretending the database is a pod owned by odooctl.</p>
     
     
       <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../_versioning/versioning.js"></script>
       
     
   </body>
