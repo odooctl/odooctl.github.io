@@ -10,7 +10,7 @@
       
       
       
-        <link rel="canonical" href="https://odooctl.github.io/docs/plans/reddit-enhancements/">
+        <link rel="canonical" href="https://odooctl.github.io/docs/plans/002-documentation-versioning-audit-2026-08-08/">
       
       
       
@@ -23,7 +23,7 @@
     
     
       
-        <title>Reddit feedback enhancement program - odooctl</title>
+        <title>Documentation audit and version-preservation plan - odooctl</title>
       
     
     
@@ -74,7 +74,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#reddit-feedback-enhancement-program" class="md-skip">
+        <a href="#documentation-audit-and-version-preservation-plan" class="md-skip">
           Skip to content
         </a>
       
@@ -109,7 +109,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Reddit feedback enhancement program
+              Documentation audit and version-preservation plan
             
           </span>
         </div>
@@ -1412,10 +1412,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#why-this-program-exists" class="md-nav__link">
+  <a href="#executive-finding" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Why this program exists
+        Executive finding
       
     </span>
   </a>
@@ -1423,10 +1423,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#compatibility-rules" class="md-nav__link">
+  <a href="#required-versioned-documentation-design" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Compatibility rules
+        Required versioned-documentation design
       
     </span>
   </a>
@@ -1434,22 +1434,33 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#commit-and-delivery-map" class="md-nav__link">
+  <a href="#installation-and-release-channel-documentation-gaps" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Commit and delivery map
+        Installation and release-channel documentation gaps
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Commit and delivery map">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#accuracy-gaps-found-in-current-content" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Accuracy gaps found in current content
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Accuracy gaps found in current content">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#r1-native-odoo-neutralization" class="md-nav__link">
+  <a href="#staging-clone-and-neutralization" class="md-nav__link">
     <span class="md-ellipsis">
       
-        R1 — Native Odoo neutralization
+        Staging clone and neutralization
       
     </span>
   </a>
@@ -1457,10 +1468,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#r2-snapshot-disaster-recovery-providers" class="md-nav__link">
+  <a href="#supported-odoo-versions" class="md-nav__link">
     <span class="md-ellipsis">
       
-        R2 — Snapshot disaster-recovery providers
+        Supported Odoo versions
       
     </span>
   </a>
@@ -1468,10 +1479,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#r3-scheduled-off-site-backup-and-restore-verification" class="md-nav__link">
+  <a href="#health-check-behavior" class="md-nav__link">
     <span class="md-ellipsis">
       
-        R3 — Scheduled off-site backup and restore verification
+        Health-check behavior
       
     </span>
   </a>
@@ -1479,10 +1490,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#r4-postgresql-wal-archiving-and-pitr" class="md-nav__link">
+  <a href="#web-ui-and-remote-access" class="md-nav__link">
     <span class="md-ellipsis">
       
-        R4 — PostgreSQL WAL archiving and PITR
+        Web UI and remote access
       
     </span>
   </a>
@@ -1490,65 +1501,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#r5-object-storage-filestore" class="md-nav__link">
+  <a href="#general-drift" class="md-nav__link">
     <span class="md-ellipsis">
       
-        R5 — Object-storage filestore
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#r6-runtimeorchestrator-abstraction" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        R6 — Runtime/orchestrator abstraction
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#r7-k3skubernetes-runtime" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        R7 — k3s/Kubernetes runtime
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#r8-gitops-and-ephemeral-pull-request-environments" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        R8 — GitOps and ephemeral pull-request environments
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#r9-progressive-deployment-and-automated-rollback" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        R9 — Progressive deployment and automated rollback
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#r10-k3d-tilt-local-production-simulation" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        R10 — k3d + Tilt local production simulation
+        General drift
       
     </span>
   </a>
@@ -1561,10 +1517,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#final-acceptance-gate" class="md-nav__link">
+  <a href="#acceptance-criteria" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Final acceptance gate
+        Acceptance criteria
       
     </span>
   </a>
@@ -1591,147 +1547,163 @@
   
 
 
-<h1 id="reddit-feedback-enhancement-program">Reddit feedback enhancement program<a class="headerlink" href="#reddit-feedback-enhancement-program" title="Permanent link">&para;</a></h1>
-<p>Date: 2026-07-30
-Status: COMPLETE
-Branch: <code>codex/reddit-enhancements</code></p>
-<p>Implemented through: R10 (k3d + Tilt local production simulation)</p>
-<h2 id="why-this-program-exists">Why this program exists<a class="headerlink" href="#why-this-program-exists" title="Permanent link">&para;</a></h2>
-<p>Feedback from the July 2026 r/Odoo discussion highlighted two useful truths:</p>
+<h1 id="documentation-audit-and-version-preservation-plan">Documentation audit and version-preservation plan<a class="headerlink" href="#documentation-audit-and-version-preservation-plan" title="Permanent link">&para;</a></h1>
+<p>Audit date: 2026-08-08</p>
+<p>Versions currently supported as published documentation targets:</p>
+<ul>
+<li>Stable: <code>0.2.0</code> (<code>v0.2.0</code>)</li>
+<li>Beta: <code>0.3.0b1</code> (<code>v0.3.0b1</code>, user-facing 0.3.0 beta line)</li>
+</ul>
+<h2 id="executive-finding">Executive finding<a class="headerlink" href="#executive-finding" title="Permanent link">&para;</a></h2>
+<p>The repository has broad feature documentation, but the published site is not
+versioned. The docs workflow always builds the <code>master</code> branch into the same
+<code>site/docs</code> destination. Consequently, publishing beta or later development
+documentation can silently replace the documentation users of stable <code>0.2.0</code>
+need. The existing Git tags preserve source history, but there is no immutable
+documentation URL, stable/beta selector, release-channel banner, or CI check
+that a release's docs match its artifact.</p>
+<p>The documentation must be versioned before <code>0.3.0</code> becomes stable. Until then,
+the site should expose <code>0.2.0</code> and <code>0.3.0b1</code> independently and identify the
+second as prerelease documentation.</p>
+<h2 id="required-versioned-documentation-design">Required versioned-documentation design<a class="headerlink" href="#required-versioned-documentation-design" title="Permanent link">&para;</a></h2>
 <ol>
-<li>odooctl should reuse native Odoo behavior when it provides a stable,
-   recognizable outcome instead of reimplementing the same operation.</li>
-<li>The Odoo-specific workflow should not be permanently coupled to Docker
-   Compose. Compose remains the default for a single VM, while the same safety
-   model should be able to target k3s/Kubernetes and GitOps deployments.</li>
+<li>Publish immutable snapshots from release tags, not from the current branch:</li>
+<li><code>/docs/0.2.0/</code> built from <code>v0.2.0</code></li>
+<li><code>/docs/0.3.0b1/</code> built from <code>v0.3.0b1</code></li>
+<li>Publish channel aliases:</li>
+<li><code>/docs/stable/</code> -&gt; <code>0.2.0</code></li>
+<li><code>/docs/beta/</code> -&gt; <code>0.3.0b1</code></li>
+<li><code>/docs/dev/</code> -&gt; current <code>master</code>, clearly marked unreleased</li>
+<li>Add a visible version selector and a banner showing exact package version
+   and channel on every page. Beta pages must warn that commands and config may
+   change before <code>0.3.0</code> final.</li>
+<li>Keep prior immutable version directories during deployment. The current
+   workflow publishes one replacement tree and has no preservation contract.</li>
+<li>Generate a machine-readable version manifest (for example
+   <code>/docs/versions.json</code>) containing version, channel, Git tag/commit, publish
+   date, and canonical URL.</li>
+<li>Build release docs from the same checked-out tag and in the same release
+   workflow that validates/builds the wheel. A tag/package-version mismatch
+   must fail both artifact and documentation publication.</li>
+<li>Add link checking and strict MkDocs builds for every retained supported
+   version. Do not rebuild <code>0.2.0</code> from <code>master</code>; fixes to old documentation
+   require an explicit <code>0.2.x</code> documentation patch or a clearly recorded docs
+   backport.</li>
+<li>Define a retention policy. At minimum, retain every supported stable minor,
+   every advertised beta, and an end-of-support tombstone page after a version
+   leaves support.</li>
 </ol>
-<p>This document is the authoritative implementation plan for that feedback. Each
-feature group lands as a separate commit on one branch and is delivered through
-one pull request.</p>
-<h2 id="compatibility-rules">Compatibility rules<a class="headerlink" href="#compatibility-rules" title="Permanent link">&para;</a></h2>
+<p><code>mike</code> can implement versions and aliases, but the existing external Pages
+repository and root landing page require deliberate integration. An equivalent
+tag-to-directory publisher is acceptable if it provides immutable directories,
+atomic alias updates, and preservation tests.</p>
+<h2 id="installation-and-release-channel-documentation-gaps">Installation and release-channel documentation gaps<a class="headerlink" href="#installation-and-release-channel-documentation-gaps" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Existing <code>runtime.type: docker_compose</code> projects must keep working without
-  configuration changes.</li>
-<li>Existing full backups remain restorable.</li>
-<li>PostgreSQL dumps and matching filestores continue to share one manifest and
-  one backup identity.</li>
-<li>VM or volume snapshots are disaster-recovery artifacts, never substitutes
-  for portable database + filestore backups.</li>
-<li>Production-to-non-production copies must remain fail-closed: if native or
-  extended neutralization cannot complete, the database is not promoted.</li>
-<li>Secrets must not appear in subprocess argv, generated manifests, operation
-  events, logs, or Kubernetes resources generated by odooctl.</li>
-<li>Docker Compose, Kubernetes, and GitOps paths expose the same operation
-  lifecycle and verification result wherever the underlying platform supports
-  it.</li>
+<li><code>README.md</code> and <code>docs/getting-started.md</code> still say PyPI publication is
+  coming soon, while <code>0.2.0</code> and <code>0.3.0b1</code> are published and installable.</li>
+<li><code>docs/installation.md</code> documents only an unpinned stable install and upgrade.
+  Add tested commands for:</li>
+<li>installing stable <code>0.2.0</code> exactly;</li>
+<li>installing prerelease <code>0.3.0b1</code> explicitly;</li>
+<li>upgrading an existing <code>0.2.0</code> pipx/uv installation to the beta;</li>
+<li>returning from beta to stable;</li>
+<li>checking the installed version and release channel.</li>
+<li>Explain that ordinary package upgrades should remain on stable unless the
+  operator explicitly opts into a prerelease. Never make a beta the implicit
+  upgrade path for stable installations.</li>
+<li>The release workflow recognizes prereleases only by the presence of <code>b</code> in
+  the tag. Document the accepted version/tag format and consider deriving the
+  prerelease flag with a PEP 440 parser so alpha and release-candidate tags are
+  also handled correctly.</li>
+<li>Add a release checklist item requiring installation commands to be tested
+  against the artifact produced by the tag.</li>
 </ul>
-<h2 id="commit-and-delivery-map">Commit and delivery map<a class="headerlink" href="#commit-and-delivery-map" title="Permanent link">&para;</a></h2>
-<h3 id="r1-native-odoo-neutralization">R1 — Native Odoo neutralization<a class="headerlink" href="#r1-native-odoo-neutralization" title="Permanent link">&para;</a></h3>
+<h2 id="accuracy-gaps-found-in-current-content">Accuracy gaps found in current content<a class="headerlink" href="#accuracy-gaps-found-in-current-content" title="Permanent link">&para;</a></h2>
+<h3 id="staging-clone-and-neutralization">Staging clone and neutralization<a class="headerlink" href="#staging-clone-and-neutralization" title="Permanent link">&para;</a></h3>
+<p>The <code>0.3.0b1</code> sanitizer clears every <code>ir_config_parameter</code> key containing
+<code>secret</code>, which also clears Odoo's required <code>database.secret</code>. On Odoo 17, 18,
+and 19 this makes the staging login page fail with HTTP 500:</p>
+<div class="highlight"><pre><span></span><code>ValueError: CSRF protection requires a configured database secret
+</code></pre></div>
+<p>The implementation fix rotates <code>database.secret</code> after credential scrubbing
+and verifies a non-empty replacement before database promotion. Update:</p>
 <ul>
-<li>Detect the native <code>odoo-bin neutralize</code> capability inside the configured Odoo
-  runtime.</li>
-<li>Run it against the temporary database during protected-source clone/restore,
-  before the database swap.</li>
-<li>Keep odooctl's SQL neutralizers as an extension pass for surfaces not covered
-  by native Odoo.</li>
-<li>Support an explicit policy: <code>required</code>, <code>preferred</code>, or <code>disabled</code>.</li>
-<li>Record which native and extended checks ran without storing credentials.</li>
-<li>Test supported, unsupported, failed, and disabled paths across the supported
-  Odoo version configuration.</li>
+<li><code>docs/staging-clone.md</code> to distinguish external credentials from Odoo's
+  functional CSRF/session secret and state that each clone receives a newly
+  rotated value;</li>
+<li><code>docs/security.md</code> to explain why the production value is not retained and
+  why an empty value is invalid;</li>
+<li><code>CHANGELOG.md</code> under <code>Unreleased</code> with the cross-version staging-login fix;</li>
+<li>integration tests and <code>docs/operations/integration-testing.md</code> so the real
+  matrix loads the staging login form after neutralization, rather than only
+  checking <code>/web/health</code> and SQL safety predicates;</li>
+<li><code>docs/operations/integration-status.md</code> with the repaired 2026-08-08 run and
+  exact package version tested.</li>
 </ul>
-<h3 id="r2-snapshot-disaster-recovery-providers">R2 — Snapshot disaster-recovery providers<a class="headerlink" href="#r2-snapshot-disaster-recovery-providers" title="Permanent link">&para;</a></h3>
+<h3 id="supported-odoo-versions">Supported Odoo versions<a class="headerlink" href="#supported-odoo-versions" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Add a provider interface for pre-deploy/explicit DR snapshots.</li>
-<li>Ship command providers for documented VM platforms plus a no-provider mode.</li>
-<li>Keep snapshots in a distinct manifest/index from portable backups.</li>
-<li>Require restore commands to be explicit and typed-confirmed.</li>
-<li>Document that snapshot scheduling is coarse DR protection, not an hourly
-  database-backup policy.</li>
+<li><code>README.md</code> claims Odoo 17, 18, and 19 are integration-tested, but
+  <code>docs/odoo-versions.md</code> describes only an Odoo 19 production baseline and
+  says other recent images are merely “intended” to work.</li>
+<li>Replace that ambiguity with a support matrix keyed by both odooctl release
+  and Odoo major. Each cell should state tested image digest/tag, PostgreSQL
+  major, tested operations, date, and known limitations.</li>
+<li>Record <code>0.2.0</code> results separately from <code>0.3.0b1</code>; a successful beta test must
+  not retroactively expand stable-version guarantees.</li>
+<li><code>docs/operations/integration-status.md</code> currently records only the
+  2026-07-19 run and does not identify the odooctl package version or commit.</li>
+<li>Add the staging UI/CSRF check to the support gate for every Odoo version.</li>
 </ul>
-<h3 id="r3-scheduled-off-site-backup-and-restore-verification">R3 — Scheduled off-site backup and restore verification<a class="headerlink" href="#r3-scheduled-off-site-backup-and-restore-verification" title="Permanent link">&para;</a></h3>
+<h3 id="health-check-behavior">Health-check behavior<a class="headerlink" href="#health-check-behavior" title="Permanent link">&para;</a></h3>
+<p><code>docs/odoo-versions.md</code> says 2xx and 3xx responses are healthy, then later says
+redirects are unhealthy. Current code and the <code>0.2.0</code> changelog require 2xx and
+reject redirects. Remove the 2xx/3xx claim and consistently document
+<code>/web/health</code> as the default machine health endpoint. Browser login-page checks
+must be a separate integration assertion with cookies and redirect handling.</p>
+<h3 id="web-ui-and-remote-access">Web UI and remote access<a class="headerlink" href="#web-ui-and-remote-access" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Extend schedules beyond rendering a single command so an hourly/daily backup
-  policy can include upload verification and periodic restore drills.</li>
-<li>Make remote-upload failure honest and configurable; production policies must
-  be able to fail when the configured off-site destination is unavailable.</li>
-<li>Add remote object verification and retention-aware pruning.</li>
-<li>Generate systemd/cron units for backup, remote verification, and DR drills.</li>
+<li>The CLI exposes <code>odooctl serve --host</code>, but <code>TrustedHostMiddleware</code> accepts
+  only <code>127.0.0.1</code> and <code>localhost</code>; therefore using <code>--host 0.0.0.0</code> alone
+  produces <code>Invalid host header</code>. Either remove the misleading non-loopback
+  capability or add an explicit, narrow allowed-host option intended for a
+  TLS/authenticating reverse proxy.</li>
+<li>Keep localhost as the secure default. Document SSH tunneling and a supported
+  reverse-proxy/Tailscale deployment with TLS, allowed hosts, firewall scope,
+  bearer-token handling, and persistent service setup.</li>
+<li>Add troubleshooting entries for <code>Invalid host header</code>, missing/expired UI
+  tokens (<code>401</code>), and the difference between the dashboard port and Odoo
+  environment ports.</li>
+<li>The live beta acceptance lab required a runtime allowlist workaround; that
+  workaround must not become the undocumented production procedure.</li>
 </ul>
-<h3 id="r4-postgresql-wal-archiving-and-pitr">R4 — PostgreSQL WAL archiving and PITR<a class="headerlink" href="#r4-postgresql-wal-archiving-and-pitr" title="Permanent link">&para;</a></h3>
+<h3 id="general-drift">General drift<a class="headerlink" href="#general-drift" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Configure and validate WAL archive destinations independently of full backup
-  uploads.</li>
-<li>Record base-backup and WAL recovery metadata.</li>
-<li>Add PITR planning and restore-to-new-target operations; never overwrite a
-  live database directly.</li>
-<li>Verify recovery before an atomic database swap.</li>
-<li>Support S3-compatible destinations and document PostgreSQL prerequisites.</li>
+<li><code>README.md</code> says “700+ unit tests”; the current suite contains substantially
+  more. Prefer a CI-generated badge/result or wording that does not become
+  stale after normal test growth.</li>
+<li><code>docs/gitops.md</code> hard-codes an <code>odooctl:0.2.0</code> initializer image. This is
+  correct only in the <code>0.2.0</code> snapshot. Beta docs should use <code>0.3.0b1</code> (or an
+  explicit beta placeholder), and development docs should explain pinning
+  rather than silently showing an old release.</li>
+<li>Add an exact <code>odooctl</code> version/commit column to operational test records,
+  DR drill reports, and examples whose behavior changed between releases.</li>
+<li>Add a documentation matrix test that executes or at least parses every
+  documented CLI command against the matching release's <code>--help</code> output.</li>
 </ul>
-<h3 id="r5-object-storage-filestore">R5 — Object-storage filestore<a class="headerlink" href="#r5-object-storage-filestore" title="Permanent link">&para;</a></h3>
+<h2 id="acceptance-criteria">Acceptance criteria<a class="headerlink" href="#acceptance-criteria" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Add a filestore backend contract: local path/volume, object mirror, or
-  POSIX-mounted object storage.</li>
-<li>Support S3-compatible upload/download/sync with checksums and deletion
-  controls.</li>
-<li>Add migration and verification commands that do not delete the source until
-  an explicit cutover.</li>
-<li>Keep Odoo-module-based object storage as an integration mode without assuming
-  a proprietary module.</li>
-</ul>
-<h3 id="r6-runtimeorchestrator-abstraction">R6 — Runtime/orchestrator abstraction<a class="headerlink" href="#r6-runtimeorchestrator-abstraction" title="Permanent link">&para;</a></h3>
-<ul>
-<li>Replace direct <code>DockerComposeAdapter</code> construction in services with a runtime
-  protocol and factory.</li>
-<li>Preserve the Compose implementation as the default adapter.</li>
-<li>Move exec, rollout, logs, status, and Odoo-command execution behind the
-  protocol.</li>
-</ul>
-<h3 id="r7-k3skubernetes-runtime">R7 — k3s/Kubernetes runtime<a class="headerlink" href="#r7-k3skubernetes-runtime" title="Permanent link">&para;</a></h3>
-<ul>
-<li>Add Kubernetes workload, namespace, service, secret-reference, exec, logs,
-  rollout, and status support.</li>
-<li>Make resources project/environment scoped and label every managed resource.</li>
-<li>Refuse deletion or mutation of resources not owned by the project labels.</li>
-<li>Support externally managed PostgreSQL as the primary production mode and
-  document CloudNativePG integration.</li>
-</ul>
-<h3 id="r8-gitops-and-ephemeral-pull-request-environments">R8 — GitOps and ephemeral pull-request environments<a class="headerlink" href="#r8-gitops-and-ephemeral-pull-request-environments" title="Permanent link">&para;</a></h3>
-<ul>
-<li>Render declarative environment overlays without directly applying them.</li>
-<li>Add deterministic PR environment names, isolated domains/databases/
-  filestores, neutralized clone initialization, TTL metadata, and cleanup.</li>
-<li>Generate GitHub Actions/Argo CD examples that use short-lived credentials and
-  environment protection.</li>
-</ul>
-<h3 id="r9-progressive-deployment-and-automated-rollback">R9 — Progressive deployment and automated rollback<a class="headerlink" href="#r9-progressive-deployment-and-automated-rollback" title="Permanent link">&para;</a></h3>
-<ul>
-<li>Add rollout strategies (<code>recreate</code>, <code>rolling</code>, <code>blue_green</code>, <code>canary</code>) with
-  capability checks per runtime.</li>
-<li>Keep old workloads available until Odoo-level health verification succeeds.</li>
-<li>Roll back automatically on health or rollout failure.</li>
-<li>Make database-mutation limitations explicit: application rollback cannot
-  promise zero downtime for an incompatible schema migration.</li>
-</ul>
-<h3 id="r10-k3d-tilt-local-production-simulation">R10 — k3d + Tilt local production simulation<a class="headerlink" href="#r10-k3d-tilt-local-production-simulation" title="Permanent link">&para;</a></h3>
-<ul>
-<li>Provide a reproducible local cluster definition with unique project naming.</li>
-<li>Render the same Kubernetes resources used in production.</li>
-<li>Add Tilt resources for Odoo, PostgreSQL, ingress, logs, and development
-  rebuilds.</li>
-<li>Include a smoke test and teardown that only removes resources it created.</li>
-</ul>
-<h2 id="final-acceptance-gate">Final acceptance gate<a class="headerlink" href="#final-acceptance-gate" title="Permanent link">&para;</a></h2>
-<ul>
-<li>Every feature group above has its own commit.</li>
-<li>Unit tests cover configuration validation, command construction, fail-closed
-  behavior, and ownership guards.</li>
-<li>Docker Compose lifecycle integration remains green for Odoo 17, 18, and 19.</li>
-<li>A disposable k3d lifecycle exercises deploy, native neutralization, backup,
-  restore verification, and progressive rollback.</li>
-<li>Documentation examples validate under the same configuration schema as the
-  CLI.</li>
-<li>A fresh security review finds no new high/medium issue.</li>
-<li>The branch is pushed and one PR contains the complete ordered commit series.</li>
+<li>A <code>0.2.0</code> user can open an immutable stable URL containing only commands and
+  configuration available in <code>0.2.0</code>.</li>
+<li>A beta user can open an immutable <code>0.3.0b1</code> URL with a prerelease banner and
+  correct beta installation/upgrade instructions.</li>
+<li>Publishing <code>master</code> or a new beta cannot remove or alter the <code>0.2.0</code> tree.</li>
+<li>The version selector clearly distinguishes stable, beta, and development.</li>
+<li>CI builds and link-checks every supported version and confirms the displayed
+  version matches the source tag/package metadata.</li>
+<li>Odoo 17, 18, and 19 staging login forms are included in the real integration
+  acceptance gate after sanitization.</li>
+<li>Documentation explicitly states that staging rotates a usable
+  <code>database.secret</code>, while external integration secrets remain scrubbed.</li>
 </ul>
 
 
