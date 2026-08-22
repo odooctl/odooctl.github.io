@@ -1718,7 +1718,7 @@ authenticating TLS reverse proxy plus firewall rules) for remote access.</p>
 </blockquote>
 <p>Open <code>http://localhost:8787/</code> and paste an API token. Generate one with:</p>
 <div class="highlight"><pre><span></span><code>odooctl<span class="w"> </span>security<span class="w"> </span>token<span class="w"> </span>mint<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--action<span class="w"> </span>api<span class="w"> </span>--env<span class="w"> </span><span class="s2">&quot;*&quot;</span><span class="w"> </span>--project<span class="w"> </span><span class="s2">&quot;*&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--action<span class="w"> </span>api<span class="w"> </span>--env<span class="w"> </span><span class="s2">"*"</span><span class="w"> </span>--project<span class="w"> </span><span class="s2">"*"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--key-env<span class="w"> </span>ODOOCTL_API_KEY<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--role<span class="w"> </span>operator
 </code></pre></div>

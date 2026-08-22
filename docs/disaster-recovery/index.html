@@ -1935,7 +1935,7 @@ and <a href="https://github.com/hetznercloud/cli/blob/main/docs/reference/manual
 <div class="highlight"><pre><span></span><code><span class="c1"># Create an explicit provider snapshot</span>
 odooctl<span class="w"> </span>dr<span class="w"> </span>snapshot<span class="w"> </span>create<span class="w"> </span>production
 
-<span class="c1"># Read odooctl&#39;s separate snapshot index</span>
+<span class="c1"># Read odooctl's separate snapshot index</span>
 odooctl<span class="w"> </span>dr<span class="w"> </span>snapshot<span class="w"> </span>list
 odooctl<span class="w"> </span>dr<span class="w"> </span>snapshot<span class="w"> </span>list<span class="w"> </span>--environment<span class="w"> </span>production<span class="w"> </span>--json
 
@@ -1956,10 +1956,10 @@ identities before arranging privileged recovery access. Create, reconcile, and
 <p>There is deliberately no <code>--yes</code> bypass. Interactive execution prompts for
 the exact odooctl snapshot ID and exact source resource ID. Automation must
 provide both explicitly:</p>
-<div class="highlight"><pre><span></span><code>odooctl<span class="w"> </span>dr<span class="w"> </span>snapshot<span class="w"> </span>restore<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$SNAPSHOT_ID</span><span class="s2">&quot;</span><span class="w"> </span><span class="se">\</span>
+<div class="highlight"><pre><span></span><code>odooctl<span class="w"> </span>dr<span class="w"> </span>snapshot<span class="w"> </span>restore<span class="w"> </span><span class="s2">"</span><span class="nv">$SNAPSHOT_ID</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--execute<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--confirm-snapshot<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$SNAPSHOT_ID</span><span class="s2">&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--confirm-resource<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$SOURCE_RESOURCE_ID</span><span class="s2">&quot;</span>
+<span class="w">  </span>--confirm-snapshot<span class="w"> </span><span class="s2">"</span><span class="nv">$SNAPSHOT_ID</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--confirm-resource<span class="w"> </span><span class="s2">"</span><span class="nv">$SOURCE_RESOURCE_ID</span><span class="s2">"</span>
 </code></pre></div>
 <p>Only a <code>complete</code> manifest whose individual resources are all complete or
 available can enter the restore path. A provider timeout is not automatically a
@@ -2022,7 +2022,7 @@ rollback artifact.</p>
 from<span class="w"> </span>odooctl.services.backup<span class="w"> </span>import<span class="w"> </span>verify_backup
 <span class="nv">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>verify_backup<span class="o">(</span>
 <span class="w">    </span>backups_root,
-<span class="w">    </span><span class="s2">&quot;production_2026-05-31_100000_deadbeefcafefeed01234567&quot;</span>,
+<span class="w">    </span><span class="s2">"production_2026-05-31_100000_deadbeefcafefeed01234567"</span>,
 <span class="o">)</span>
 print<span class="o">(</span>result.ok,<span class="w"> </span>result.error<span class="o">)</span>
 </code></pre></div>
@@ -2144,7 +2144,7 @@ that would weaken the isolation contract.</p>
 <span class="kn">from</span><span class="w"> </span><span class="nn">odooctl.services.context</span><span class="w"> </span><span class="kn">import</span> <span class="n">ServiceContext</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">odooctl.services.dr</span><span class="w"> </span><span class="kn">import</span> <span class="n">run_dr_drill</span>
 
-<span class="n">service_ctx</span> <span class="o">=</span> <span class="n">ServiceContext</span><span class="o">.</span><span class="n">from_config_path</span><span class="p">(</span><span class="s2">&quot;odooctl.yml&quot;</span><span class="p">)</span>
+<span class="n">service_ctx</span> <span class="o">=</span> <span class="n">ServiceContext</span><span class="o">.</span><span class="n">from_config_path</span><span class="p">(</span><span class="s2">"odooctl.yml"</span><span class="p">)</span>
 <span class="n">config</span> <span class="o">=</span> <span class="n">service_ctx</span><span class="o">.</span><span class="n">project</span><span class="o">.</span><span class="n">config</span>
 <span class="n">runtime</span> <span class="o">=</span> <span class="n">DockerComposeDrillRuntime</span><span class="p">(</span><span class="n">service_ctx</span><span class="o">.</span><span class="n">project</span><span class="p">)</span>
 
@@ -2158,12 +2158,12 @@ that would weaken the isolation contract.</p>
     <span class="k">return</span> <span class="kc">True</span>
 
 <span class="n">result</span> <span class="o">=</span> <span class="n">run_dr_drill</span><span class="p">(</span>
-    <span class="n">environment</span><span class="o">=</span><span class="s2">&quot;production&quot;</span><span class="p">,</span>
+    <span class="n">environment</span><span class="o">=</span><span class="s2">"production"</span><span class="p">,</span>
     <span class="n">expected_project</span><span class="o">=</span><span class="n">config</span><span class="o">.</span><span class="n">project</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
     <span class="n">backups_root</span><span class="o">=</span><span class="n">service_ctx</span><span class="o">.</span><span class="n">project</span><span class="o">.</span><span class="n">backups_dir</span><span class="p">,</span>
     <span class="n">healthcheck_fn</span><span class="o">=</span><span class="n">healthcheck</span><span class="p">,</span>
     <span class="n">runtime_filestore_root</span><span class="o">=</span><span class="p">(</span>
-        <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">config</span><span class="o">.</span><span class="n">odoo</span><span class="o">.</span><span class="n">filestore_container_path</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s1">&#39;/&#39;</span><span class="p">)</span><span class="si">}</span><span class="s2">/filestore&quot;</span>
+        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">config</span><span class="o">.</span><span class="n">odoo</span><span class="o">.</span><span class="n">filestore_container_path</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s1">'/'</span><span class="p">)</span><span class="si">}</span><span class="s2">/filestore"</span>
     <span class="p">),</span>
     <span class="n">prepare_runtime_fn</span><span class="o">=</span><span class="n">runtime</span><span class="o">.</span><span class="n">prepare</span><span class="p">,</span>
     <span class="n">restore_database_fn</span><span class="o">=</span><span class="n">runtime</span><span class="o">.</span><span class="n">restore_database</span><span class="p">,</span>
@@ -2188,9 +2188,9 @@ never called.</p>
 <span class="w">    </span><span class="nt">encryption_key_env</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ODOO_BACKUP_KMS_KEY_ID</span>
 </code></pre></div>
 <p><code>odooctl</code> records only non-secret manifest metadata:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">&quot;encryption&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;algorithm&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;aws:kms&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;key_ref&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;env:ODOO_BACKUP_KMS_KEY_ID&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="nt">"encryption"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"algorithm"</span><span class="p">:</span><span class="w"> </span><span class="s2">"aws:kms"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"key_ref"</span><span class="p">:</span><span class="w"> </span><span class="s2">"env:ODOO_BACKUP_KMS_KEY_ID"</span>
 <span class="p">}</span>
 </code></pre></div>
 <p>For S3 uploads, the adapter passes the matching <code>ServerSideEncryption</code> and

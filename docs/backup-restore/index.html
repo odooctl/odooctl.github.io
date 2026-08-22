@@ -1674,7 +1674,7 @@ at least that long. This lets concurrent publishers finish before a later,
 deterministic retention pass removes points outside the GFS union.</p>
 <h2 id="remote-s3-copies">Remote S3 copies<a class="headerlink" href="#remote-s3-copies" title="Permanent link">&para;</a></h2>
 <p>Add the optional dependency and configure <code>backups.remote</code>:</p>
-<div class="highlight"><pre><span></span><code>pipx<span class="w"> </span>install<span class="w"> </span><span class="s1">&#39;odooctl[s3]&#39;</span>
+<div class="highlight"><pre><span></span><code>pipx<span class="w"> </span>install<span class="w"> </span><span class="s1">'odooctl[s3]'</span>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><span class="nt">backups</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">retention</span><span class="p">:</span>
@@ -1748,7 +1748,7 @@ slow upload that is still active on another host.</p>
 odooctl<span class="w"> </span>backup-remote<span class="w"> </span>list<span class="w"> </span>production
 odooctl<span class="w"> </span>backup-remote<span class="w"> </span>list<span class="w"> </span>production<span class="w"> </span>--json
 
-<span class="c1"># Stream and hash every remote object; &quot;latest&quot; is the default</span>
+<span class="c1"># Stream and hash every remote object; "latest" is the default</span>
 odooctl<span class="w"> </span>backup-remote<span class="w"> </span>verify<span class="w"> </span>production
 odooctl<span class="w"> </span>backup-remote<span class="w"> </span>verify<span class="w"> </span>production<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--backup<span class="w"> </span>production_2026-07-30_020000_deadbeefcafefeed01234567

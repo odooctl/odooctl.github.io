@@ -1558,7 +1558,7 @@ Odoo-command service paths as Docker Compose. Set <code>runtime.type</code> to
 <div class="highlight"><pre><span></span><code><span class="nt">runtime</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">kubernetes</span>
 <span class="w">  </span><span class="nt">context</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">production</span>
-<span class="w">  </span><span class="nt">namespace_template</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;{project}-{environment}&quot;</span>
+<span class="w">  </span><span class="nt">namespace_template</span><span class="p">:</span><span class="w"> </span><span class="s">"{project}-{environment}"</span>
 <span class="w">  </span><span class="nt">manifests_path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">.odooctl/rendered/kubernetes</span>
 <span class="w">  </span><span class="nt">replicas</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span>
 <span class="w">  </span><span class="nt">image_pull_policy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">IfNotPresent</span>

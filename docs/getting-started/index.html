@@ -1671,9 +1671,9 @@ uv<span class="w"> </span>tool<span class="w"> </span>install<span class="w"> </
 </code></pre></div>
 <p>Once published, <code>pipx install odooctl</code> / <code>uv tool install odooctl</code> will work directly.</p>
 <p>Install optional S3 support only when you need remote backup uploads:</p>
-<div class="highlight"><pre><span></span><code>pipx<span class="w"> </span>install<span class="w"> </span><span class="s1">&#39;odooctl[s3]&#39;</span>
+<div class="highlight"><pre><span></span><code>pipx<span class="w"> </span>install<span class="w"> </span><span class="s1">'odooctl[s3]'</span>
 <span class="c1"># or</span>
-uv<span class="w"> </span>tool<span class="w"> </span>install<span class="w"> </span><span class="s1">&#39;odooctl[s3]&#39;</span>
+uv<span class="w"> </span>tool<span class="w"> </span>install<span class="w"> </span><span class="s1">'odooctl[s3]'</span>
 </code></pre></div>
 <h2 id="2-prepare-a-project-repo">2. Prepare a project repo<a class="headerlink" href="#2-prepare-a-project-repo" title="Permanent link">&para;</a></h2>
 <p>Run <code>odooctl</code> from a tracked Odoo project directory that contains your <code>docker-compose.yml</code>, addons, Odoo config, and <code>odooctl.yml</code>.</p>
@@ -1704,7 +1704,7 @@ odooctl<span class="w"> </span>project<span class="w"> </span>current
 </code></pre></div>
 <h2 id="4-run-preflight-checks">4. Run preflight checks<a class="headerlink" href="#4-run-preflight-checks" title="Permanent link">&para;</a></h2>
 <p>Set referenced secrets in the operator environment, then run <code>doctor</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">ODOO_DB_PASSWORD</span><span class="o">=</span><span class="s1">&#39;change-me&#39;</span>
+<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">ODOO_DB_PASSWORD</span><span class="o">=</span><span class="s1">'change-me'</span>
 odooctl<span class="w"> </span>-p<span class="w"> </span>acme<span class="w"> </span>doctor
 </code></pre></div>
 <p><code>doctor</code> verifies config loading, project paths, required environment variables, Docker Compose files, sanitization SQL files, and redaction-secret quality. Short/common test values such as <code>odoo</code> can be listed under <code>redaction.ignore_values</code> for local experiments.</p>
@@ -1725,7 +1725,7 @@ odooctl<span class="w"> </span>-p<span class="w"> </span>acme<span class="w"> </
 <p>For local multi-database stacks served by one Odoo HTTP service, enable <code>db_selector: true</code>; health checks will use <code>?db=&lt;database&gt;</code>.</p>
 <h2 id="7-schedule-unattended-checksbackups">7. Schedule unattended checks/backups<a class="headerlink" href="#7-schedule-unattended-checksbackups" title="Permanent link">&para;</a></h2>
 <p>Generate installable systemd or cron snippets:</p>
-<div class="highlight"><pre><span></span><code>odooctl<span class="w"> </span>-p<span class="w"> </span>acme<span class="w"> </span>schedule<span class="w"> </span>backup<span class="w"> </span>--env<span class="w"> </span>production<span class="w"> </span>--format<span class="w"> </span>cron<span class="w"> </span>--interval<span class="w"> </span><span class="s1">&#39;0 2 * * *&#39;</span>
+<div class="highlight"><pre><span></span><code>odooctl<span class="w"> </span>-p<span class="w"> </span>acme<span class="w"> </span>schedule<span class="w"> </span>backup<span class="w"> </span>--env<span class="w"> </span>production<span class="w"> </span>--format<span class="w"> </span>cron<span class="w"> </span>--interval<span class="w"> </span><span class="s1">'0 2 * * *'</span>
 odooctl<span class="w"> </span>-p<span class="w"> </span>acme<span class="w"> </span>schedule<span class="w"> </span>doctor<span class="w"> </span>--env<span class="w"> </span>production<span class="w"> </span>--format<span class="w"> </span>systemd<span class="w"> </span>--interval<span class="w"> </span>daily
 </code></pre></div>
 <p><code>odooctl schedule</code> prints files/snippets only. Review and install them with your OS process manager.</p>

@@ -1966,27 +1966,27 @@ odooctl<span class="w"> </span>setup<span class="w"> </span>--stack<span class="
 <div class="highlight"><pre><span></span><code><span class="c1"># my-catalog.yaml</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">StackTemplate</span>
 <span class="w">  </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">acme-odoo-19</span>
-<span class="w">  </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;ACME</span><span class="nv"> </span><span class="s">internal</span><span class="nv"> </span><span class="s">Odoo</span><span class="nv"> </span><span class="s">19</span><span class="nv"> </span><span class="s">stack</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">private</span><span class="nv"> </span><span class="s">registry&quot;</span>
-<span class="w">  </span><span class="nt">odoo_version</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;19.0&quot;</span>
-<span class="w">  </span><span class="nt">odoo_image</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;registry.acme.com/odoo:19.0-2024q4&quot;</span>
-<span class="w">  </span><span class="nt">postgres_image</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;postgres:16-alpine&quot;</span>
+<span class="w">  </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">"ACME</span><span class="nv"> </span><span class="s">internal</span><span class="nv"> </span><span class="s">Odoo</span><span class="nv"> </span><span class="s">19</span><span class="nv"> </span><span class="s">stack</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">private</span><span class="nv"> </span><span class="s">registry"</span>
+<span class="w">  </span><span class="nt">odoo_version</span><span class="p">:</span><span class="w"> </span><span class="s">"19.0"</span>
+<span class="w">  </span><span class="nt">odoo_image</span><span class="p">:</span><span class="w"> </span><span class="s">"registry.acme.com/odoo:19.0-2024q4"</span>
+<span class="w">  </span><span class="nt">postgres_image</span><span class="p">:</span><span class="w"> </span><span class="s">"postgres:16-alpine"</span>
 <span class="w">  </span><span class="nt">http_port</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8069</span>
 
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">AddonSource</span>
 <span class="w">  </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">acme-internal-addons</span>
-<span class="w">  </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;ACME</span><span class="nv"> </span><span class="s">private</span><span class="nv"> </span><span class="s">addon</span><span class="nv"> </span><span class="s">monorepo&quot;</span>
-<span class="w">  </span><span class="nt">repo_url</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;https://github.com/acme/odoo-addons&quot;</span>
-<span class="w">  </span><span class="nt">ref</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;19.0&quot;</span>
-<span class="w">  </span><span class="nt">subpath</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;addons&quot;</span>
-<span class="w">  </span><span class="nt">auth_env</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;ACME_GITHUB_TOKEN&quot;</span>
+<span class="w">  </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">"ACME</span><span class="nv"> </span><span class="s">private</span><span class="nv"> </span><span class="s">addon</span><span class="nv"> </span><span class="s">monorepo"</span>
+<span class="w">  </span><span class="nt">repo_url</span><span class="p">:</span><span class="w"> </span><span class="s">"https://github.com/acme/odoo-addons"</span>
+<span class="w">  </span><span class="nt">ref</span><span class="p">:</span><span class="w"> </span><span class="s">"19.0"</span>
+<span class="w">  </span><span class="nt">subpath</span><span class="p">:</span><span class="w"> </span><span class="s">"addons"</span>
+<span class="w">  </span><span class="nt">auth_env</span><span class="p">:</span><span class="w"> </span><span class="s">"ACME_GITHUB_TOKEN"</span>
 
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CompanionService</span>
 <span class="w">  </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">acme-redis</span>
-<span class="w">  </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Redis</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">Odoo</span><span class="nv"> </span><span class="s">session</span><span class="nv"> </span><span class="s">cache&quot;</span>
+<span class="w">  </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">"Redis</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">Odoo</span><span class="nv"> </span><span class="s">session</span><span class="nv"> </span><span class="s">cache"</span>
 <span class="w">  </span><span class="nt">service_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">redis</span>
-<span class="w">  </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;redis:7.2-alpine&quot;</span>
+<span class="w">  </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="s">"redis:7.2-alpine"</span>
 <span class="w">  </span><span class="nt">ports</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;6379:6379&quot;</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"6379:6379"</span>
 <span class="w">  </span><span class="nt">environment</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{}</span>
 <span class="w">  </span><span class="nt">volumes</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">redis-data:/data</span>
@@ -1996,26 +1996,26 @@ odooctl<span class="w"> </span>setup<span class="w"> </span>--stack<span class="
 <h3 id="1-no-floating-latest-in-production-grade-templates">1 — No floating <code>:latest</code> in production-grade templates<a class="headerlink" href="#1-no-floating-latest-in-production-grade-templates" title="Permanent link">&para;</a></h3>
 <p>The catalog schema rejects image references ending in <code>:latest</code> for <code>StackTemplate</code> (both <code>odoo_image</code> and <code>postgres_image</code>) and <code>CompanionService.image</code>. Pin every image to a specific version tag so deployments are reproducible and upgrades are deliberate.</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># BAD — rejected by the schema</span>
-<span class="nt">odoo_image</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;odoo:latest&quot;</span>
+<span class="nt">odoo_image</span><span class="p">:</span><span class="w"> </span><span class="s">"odoo:latest"</span>
 
 <span class="c1"># GOOD</span>
-<span class="nt">odoo_image</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;odoo:19.0&quot;</span>
+<span class="nt">odoo_image</span><span class="p">:</span><span class="w"> </span><span class="s">"odoo:19.0"</span>
 </code></pre></div>
 <h3 id="2-private-credentials-via-environment-variable-references-only">2 — Private credentials via environment variable references only<a class="headerlink" href="#2-private-credentials-via-environment-variable-references-only" title="Permanent link">&para;</a></h3>
 <p><code>AddonSource.auth_env</code> stores the <em>name</em> of an environment variable that holds the repository authentication token — never a literal credential value. The value is resolved at runtime from the operator's environment.</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># BAD — literal token</span>
-<span class="nt">auth_env</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;ghp_XXXXXXXXXXXX&quot;</span>
+<span class="nt">auth_env</span><span class="p">:</span><span class="w"> </span><span class="s">"ghp_XXXXXXXXXXXX"</span>
 
 <span class="c1"># GOOD — env-var name that odooctl passes to git at clone time</span>
-<span class="nt">auth_env</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;GITHUB_TOKEN&quot;</span>
+<span class="nt">auth_env</span><span class="p">:</span><span class="w"> </span><span class="s">"GITHUB_TOKEN"</span>
 </code></pre></div>
 <p><code>CompanionService.environment</code> values must reference environment variables using Docker Compose <code>${VAR}</code> or <code>${VAR:-default}</code> syntax, not inline credentials:</p>
 <div class="highlight"><pre><span></span><code><span class="nt">environment</span><span class="p">:</span>
 <span class="w">  </span><span class="c1"># BAD — literal secret inline</span>
-<span class="w">  </span><span class="nt">PGADMIN_DEFAULT_PASSWORD</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;supersecret&quot;</span>
+<span class="w">  </span><span class="nt">PGADMIN_DEFAULT_PASSWORD</span><span class="p">:</span><span class="w"> </span><span class="s">"supersecret"</span>
 
-<span class="w">  </span><span class="c1"># GOOD — resolved from the operator&#39;s environment at compose-up time</span>
-<span class="w">  </span><span class="nt">PGADMIN_DEFAULT_PASSWORD</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;${PGADMIN_PASSWORD}&quot;</span>
+<span class="w">  </span><span class="c1"># GOOD — resolved from the operator's environment at compose-up time</span>
+<span class="w">  </span><span class="nt">PGADMIN_DEFAULT_PASSWORD</span><span class="p">:</span><span class="w"> </span><span class="s">"${PGADMIN_PASSWORD}"</span>
 </code></pre></div>
 <h3 id="3-the-catalog-is-declarative-not-a-package-manager">3 — The catalog is declarative, not a package manager<a class="headerlink" href="#3-the-catalog-is-declarative-not-a-package-manager" title="Permanent link">&para;</a></h3>
 <p>The catalog describes <em>what</em> a stack or service looks like; it does not pull images, clone repositories, or modify your Docker Compose files automatically. Every catalog-driven action is an explicit operator command (<code>setup</code>, <code>catalog add</code>). The catalog has no install, remove, or upgrade lifecycle of its own.</p>

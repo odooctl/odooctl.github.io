@@ -1615,15 +1615,15 @@ odooctl<span class="w"> </span>--help
 </code></pre></div>
 <h2 id="development-install-from-a-checkout">Development install from a checkout<a class="headerlink" href="#development-install-from-a-checkout" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>uv<span class="w"> </span>venv
-uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s1">&#39;.[dev]&#39;</span>
+uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s1">'.[dev]'</span>
 pytest<span class="w"> </span>-q
 </code></pre></div>
 <h2 id="optional-s3-dependencies">Optional S3 dependencies<a class="headerlink" href="#optional-s3-dependencies" title="Permanent link">&para;</a></h2>
 <p>The core package intentionally avoids cloud SDK dependencies. Install the optional
 S3 extra only on hosts that use a future real S3 remote adapter:</p>
-<div class="highlight"><pre><span></span><code>pipx<span class="w"> </span>inject<span class="w"> </span>odooctl<span class="w"> </span><span class="s1">&#39;odooctl[s3]&#39;</span>
+<div class="highlight"><pre><span></span><code>pipx<span class="w"> </span>inject<span class="w"> </span>odooctl<span class="w"> </span><span class="s1">'odooctl[s3]'</span>
 <span class="c1"># or for uv tool installs:</span>
-uv<span class="w"> </span>tool<span class="w"> </span>install<span class="w"> </span><span class="s1">&#39;odooctl[s3]&#39;</span>
+uv<span class="w"> </span>tool<span class="w"> </span>install<span class="w"> </span><span class="s1">'odooctl[s3]'</span>
 </code></pre></div>
 <h2 id="runtime-prerequisites">Runtime prerequisites<a class="headerlink" href="#runtime-prerequisites" title="Permanent link">&para;</a></h2>
 <p>A Python package manager only installs the <code>odooctl</code> CLI. The deployment host still

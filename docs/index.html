@@ -1803,7 +1803,7 @@ odooctl<span class="w"> </span>-p<span class="w"> </span>acme<span class="w"> </
 odooctl<span class="w"> </span>setup<span class="w"> </span>--name<span class="w"> </span>acme<span class="w"> </span>--stack<span class="w"> </span>odoo-19-community<span class="w">   </span><span class="c1"># or run interactively: odooctl setup</span>
 </code></pre></div>
 <p><code>setup</code> scaffolds <code>odooctl.yml</code> from a pinned stack template (secrets referenced by env-var name, never inlined). Edit the domain, database names, and your <code>docker-compose.yml</code>, then:</p>
-<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">ODOO_DB_PASSWORD</span><span class="o">=</span><span class="s1">&#39;a-strong-secret&#39;</span>
+<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">ODOO_DB_PASSWORD</span><span class="o">=</span><span class="s1">'a-strong-secret'</span>
 odooctl<span class="w"> </span>validate
 odooctl<span class="w"> </span>doctor
 odooctl<span class="w"> </span>deploy<span class="w"> </span>production<span class="w"> </span>--branch<span class="w"> </span>main
@@ -1936,12 +1936,12 @@ supplement rather than replace portable database + filestore backups; see the
 <a href="disaster-recovery/#provider-snapshots">lifecycle and cost notes</a>.</p>
 <h2 id="web-ui">Web UI<a class="headerlink" href="#web-ui" title="Permanent link">&para;</a></h2>
 <p>The optional web UI is a no-build vanilla-JS SPA served by the local API:</p>
-<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span><span class="s1">&#39;odooctl[api]&#39;</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">ODOOCTL_API_KEY</span><span class="o">=</span><span class="s2">&quot;</span><span class="k">$(</span>python<span class="w"> </span>-c<span class="w"> </span><span class="s1">&#39;import secrets; print(secrets.token_hex(32))&#39;</span><span class="k">)</span><span class="s2">&quot;</span>
+<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span><span class="s1">'odooctl[api]'</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">ODOOCTL_API_KEY</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>python<span class="w"> </span>-c<span class="w"> </span><span class="s1">'import secrets; print(secrets.token_hex(32))'</span><span class="k">)</span><span class="s2">"</span>
 odooctl<span class="w"> </span>serve<span class="w">            </span><span class="c1"># binds 127.0.0.1:8787 by default</span>
 </code></pre></div>
 <p>Open <code>http://localhost:8787/</code> and paste a token minted with:</p>
-<div class="highlight"><pre><span></span><code>odooctl<span class="w"> </span>security<span class="w"> </span>token<span class="w"> </span>mint<span class="w"> </span>--action<span class="w"> </span>api<span class="w"> </span>--env<span class="w"> </span><span class="s2">&quot;*&quot;</span><span class="w"> </span>--project<span class="w"> </span><span class="s2">&quot;*&quot;</span><span class="w"> </span>--role<span class="w"> </span>operator
+<div class="highlight"><pre><span></span><code>odooctl<span class="w"> </span>security<span class="w"> </span>token<span class="w"> </span>mint<span class="w"> </span>--action<span class="w"> </span>api<span class="w"> </span>--env<span class="w"> </span><span class="s2">"*"</span><span class="w"> </span>--project<span class="w"> </span><span class="s2">"*"</span><span class="w"> </span>--role<span class="w"> </span>operator
 </code></pre></div>
 <!-- TODO: screenshot -->
 

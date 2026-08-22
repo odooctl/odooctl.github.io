@@ -1839,10 +1839,10 @@ with a clear message and a corrective <code>next_actions</code> entry pointing a
 <p>When <code>--openupgrade</code> is passed, the pinned branch for the target version is used.
 The pinned branches are defined in <code>odooctl/migration/openupgrade.py</code>:</p>
 <div class="highlight"><pre><span></span><code><span class="n">PINNED_BRANCHES</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;16.0&quot;</span><span class="p">:</span> <span class="s2">&quot;16.0&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;17.0&quot;</span><span class="p">:</span> <span class="s2">&quot;17.0&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;18.0&quot;</span><span class="p">:</span> <span class="s2">&quot;18.0&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;19.0&quot;</span><span class="p">:</span> <span class="s2">&quot;19.0&quot;</span><span class="p">,</span>
+    <span class="s2">"16.0"</span><span class="p">:</span> <span class="s2">"16.0"</span><span class="p">,</span>
+    <span class="s2">"17.0"</span><span class="p">:</span> <span class="s2">"17.0"</span><span class="p">,</span>
+    <span class="s2">"18.0"</span><span class="p">:</span> <span class="s2">"18.0"</span><span class="p">,</span>
+    <span class="s2">"19.0"</span><span class="p">:</span> <span class="s2">"19.0"</span><span class="p">,</span>
     <span class="o">...</span>
 <span class="p">}</span>
 </code></pre></div>
@@ -1867,9 +1867,9 @@ when a new Odoo release gains OpenUpgrade support.</p>
 <p>The <code>migrate_rehearsal</code> operation kind is registered in the API and runner:</p>
 <div class="highlight"><pre><span></span><code>POST /projects/{project}/operations
 {
-  &quot;kind&quot;: &quot;migrate_rehearsal&quot;,
-  &quot;environment&quot;: &quot;production&quot;,
-  &quot;params&quot;: {&quot;to&quot;: &quot;18.0&quot;, &quot;openupgrade&quot;: false}
+  "kind": "migrate_rehearsal",
+  "environment": "production",
+  "params": {"to": "18.0", "openupgrade": false}
 }
 </code></pre></div>
 <p>Requires <code>Action.RESTORE</code> RBAC (admin+ on protected environments).</p>

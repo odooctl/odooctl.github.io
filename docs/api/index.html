@@ -1817,7 +1817,7 @@ work is delegated to the privileged runner via the durable queue.</p>
 </code></pre></div>
 <h2 id="starting-the-server">Starting the server<a class="headerlink" href="#starting-the-server" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="c1"># Localhost-only (default) on port 8787</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">ODOOCTL_API_KEY</span><span class="o">=</span><span class="s2">&quot;your-hmac-key&quot;</span><span class="w">   </span><span class="c1"># must be at least 32 characters</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">ODOOCTL_API_KEY</span><span class="o">=</span><span class="s2">"your-hmac-key"</span><span class="w">   </span><span class="c1"># must be at least 32 characters</span>
 odooctl<span class="w"> </span>serve
 
 <span class="c1"># Custom port with a pre-built SPA (still localhost-only)</span>
@@ -1842,7 +1842,7 @@ brute-forceable offline. Generate one with
 <code>python -c 'import secrets; print(secrets.token_hex(32))'</code>.</p>
 <h2 id="starting-the-runner">Starting the runner<a class="headerlink" href="#starting-the-runner" title="Permanent link">&para;</a></h2>
 <p>The privileged runner must run as a user with Docker socket and filestore access:</p>
-<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">ODOOCTL_API_KEY</span><span class="o">=</span><span class="s2">&quot;your-hmac-key&quot;</span><span class="w">   </span><span class="c1"># same key as the API server</span>
+<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">ODOOCTL_API_KEY</span><span class="o">=</span><span class="s2">"your-hmac-key"</span><span class="w">   </span><span class="c1"># same key as the API server</span>
 odooctl<span class="w"> </span>runner<span class="w">              </span><span class="c1"># loop forever</span>
 odooctl<span class="w"> </span>runner<span class="w"> </span>--once<span class="w">       </span><span class="c1"># process one operation and exit</span>
 </code></pre></div>
@@ -1853,7 +1853,7 @@ odooctl<span class="w"> </span>runner<span class="w"> </span>--once<span class="
 <p>Tokens are minted with <code>odooctl security token mint</code> (see <code>docs/rbac.md</code>):</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># Operator token valid for 8 hours</span>
 odooctl<span class="w"> </span>security<span class="w"> </span>token<span class="w"> </span>mint<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--action<span class="w"> </span>api<span class="w"> </span>--environment<span class="w"> </span><span class="s2">&quot;*&quot;</span><span class="w"> </span>--project<span class="w"> </span><span class="s2">&quot;*&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--action<span class="w"> </span>api<span class="w"> </span>--environment<span class="w"> </span><span class="s2">"*"</span><span class="w"> </span>--project<span class="w"> </span><span class="s2">"*"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--key-env<span class="w"> </span>ODOOCTL_API_KEY<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--ttl<span class="w"> </span><span class="m">28800</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--role<span class="w"> </span>operator
@@ -2046,9 +2046,9 @@ projects' operations answer <code>404</code>.</p>
 <h4 id="post-projectsprojectoperations">POST /projects/{project}/operations<a class="headerlink" href="#post-projectsprojectoperations" title="Permanent link">&para;</a></h4>
 <p>Request body:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;kind&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;backup&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;environment&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;production&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;params&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{}</span>
+<span class="w">  </span><span class="nt">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"backup"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"environment"</span><span class="p">:</span><span class="w"> </span><span class="s2">"production"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"params"</span><span class="p">:</span><span class="w"> </span><span class="p">{}</span>
 <span class="p">}</span>
 </code></pre></div>
 <p>The API accepts the following <code>kind</code> values, but only a subset is executed by
@@ -2199,12 +2199,12 @@ destination; the runner repeats this containment check even if a queue entry
 bypasses the API. Protected environments retain restore-class RBAC.</p>
 <p>Response (202 Accepted):</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;op_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;abc123def456&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;kind&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;backup&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;project&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;my-project&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;environment&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;production&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;status&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;queued&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;created_at&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2026-05-30T12:00:00+00:00&quot;</span>
+<span class="w">  </span><span class="nt">"op_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"abc123def456"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"backup"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"project"</span><span class="p">:</span><span class="w"> </span><span class="s2">"my-project"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"environment"</span><span class="p">:</span><span class="w"> </span><span class="s2">"production"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"queued"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-05-30T12:00:00+00:00"</span>
 <span class="p">}</span>
 </code></pre></div>
 <h3 id="snapshot-operations">Snapshot operations<a class="headerlink" href="#snapshot-operations" title="Permanent link">&para;</a></h3>
@@ -2260,11 +2260,11 @@ restore-class RBAC, so a protected bound environment requires an <code>admin</co
 <li>Queue a plan-only restore:</li>
 </ol>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;kind&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;snapshot_restore&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;environment&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;production&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;params&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;snapshot_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;production-20260730T120000Z-deadbeef&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;execute&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">  </span><span class="nt">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"snapshot_restore"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"environment"</span><span class="p">:</span><span class="w"> </span><span class="s2">"production"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"params"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"snapshot_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"production-20260730T120000Z-deadbeef"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"execute"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
@@ -2282,13 +2282,13 @@ restore-class RBAC, so a protected bound environment requires an <code>admin</co
 </li>
 </ol>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;kind&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;snapshot_restore&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;environment&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;production&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;params&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;snapshot_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;production-20260730T120000Z-deadbeef&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;execute&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;confirm_snapshot&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;production-20260730T120000Z-deadbeef&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;confirm_resource&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;i-0123456789abcdef0&quot;</span>
+<span class="w">  </span><span class="nt">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"snapshot_restore"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"environment"</span><span class="p">:</span><span class="w"> </span><span class="s2">"production"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"params"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"snapshot_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"production-20260730T120000Z-deadbeef"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"execute"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"confirm_snapshot"</span><span class="p">:</span><span class="w"> </span><span class="s2">"production-20260730T120000Z-deadbeef"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"confirm_resource"</span><span class="p">:</span><span class="w"> </span><span class="s2">"i-0123456789abcdef0"</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
@@ -2306,9 +2306,9 @@ billable.</p>
 <h4 id="get-operationsidevents">GET /operations/{id}/events<a class="headerlink" href="#get-operationsidevents" title="Permanent link">&para;</a></h4>
 <p>Returns a <code>text/event-stream</code> (SSE) response. Each event is a JSON-encoded
 operation event:</p>
-<div class="highlight"><pre><span></span><code>data: {&quot;op_id&quot;:&quot;abc123&quot;,&quot;seq&quot;:0,&quot;timestamp&quot;:&quot;...&quot;,&quot;level&quot;:&quot;info&quot;,&quot;phase&quot;:&quot;start&quot;,&quot;message&quot;:&quot;operation started: backup on production&quot;,&quot;data&quot;:{}}
+<div class="highlight"><pre><span></span><code>data: {"op_id":"abc123","seq":0,"timestamp":"...","level":"info","phase":"start","message":"operation started: backup on production","data":{}}
 
-data: {&quot;op_id&quot;:&quot;abc123&quot;,&quot;seq&quot;:1,&quot;timestamp&quot;:&quot;...&quot;,&quot;level&quot;:&quot;info&quot;,&quot;phase&quot;:&quot;backup&quot;,&quot;message&quot;:&quot;backup complete: bk-20260530-120001&quot;,&quot;data&quot;:{}}
+data: {"op_id":"abc123","seq":1,"timestamp":"...","level":"info","phase":"backup","message":"backup complete: bk-20260530-120001","data":{}}
 </code></pre></div>
 <p>The stream terminates when the operation reaches <code>succeeded</code>, <code>failed</code>, or
 <code>cancelled</code>. Pass <code>?max_polls=N</code> to limit poll iterations (useful in tests or
@@ -2339,14 +2339,14 @@ short-lived clients). <code>max_polls</code> is clamped server-side to <code>[1,
 <p>The durable queue lives at <code>{project_root}/.odooctl/queue/</code>. Each entry is a
 JSON file named <code>{op_id}.json</code>:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;op_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;abc123def456&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;kind&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;backup&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;project&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;my-project&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;environment&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;production&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;actor&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;api-client&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;params_redacted&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{},</span>
-<span class="w">  </span><span class="nt">&quot;token&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&lt;capability-token&gt;&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;created_at&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2026-05-30T12:00:00+00:00&quot;</span>
+<span class="w">  </span><span class="nt">"op_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"abc123def456"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"backup"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"project"</span><span class="p">:</span><span class="w"> </span><span class="s2">"my-project"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"environment"</span><span class="p">:</span><span class="w"> </span><span class="s2">"production"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"actor"</span><span class="p">:</span><span class="w"> </span><span class="s2">"api-client"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"params_redacted"</span><span class="p">:</span><span class="w"> </span><span class="p">{},</span>
+<span class="w">  </span><span class="nt">"token"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;capability-token&gt;"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-05-30T12:00:00+00:00"</span>
 <span class="p">}</span>
 </code></pre></div>
 <p>The runner claims an entry by atomically renaming <code>{op_id}.json</code> →

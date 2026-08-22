@@ -1773,9 +1773,9 @@ known not to provide it. Addon paths are passed to the native command so custom
 module <code>neutralize.sql</code> files are included.</p>
 <h2 id="s3-remote-backups">S3 remote backups<a class="headerlink" href="#s3-remote-backups" title="Permanent link">&para;</a></h2>
 <p>Install the optional extra when you want real S3 uploads:</p>
-<div class="highlight"><pre><span></span><code>pipx<span class="w"> </span>install<span class="w"> </span><span class="s1">&#39;odooctl[s3]&#39;</span>
+<div class="highlight"><pre><span></span><code>pipx<span class="w"> </span>install<span class="w"> </span><span class="s1">'odooctl[s3]'</span>
 <span class="c1"># or</span>
-uv<span class="w"> </span>tool<span class="w"> </span>install<span class="w"> </span><span class="s1">&#39;odooctl[s3]&#39;</span>
+uv<span class="w"> </span>tool<span class="w"> </span>install<span class="w"> </span><span class="s1">'odooctl[s3]'</span>
 </code></pre></div>
 <p>Configure a bucket and optional prefix/region/endpoint. Credentials can come from AWS defaults or the configured env vars:</p>
 <div class="highlight"><pre><span></span><code><span class="nt">backups</span><span class="p">:</span>
@@ -1835,7 +1835,7 @@ image, and acknowledgement that the filestore is not included:</p>
 <span class="w">  </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">  </span><span class="nt">environment</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">production</span>
 <span class="w">  </span><span class="nt">cluster_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">primary-eu-1</span>
-<span class="w">  </span><span class="nt">system_identifier</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;7623400000000000001&quot;</span>
+<span class="w">  </span><span class="nt">system_identifier</span><span class="p">:</span><span class="w"> </span><span class="s">"7623400000000000001"</span>
 <span class="w">  </span><span class="nt">recovery_image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">postgres@sha256:1111111111111111111111111111111111111111111111111111111111111111</span>
 <span class="w">  </span><span class="nt">filestore_policy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">database_only</span>
 <span class="w">  </span><span class="nt">retention</span><span class="p">:</span>

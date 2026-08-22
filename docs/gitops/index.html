@@ -1560,7 +1560,7 @@ cluster. Argo CD, Flux, or another reconciler can consume the output.</p>
 <span class="w">  </span><span class="nt">preview_source_environment</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">staging</span>
 <span class="w">  </span><span class="nt">preview_ttl_hours</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">24</span>
 <span class="w">  </span><span class="nt">initializer_image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">registry.example.com/platform/odooctl:0.2.0</span>
-<span class="w">  </span><span class="nt">preview_image_template</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;registry.example.com/acme/odoo:pr-{revision}&quot;</span>
+<span class="w">  </span><span class="nt">preview_image_template</span><span class="p">:</span><span class="w"> </span><span class="s">"registry.example.com/acme/odoo:pr-{revision}"</span>
 </code></pre></div>
 <p>The initializer image must contain <code>odooctl</code>, the same Odoo addons used by the
 target image, PostgreSQL client tools, and any configured native neutralization

@@ -1798,7 +1798,7 @@ build one from an authenticated request, a token subject, or a service account.<
 </ul>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">odooctl.security</span><span class="w"> </span><span class="kn">import</span> <span class="n">Principal</span><span class="p">,</span> <span class="n">Role</span><span class="p">,</span> <span class="n">User</span>
 
-<span class="n">alice</span> <span class="o">=</span> <span class="n">User</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="s2">&quot;alice&quot;</span><span class="p">,</span> <span class="n">org_id</span><span class="o">=</span><span class="s2">&quot;acme&quot;</span><span class="p">,</span> <span class="n">email</span><span class="o">=</span><span class="s2">&quot;alice@acme.test&quot;</span><span class="p">)</span>
+<span class="n">alice</span> <span class="o">=</span> <span class="n">User</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="s2">"alice"</span><span class="p">,</span> <span class="n">org_id</span><span class="o">=</span><span class="s2">"acme"</span><span class="p">,</span> <span class="n">email</span><span class="o">=</span><span class="s2">"alice@acme.test"</span><span class="p">)</span>
 <span class="n">principal</span> <span class="o">=</span> <span class="n">Principal</span><span class="o">.</span><span class="n">for_user</span><span class="p">(</span><span class="n">alice</span><span class="p">,</span> <span class="p">{</span><span class="n">Role</span><span class="o">.</span><span class="n">OPERATOR</span><span class="p">})</span>
 </code></pre></div>
 <h2 id="roles">Roles<a class="headerlink" href="#roles" title="Permanent link">&para;</a></h2>
@@ -2037,7 +2037,7 @@ available for deployments that intentionally split signing domains; tokens
 minted under a different key are rejected by the API/runner.</p>
 <p>Example minting a session token the API will accept:</p>
 <div class="highlight"><pre><span></span><code><span class="gp">$ </span>odooctl<span class="w"> </span>security<span class="w"> </span>token<span class="w"> </span>mint<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--action<span class="w"> </span>api<span class="w"> </span>--env<span class="w"> </span><span class="s2">&quot;*&quot;</span><span class="w"> </span>--project<span class="w"> </span><span class="s2">&quot;*&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--action<span class="w"> </span>api<span class="w"> </span>--env<span class="w"> </span><span class="s2">"*"</span><span class="w"> </span>--project<span class="w"> </span><span class="s2">"*"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--key-env<span class="w"> </span>ODOOCTL_API_KEY<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--role<span class="w"> </span>operator
 </code></pre></div>
