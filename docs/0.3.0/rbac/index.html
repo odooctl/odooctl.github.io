@@ -1,0 +1,2248 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="CLI-first, Odoo-aware control plane for self-hosted Odoo on Compose and Kubernetes">
+      
+      
+      
+        <link rel="canonical" href="https://odooctl.github.io/docs/0.3.0/rbac/">
+      
+      
+        <link rel="prev" href="../users-and-access/">
+      
+      
+        <link rel="next" href="../CONTRIBUTING/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/favicon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>RBAC - odooctl</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Geist:300,300i,400,400i,700,700i%7CGeist+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Geist";--md-code-font:"Geist Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/vercel.css">
+    
+      <link rel="stylesheet" href="../_versioning/versioning.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#rbac-and-the-security-model" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+        <aside class="md-banner">
+          <div class="md-banner__inner md-grid md-typeset">
+            
+            
+<div class="odooctl-version-banner" data-docs-channel="stable">
+  <span><strong>odooctl 0.3.0</strong> · stable documentation</span>
+  
+  <label class="odooctl-version-picker" for="odooctl-version-selector">
+    Version
+    <select id="odooctl-version-selector" aria-label="Documentation version"></select>
+  </label>
+</div>
+
+          </div>
+          
+        </aside>
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="https://odooctl.github.io/" title="odooctl" class="md-header__button md-logo" aria-label="odooctl" data-md-component="logo">
+      
+  <img src="../assets/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            odooctl
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              RBAC
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/odooctl/odooctl" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    odooctl/odooctl
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="https://odooctl.github.io/" title="odooctl" class="md-nav__button md-logo" aria-label="odooctl" data-md-component="logo">
+      
+  <img src="../assets/logo.svg" alt="logo">
+
+    </a>
+    odooctl
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/odooctl/odooctl" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    odooctl/odooctl
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../execution-modes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Execution modes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Operations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../git-sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git sync (CI/CD)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../backup-restore/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backup & restore
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pitr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PostgreSQL PITR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../filestore-storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Object-storage filestores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../staging-clone/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Staging clones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rollback/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rollback
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../environments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Environments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../doctor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Doctor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../disaster-recovery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Disaster recovery
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../odoo-versions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Odoo versions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../documentation-versions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documentation versions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration & upgrades
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Platform
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Platform
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../web-ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web UI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../runner-architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runner architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kubernetes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kubernetes runtime
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gitops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitOps & PR environments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../progressive-deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Progressive deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-simulation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    k3d + Tilt simulation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../domains-ssl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domains & SSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../catalog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catalog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Security
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security notes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../users-and-access/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Users & access
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RBAC
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RBAC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#identity-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Identity model
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#roles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Roles
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#action-matrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Action matrix
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Action matrix">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#protected-production-escalation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Protected / production escalation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#managing-access-from-the-web-ui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Managing access from the web UI
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#secrets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Secrets
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Secrets">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#no-leak-guarantees" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        No-leak guarantees
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#key-management" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key management
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cli" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CLI
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#capability-tokens" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Capability tokens
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Capability tokens">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#which-signing-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which signing key?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Project
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CONTRIBUTING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CODE_OF_CONDUCT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Code of conduct
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-policy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security policy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#identity-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Identity model
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#roles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Roles
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#action-matrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Action matrix
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Action matrix">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#protected-production-escalation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Protected / production escalation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#managing-access-from-the-web-ui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Managing access from the web UI
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#secrets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Secrets
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Secrets">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#no-leak-guarantees" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        No-leak guarantees
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#key-management" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key management
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cli" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CLI
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#capability-tokens" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Capability tokens
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Capability tokens">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#which-signing-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which signing key?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="rbac-and-the-security-model">RBAC and the security model<a class="headerlink" href="#rbac-and-the-security-model" title="Permanent link">&para;</a></h1>
+<p>odooctl now has role-based access control (RBAC) primitives for the upcoming
+API/runner boundary. This document describes the identity model, the role →
+action matrix, secret handling, and capability tokens. It complements
+<a href="../runner-architecture/"><code>runner-architecture.md</code></a>, which covers the
+web/API vs. privileged runner split.</p>
+<p>Enforcement scope: every mutating API route authenticates a principal and
+checks the matrix (a test asserts this for all mutating routes), and the
+privileged runner re-checks the capability token's roles before executing.
+The local CLI is the local-admin principal — a shell on the server outranks
+any API role — so CLI commands are attributed (<code>local:&lt;os-user&gt;</code>) but not
+role-gated. User accounts and sessions are covered in
+<a href="../users-and-access/">Users &amp; access</a>.</p>
+<p>The implementation lives in <code>odooctl/security/</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>principals.py</code></td>
+<td>org / user / role / principal identity models</td>
+</tr>
+<tr>
+<td><code>rbac.py</code></td>
+<td>action matrix, <code>is_allowed</code> / <code>require</code> helpers</td>
+</tr>
+<tr>
+<td><code>secrets.py</code></td>
+<td>encrypted + env-referenced secret store, rotation metadata</td>
+</tr>
+<tr>
+<td><code>tokens.py</code></td>
+<td>signed capability tokens for queued runner actions</td>
+</tr>
+<tr>
+<td><code>redaction.py</code></td>
+<td>central helpers that scrub secret values from strings/maps</td>
+</tr>
+<tr>
+<td><code>runner_contract.py</code></td>
+<td>structural API-vs-runner import contract</td>
+</tr>
+</tbody>
+</table>
+<h2 id="identity-model">Identity model<a class="headerlink" href="#identity-model" title="Permanent link">&para;</a></h2>
+<p>A <strong>principal</strong> is the single identity object that RBAC checks and audit
+records reason about. It is transport-agnostic so the future API (M12) can
+build one from an authenticated request, a token subject, or a service account.</p>
+<ul>
+<li><strong>Org</strong> — tenant boundary. V1 is effectively single-tenant, but every
+  principal carries an <code>org_id</code> so multi-tenant scoping can be added later.</li>
+<li><strong>User</strong> — a human account within an org.</li>
+<li><strong>Principal</strong> — <code>id</code>, <code>org_id</code>, <code>kind</code> (<code>user</code> / <code>service</code> / <code>token</code>), and a
+  set of <code>roles</code>. Its <code>identity</code> string (<code>user:alice@acme</code>) is what appears in
+  audit records — never a secret.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">odooctl.security</span><span class="w"> </span><span class="kn">import</span> <span class="n">Principal</span><span class="p">,</span> <span class="n">Role</span><span class="p">,</span> <span class="n">User</span>
+
+<span class="n">alice</span> <span class="o">=</span> <span class="n">User</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="s2">&quot;alice&quot;</span><span class="p">,</span> <span class="n">org_id</span><span class="o">=</span><span class="s2">&quot;acme&quot;</span><span class="p">,</span> <span class="n">email</span><span class="o">=</span><span class="s2">&quot;alice@acme.test&quot;</span><span class="p">)</span>
+<span class="n">principal</span> <span class="o">=</span> <span class="n">Principal</span><span class="o">.</span><span class="n">for_user</span><span class="p">(</span><span class="n">alice</span><span class="p">,</span> <span class="p">{</span><span class="n">Role</span><span class="o">.</span><span class="n">OPERATOR</span><span class="p">})</span>
+</code></pre></div>
+<h2 id="roles">Roles<a class="headerlink" href="#roles" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Intent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>owner</code></td>
+<td>Every action, including protected/production destructive operations.</td>
+</tr>
+<tr>
+<td><code>admin</code></td>
+<td>Manage projects/envs/secrets and promote to production.</td>
+</tr>
+<tr>
+<td><code>operator</code></td>
+<td>Deploy non-prod, backup, clone, restore staging.</td>
+</tr>
+<tr>
+<td><code>viewer</code></td>
+<td>Read-only: status, logs, backups, operations, audit.</td>
+</tr>
+</tbody>
+</table>
+<p>Roles are ordered by privilege (<code>viewer &lt; operator &lt; admin &lt; owner</code>).
+<code>Principal.has_at_least(role)</code> answers elevation questions.</p>
+<h2 id="action-matrix">Action matrix<a class="headerlink" href="#action-matrix" title="Permanent link">&para;</a></h2>
+<p><code>rbac.role_matrix()</code> returns the full <code>{role: {action: allowed}}</code> table; the
+CLI renders it with <code>odooctl security rbac</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th style="text-align: center;">viewer</th>
+<th style="text-align: center;">operator</th>
+<th style="text-align: center;">admin</th>
+<th style="text-align: center;">owner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>read</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+</tr>
+<tr>
+<td>status</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+</tr>
+<tr>
+<td>logs</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+</tr>
+<tr>
+<td>backups (view)</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+</tr>
+<tr>
+<td>operations (view)</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+</tr>
+<tr>
+<td>audit (read)</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+</tr>
+<tr>
+<td>backup (create)</td>
+<td style="text-align: center;">·</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+</tr>
+<tr>
+<td>deploy</td>
+<td style="text-align: center;">·</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+</tr>
+<tr>
+<td>clone</td>
+<td style="text-align: center;">·</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+</tr>
+<tr>
+<td>restore</td>
+<td style="text-align: center;">·</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+</tr>
+<tr>
+<td>cancel (operation)</td>
+<td style="text-align: center;">·</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+</tr>
+<tr>
+<td>promote</td>
+<td style="text-align: center;">·</td>
+<td style="text-align: center;">·</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+</tr>
+<tr>
+<td>env (manage)</td>
+<td style="text-align: center;">·</td>
+<td style="text-align: center;">·</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+</tr>
+<tr>
+<td>secrets (manage)</td>
+<td style="text-align: center;">·</td>
+<td style="text-align: center;">·</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+</tr>
+</tbody>
+</table>
+<h3 id="protected-production-escalation">Protected / production escalation<a class="headerlink" href="#protected-production-escalation" title="Permanent link">&para;</a></h3>
+<p>Destructive actions — <code>deploy</code>, <code>clone</code>, <code>restore</code>, <code>promote</code>, <code>env</code>,
+<code>secrets</code> — require <strong>admin or higher</strong> when they target a <em>protected</em>
+(production) environment, even if the base matrix would allow an operator:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">odooctl.security</span><span class="w"> </span><span class="kn">import</span> <span class="n">rbac</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">odooctl.security.rbac</span><span class="w"> </span><span class="kn">import</span> <span class="n">Action</span>
+
+<span class="n">rbac</span><span class="o">.</span><span class="n">is_allowed</span><span class="p">(</span><span class="n">operator</span><span class="p">,</span> <span class="n">Action</span><span class="o">.</span><span class="n">DEPLOY</span><span class="p">)</span>                 <span class="c1"># True  (non-prod)</span>
+<span class="n">rbac</span><span class="o">.</span><span class="n">is_allowed</span><span class="p">(</span><span class="n">operator</span><span class="p">,</span> <span class="n">Action</span><span class="o">.</span><span class="n">DEPLOY</span><span class="p">,</span> <span class="n">protected</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="c1"># False (production)</span>
+<span class="n">rbac</span><span class="o">.</span><span class="n">require</span><span class="p">(</span><span class="n">admin</span><span class="p">,</span> <span class="n">Action</span><span class="o">.</span><span class="n">DEPLOY</span><span class="p">,</span> <span class="n">protected</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>       <span class="c1"># ok</span>
+</code></pre></div>
+<p><code>require()</code> raises <code>AccessDenied</code> (a <code>PermissionError</code> subclass) whose message
+names the principal and action but contains no secret material.</p>
+<p>Some operation kinds have a <strong>project-wide blast radius</strong> because compose
+services are shared by every environment: <code>rbac.kind_protected(cfg, kind, env)</code>
+computes the effective protected flag, and for <code>service_restart</code> it returns
+true when <em>any</em> environment in the project is protected — an operator cannot
+bounce the container serving production by targeting staging. Both the API
+enqueue path and the runner's defensive re-check use this helper.</p>
+<h3 id="managing-access-from-the-web-ui">Managing access from the web UI<a class="headerlink" href="#managing-access-from-the-web-ui" title="Permanent link">&para;</a></h3>
+<p>The web UI's <strong>Access</strong> page (<code>#/access</code>) renders this matrix live from
+<code>GET /rbac/matrix</code> and lets admins mint scoped bearer tokens via
+<code>POST /tokens</code> (minted role capped at the minter's own rank, TTL ≤ 7 days,
+token shown once). See <code>docs/web-ui.md</code>.</p>
+<h2 id="secrets">Secrets<a class="headerlink" href="#secrets" title="Permanent link">&para;</a></h2>
+<p>The secret store (<code>secrets.py</code>) supports two sources:</p>
+<ul>
+<li><strong>env reference</strong> — only the env-var <em>name</em> is persisted; the value lives in
+  the process environment and is resolved on read.</li>
+<li><strong>encrypted local store</strong> — the value is encrypted at rest. Confidentiality
+  uses an HMAC-SHA256 keystream (counter mode); integrity uses encrypt-then-MAC
+  with a separate HMAC-SHA256 key. This is <strong>stdlib-only</strong> — no third-party
+  <code>cryptography</code> dependency for single-host v1.</li>
+</ul>
+<p>Rotation metadata (<code>version</code>, <code>rotated_at</code>, <code>rotation_interval_days</code>) is tracked
+per secret; <code>SecretRecord.is_due_for_rotation()</code> flags overdue secrets.</p>
+<h3 id="no-leak-guarantees">No-leak guarantees<a class="headerlink" href="#no-leak-guarantees" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Revealed values are wrapped in <code>SecretValue</code>, whose <code>repr</code>/<code>str</code> return a
+  constant mask. The only way to obtain the raw string is <code>.reveal()</code>.</li>
+<li>The on-disk store contains ciphertext envelopes and value-free metadata only.</li>
+<li><code>SecretRecord.to_public_dict()</code> is the safe view for CLI/JSON/audit output.</li>
+<li><code>redaction.redact()</code> scrubs known secret values and collapses
+  <code>${VAR:-default}</code> to <code>${VAR}</code> (the default may itself be a secret) before any
+  string or mapping reaches logs, operation events, or the audit trail.</li>
+</ul>
+<h3 id="key-management">Key management<a class="headerlink" href="#key-management" title="Permanent link">&para;</a></h3>
+<p><code>resolve_key()</code> chooses the master key in this order:</p>
+<ol>
+<li>an explicit passphrase argument, derived (PBKDF2-HMAC-SHA256) against a
+   persisted per-store salt;</li>
+<li>the <code>ODOOCTL_SECRET_KEY</code> env var, derived the same way;</li>
+<li>a random 32-byte key persisted at <code>&lt;state&gt;/secrets/master.key</code> (created with mode <code>0600</code>).</li>
+</ol>
+<p>Threat-model note: the local encrypted store protects against casual plaintext
+leakage in config, logs, metadata, and backups of <code>secrets.json</code> alone. If an
+attacker can read both <code>secrets.json</code> and the colocated <code>master.key</code>, they can
+decrypt stored secrets. Operators who need stronger at-rest separation should
+provide <code>ODOOCTL_SECRET_KEY</code> from a host secret manager or environment source
+outside the backed-up state directory.</p>
+<h3 id="cli">CLI<a class="headerlink" href="#cli" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>odooctl<span class="w"> </span>security<span class="w"> </span>secret<span class="w"> </span>put<span class="w"> </span>db_password<span class="w"> </span>--value-env<span class="w"> </span>DB_PW_SOURCE
+<span class="gp">$ </span>odooctl<span class="w"> </span>security<span class="w"> </span>secret<span class="w"> </span>put<span class="w"> </span>db_password<span class="w"> </span>--reference<span class="w"> </span>ODOO_DB_PASSWORD
+<span class="gp">$ </span>odooctl<span class="w"> </span>security<span class="w"> </span>secret<span class="w"> </span>list
+<span class="gp">$ </span>odooctl<span class="w"> </span>security<span class="w"> </span>secret<span class="w"> </span>get<span class="w"> </span>db_password<span class="w">            </span><span class="c1"># metadata only</span>
+<span class="gp">$ </span>odooctl<span class="w"> </span>security<span class="w"> </span>secret<span class="w"> </span>get<span class="w"> </span>db_password<span class="w"> </span>--reveal<span class="w">   </span><span class="c1"># the one place a value prints</span>
+<span class="gp">$ </span>odooctl<span class="w"> </span>security<span class="w"> </span>secret<span class="w"> </span>rotate<span class="w"> </span>db_password<span class="w"> </span>--value-env<span class="w"> </span>NEW_DB_PW
+</code></pre></div>
+<p>Raw secret values are <strong>never</strong> accepted as command-line arguments — they would
+leak through shell history and <code>ps</code>. Values arrive via <code>--value-env</code> (a named
+env var) or <code>--stdin</code>.</p>
+<h2 id="capability-tokens">Capability tokens<a class="headerlink" href="#capability-tokens" title="Permanent link">&para;</a></h2>
+<p>The API enqueues an operation and mints a signed capability token authorizing
+<em>one</em> scoped action; the runner verifies it before executing. Tokens are
+stdlib-only <code>base64url(header).base64url(payload).HMAC-SHA256</code> triples.</p>
+<p>A token is scoped to an <code>action</code>, <code>environment</code>, and <code>project</code>, carries an
+expiry (<code>exp</code>) and a random <code>nonce</code>, and may carry an optional <code>subject</code>.
+Verification rejects:</p>
+<ul>
+<li>a wrong signing key or tampered payload (<code>TokenInvalid</code>),</li>
+<li>an expired token (<code>TokenExpired</code>),</li>
+<li>a mismatched action/environment/project scope (<code>TokenScopeError</code>).</li>
+</ul>
+<p>Tokens are <strong>signed, not encrypted</strong> — the payload is readable, so no secret
+value is ever placed inside one. They are also replayable within their TTL for
+the same scope unless the runner records consumed nonces and rejects repeats;
+the runner does exactly that (<code>consumed_nonces.json</code>), and the default mint
+TTL is 300 seconds to keep the replay window small.</p>
+<p>Cancelling an operation is a <strong>write action</strong> (<code>cancel</code>): it requires
+operator-or-higher, never a viewer/read token.</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span><span class="nb">export</span><span class="w"> </span><span class="nv">ODOOCTL_API_KEY</span><span class="o">=</span>...<span class="w">     </span><span class="c1"># signing key, never on argv</span>
+<span class="gp">$ </span>odooctl<span class="w"> </span>security<span class="w"> </span>token<span class="w"> </span>mint<span class="w"> </span>--action<span class="w"> </span>backup<span class="w"> </span>--env<span class="w"> </span>production<span class="w"> </span>--project<span class="w"> </span>acme<span class="w"> </span>--ttl<span class="w"> </span><span class="m">300</span>
+<span class="gp">$ </span>odooctl<span class="w"> </span>security<span class="w"> </span>token<span class="w"> </span>verify<span class="w"> </span>--stdin<span class="w"> </span>--action<span class="w"> </span>backup<span class="w"> </span>--env<span class="w"> </span>production<span class="w"> </span>--project<span class="w"> </span>acme<span class="w"> </span>&lt;<span class="w"> </span>token.txt
+</code></pre></div>
+<h3 id="which-signing-key">Which signing key?<a class="headerlink" href="#which-signing-key" title="Permanent link">&para;</a></h3>
+<p><code>odooctl security token mint</code> / <code>token verify</code> read the signing key from the
+env var named by <code>--key-env</code>, which <strong>defaults to <code>ODOOCTL_API_KEY</code></strong> — the
+same key both the API server (<code>odooctl serve</code>) and the runner
+(<code>odooctl runner</code>) verify with. Tokens minted with defaults therefore work
+against the running services. <code>--key-env ODOOCTL_RUNNER_KEY</code> remains
+available for deployments that intentionally split signing domains; tokens
+minted under a different key are rejected by the API/runner.</p>
+<p>Example minting a session token the API will accept:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>odooctl<span class="w"> </span>security<span class="w"> </span>token<span class="w"> </span>mint<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--action<span class="w"> </span>api<span class="w"> </span>--env<span class="w"> </span><span class="s2">&quot;*&quot;</span><span class="w"> </span>--project<span class="w"> </span><span class="s2">&quot;*&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--key-env<span class="w"> </span>ODOOCTL_API_KEY<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--role<span class="w"> </span>operator
+</code></pre></div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "content.code.copy", "search.suggest"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../_versioning/versioning.js"></script>
+      
+    
+  </body>
+</html>

@@ -6,17 +6,17 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="CLI-first, Odoo-aware control plane for self-hosted Odoo on Docker Compose">
+        <meta name="description" content="CLI-first, Odoo-aware control plane for self-hosted Odoo on Compose and Kubernetes">
       
       
       
-        <link rel="canonical" href="https://odooctl.github.io/docs/0.2.0/runner-architecture/">
+        <link rel="canonical" href="https://odooctl.github.io/docs/0.3.0/runner-architecture/">
       
       
         <link rel="prev" href="../api/">
       
       
-        <link rel="next" href="../domains-ssl/">
+        <link rel="next" href="../kubernetes/">
       
       
         
@@ -92,7 +92,7 @@
             
             
 <div class="odooctl-version-banner" data-docs-channel="stable">
-  <span><strong>odooctl 0.2.0</strong> · stable documentation</span>
+  <span><strong>odooctl 0.3.0</strong> · stable documentation</span>
   
   <label class="odooctl-version-picker" for="odooctl-version-selector">
     Version
@@ -559,6 +559,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../git-sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git sync (CI/CD)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../backup-restore/" class="md-nav__link">
         
   
@@ -567,6 +595,62 @@
     
   
     Backup & restore
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pitr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PostgreSQL PITR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../filestore-storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Object-storage filestores
   
 
     
@@ -735,6 +819,34 @@
     
   
     Odoo versions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../documentation-versions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documentation versions
   
 
     
@@ -1004,6 +1116,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#container-status-snapshots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Container-status snapshots
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#runner-liveness-heartbeat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Runner liveness heartbeat
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#capability-tokens-across-the-boundary" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1025,10 +1159,133 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#workload-runtime-boundary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Workload runtime boundary
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kubernetes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kubernetes runtime
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gitops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitOps & PR environments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../progressive-deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Progressive deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-simulation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    k3d + Tilt simulation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -1164,6 +1421,34 @@
     
   
     Security notes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../users-and-access/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Users & access
   
 
     
@@ -1426,6 +1711,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#container-status-snapshots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Container-status snapshots
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#runner-liveness-heartbeat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Runner liveness heartbeat
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#capability-tokens-across-the-boundary" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1441,6 +1748,17 @@
     <span class="md-ellipsis">
       
         Why a stdlib-only crypto core
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#workload-runtime-boundary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Workload runtime boundary
       
     </span>
   </a>
@@ -1577,9 +1895,59 @@ host-level judgment — and the runner marks them <code>failed</code> at dispatc
 <td>—</td>
 </tr>
 <tr>
+<td><code>snapshot_create</code></td>
+<td>yes</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>snapshot_reconcile</code></td>
+<td>yes</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>snapshot_restore</code></td>
+<td>yes</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>pitr_base_create</code></td>
+<td>yes</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>pitr_reconcile</code></td>
+<td>yes</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>pitr_restore</code></td>
+<td>yes</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>pitr_cutover</code></td>
+<td>yes</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>filestore_migrate</code></td>
+<td>yes</td>
+<td>—</td>
+</tr>
+<tr>
 <td><code>migrate_rehearsal</code></td>
 <td>yes</td>
 <td>—</td>
+</tr>
+<tr>
+<td><code>service_logs</code></td>
+<td>yes</td>
+<td><code>odooctl logs</code> (CLI streams)</td>
+</tr>
+<tr>
+<td><code>service_restart</code></td>
+<td>yes</td>
+<td><code>docker compose restart</code></td>
 </tr>
 <tr>
 <td><code>restore</code></td>
@@ -1618,6 +1986,32 @@ host-level judgment — and the runner marks them <code>failed</code> at dispatc
 </tr>
 </tbody>
 </table>
+<p><code>service_logs</code> (viewer-allowed) captures a redacted <code>docker compose logs
+--tail</code> for one configured service and streams it back as operation events.
+<code>service_restart</code> is gated like a deploy, with one extra rule: because compose
+services are shared by every environment in a project, restart counts as
+<em>protected</em> whenever <strong>any</strong> environment in the project is protected
+(<code>rbac.kind_protected</code>), so an operator cannot bounce production's container
+by naming staging. Both kinds validate the <code>service</code> param against the
+configured odoo/postgres service names only.</p>
+<h2 id="container-status-snapshots">Container-status snapshots<a class="headerlink" href="#container-status-snapshots" title="Permanent link">&para;</a></h2>
+<p>Alongside the heartbeat, the runner probes <code>docker compose ps -a --format
+json</code> for every registered project every 10 s and writes a normalized
+snapshot to <code>&lt;state_dir&gt;/container-status.json</code>
+(<code>odooctl/operations/container_status.py</code>, stdlib-only). The API serves it at
+<code>GET /projects/{p}/containers</code>; a snapshot older than 30 s is flagged stale.
+Probe failures are recorded in the snapshot's <code>error</code> field (redacted) rather
+than crashing the loop.</p>
+<h2 id="runner-liveness-heartbeat">Runner liveness heartbeat<a class="headerlink" href="#runner-liveness-heartbeat" title="Permanent link">&para;</a></h2>
+<p>While looping, the runner refreshes a heartbeat file
+(<code>runner-heartbeat.json</code>, next to the global registry) on every iteration —
+<code>{pid, ts, started_at}</code>. The unprivileged API reads it via
+<code>GET /runner/status</code> and reports <code>online: false</code> when it is missing or older
+than 15 s. This is how the web UI knows whether enqueued operations will
+actually be processed. The heartbeat helper
+(<code>odooctl/operations/runner_heartbeat.py</code>) is stdlib-only and lives in the
+shared <code>operations</code> package so the API can read it without importing anything
+from the privileged <code>runner</code> package (preserving the boundary above).</p>
 <h2 id="capability-tokens-across-the-boundary">Capability tokens across the boundary<a class="headerlink" href="#capability-tokens-across-the-boundary" title="Permanent link">&para;</a></h2>
 <p>Because the API cannot act directly, it authorizes the runner per operation
 with a signed <a href="../rbac/#capability-tokens">capability token</a>. The token binds the
@@ -1638,6 +2032,16 @@ scope-limited, expiring tokens for runner authorization. If a future milestone
 introduces remote runners or at-rest requirements that need AES-GCM or
 asymmetric signatures, the <code>secrets</code>/<code>tokens</code> modules are the contained seams to
 upgrade.</p>
+<h2 id="workload-runtime-boundary">Workload runtime boundary<a class="headerlink" href="#workload-runtime-boundary" title="Permanent link">&para;</a></h2>
+<p>Lifecycle code talks to the <code>RuntimeAdapter</code> protocol rather than constructing
+Docker Compose directly. The boundary covers image fetch/build, deployment,
+restart, exec, byte streaming, logs, and workload status. The configured
+runtime is selected by one factory, while <code>docker_compose</code> remains the default
+and requires no configuration migration.</p>
+<p>Database and portable-backup adapters remain separate because their lifecycle
+and credentials are independent from the Odoo workload orchestrator. This is
+also why externally managed PostgreSQL can be paired with a Kubernetes runtime
+without pretending the database is a pod owned by odooctl.</p>
 
 
 

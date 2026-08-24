@@ -6,17 +6,17 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="CLI-first, Odoo-aware control plane for self-hosted Odoo on Docker Compose">
+        <meta name="description" content="CLI-first, Odoo-aware control plane for self-hosted Odoo on Compose and Kubernetes">
       
       
       
-        <link rel="canonical" href="https://odooctl.github.io/docs/0.2.0/deployment/">
+        <link rel="canonical" href="https://odooctl.github.io/docs/0.3.0/deployment/">
       
       
         <link rel="prev" href="../examples/">
       
       
-        <link rel="next" href="../backup-restore/">
+        <link rel="next" href="../git-sync/">
       
       
         
@@ -92,7 +92,7 @@
             
             
 <div class="odooctl-version-banner" data-docs-channel="stable">
-  <span><strong>odooctl 0.2.0</strong> · stable documentation</span>
+  <span><strong>odooctl 0.3.0</strong> · stable documentation</span>
   
   <label class="odooctl-version-picker" for="odooctl-version-selector">
     Version
@@ -571,6 +571,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../git-sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git sync (CI/CD)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../backup-restore/" class="md-nav__link">
         
   
@@ -579,6 +607,62 @@
     
   
     Backup & restore
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pitr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PostgreSQL PITR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../filestore-storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Object-storage filestores
   
 
     
@@ -747,6 +831,34 @@
     
   
     Odoo versions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../documentation-versions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documentation versions
   
 
     
@@ -938,6 +1050,118 @@
   
   
     <li class="md-nav__item">
+      <a href="../kubernetes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kubernetes runtime
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gitops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitOps & PR environments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../progressive-deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Progressive deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-simulation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    k3d + Tilt simulation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../domains-ssl/" class="md-nav__link">
         
   
@@ -1061,6 +1285,34 @@
     
   
     Security notes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../users-and-access/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Users & access
   
 
     
@@ -1292,11 +1544,29 @@
 
 <h1 id="deployment">Deployment<a class="headerlink" href="#deployment" title="Permanent link">&para;</a></h1>
 <p><code>odooctl deploy production --branch main</code> performs a pre-deploy backup, checks out/pulls the branch, pulls and starts Docker Compose services, runs module updates, performs health checks, and stores deployment metadata.</p>
+<p>When <code>snapshots.pre_deploy</code> is <code>preferred</code> or <code>required</code>, deployment of the
+protected environment bound by <code>snapshots.environment</code> is ordered as follows:</p>
+<ol>
+<li>create the portable database + filestore backup;</li>
+<li>request and verify completion of the configured provider snapshot;</li>
+<li>begin the code/image rollout.</li>
+</ol>
+<p>A required snapshot failure or pending status stops before rollout. With
+<code>preferred</code>, either condition is recorded in deployment metadata and the
+rollout continues; use <code>odooctl dr snapshot reconcile</code> to refresh pending
+provider state. The provider binding represents one infrastructure source, so
+another protected environment still gets its portable pre-deploy backup but
+does not reuse the bound source's provider snapshot.</p>
+<p>The automatic snapshot is tracked by its manifest and the enclosing deploy
+operation/audit record; it does not create a separate <code>snapshot_create</code>
+operation. Provider snapshots are coarse disaster-recovery artifacts, can
+remain billable until removed at the provider, and never replace the portable
+backup. See <a href="../disaster-recovery/">Disaster recovery</a>.</p>
 <p>Deploy refuses to run when the git worktree has uncommitted changes. Commit or stash local edits before deploying so the recorded metadata and checkout/pull steps describe an intentional, reproducible code state.</p>
 <p>If a production deploy fails, <code>odooctl deploy</code> may restart the service as a recovery attempt, but it does not automatically roll back code or data; use <code>odooctl rollback production --mode code</code> or <code>odooctl rollback production --mode full</code> for an explicit rollback.</p>
 <p><code>odooctl deploy staging --branch staging</code> follows the same flow without mandatory production backup.</p>
 <p><code>odooctl restore staging --backup latest</code> restores the selected backup, verifies checksums, runs the health check, and prints the restored backup id.</p>
-<p>For CI/CD, <code>odooctl github-actions</code> generates a starter GitHub Actions workflow that exposes staging/production deploys as a manual dispatch job.</p>
+<p>For CI/CD, the primary model is pull-based: <code>odooctl sync &lt;env&gt;</code> on a systemd timer deploys automatically when the environment's branch has new commits and <code>auto_deploy: true</code> — see <a href="../git-sync/">Git sync (CI/CD)</a>. As a secondary, push-based option, <code>odooctl github-actions</code> generates a starter GitHub Actions workflow that exposes staging/production deploys as a manual dispatch job (requires a self-hosted runner).</p>
 <p>See <code>docs/operations/deploy-staging-production.md</code> for the operator workflow and branch/environment rules.</p>
 
 

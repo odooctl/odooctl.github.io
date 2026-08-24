@@ -6,11 +6,11 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="CLI-first, Odoo-aware control plane for self-hosted Odoo on Docker Compose">
+        <meta name="description" content="CLI-first, Odoo-aware control plane for self-hosted Odoo on Compose and Kubernetes">
       
       
       
-        <link rel="canonical" href="https://odooctl.github.io/docs/0.2.0/configuration/">
+        <link rel="canonical" href="https://odooctl.github.io/docs/0.3.0/configuration/">
       
       
         <link rel="prev" href="../getting-started/">
@@ -92,7 +92,7 @@
             
             
 <div class="odooctl-version-banner" data-docs-channel="stable">
-  <span><strong>odooctl 0.2.0</strong> · stable documentation</span>
+  <span><strong>odooctl 0.3.0</strong> · stable documentation</span>
   
   <label class="odooctl-version-picker" for="odooctl-version-selector">
     Version
@@ -472,10 +472,65 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#native-odoo-neutralization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Native Odoo neutralization
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#s3-remote-backups" class="md-nav__link">
     <span class="md-ellipsis">
       
         S3 remote backups
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#postgresql-wal-archiving-and-pitr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PostgreSQL WAL archiving and PITR
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#filestore-backends" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Filestore backends
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#schedule-environment-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Schedule environment files
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vm-and-volume-snapshots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VM and volume snapshots
       
     </span>
   </a>
@@ -652,6 +707,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../git-sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git sync (CI/CD)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../backup-restore/" class="md-nav__link">
         
   
@@ -660,6 +743,62 @@
     
   
     Backup & restore
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pitr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PostgreSQL PITR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../filestore-storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Object-storage filestores
   
 
     
@@ -828,6 +967,34 @@
     
   
     Odoo versions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../documentation-versions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documentation versions
   
 
     
@@ -1019,6 +1186,118 @@
   
   
     <li class="md-nav__item">
+      <a href="../kubernetes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kubernetes runtime
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gitops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitOps & PR environments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../progressive-deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Progressive deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-simulation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    k3d + Tilt simulation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../domains-ssl/" class="md-nav__link">
         
   
@@ -1142,6 +1421,34 @@
     
   
     Security notes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../users-and-access/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Users & access
   
 
     
@@ -1382,10 +1689,65 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#native-odoo-neutralization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Native Odoo neutralization
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#s3-remote-backups" class="md-nav__link">
     <span class="md-ellipsis">
       
         S3 remote backups
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#postgresql-wal-archiving-and-pitr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PostgreSQL WAL archiving and PITR
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#filestore-backends" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Filestore backends
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#schedule-environment-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Schedule environment files
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vm-and-volume-snapshots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VM and volume snapshots
       
     </span>
   </a>
@@ -1436,16 +1798,34 @@
 <p>Key sections:</p>
 <ul>
 <li><code>project</code>: project name and Odoo version.</li>
-<li><code>runtime</code>: Docker Compose file, reverse-proxy mode, and <code>execution_mode</code> (<code>docker</code> or <code>host</code>).</li>
+<li><code>runtime</code>: Docker Compose or Kubernetes workload runtime, provider settings,
+  and PostgreSQL <code>execution_mode</code>.</li>
 <li><code>environments</code>: per-environment branch, scheme/domain/port, database, filestore, clone source, sanitization flag, <code>db_selector</code>, and module update list.</li>
 <li><code>postgres</code>: host-side connection settings plus Docker service/internal-host settings for container-native operations.</li>
-<li><code>odoo</code>: image, config path, addons paths, service name, DB flags for module updates, and container filestore root.</li>
-<li><code>backups</code>: local backup path, optional S3 remote storage, and retention policy.</li>
-<li><code>sanitization</code>: SQL files and built-in staging safety toggles.</li>
+<li><code>odoo</code>: image, native CLI command, config path, addons paths, service name,
+  DB flags for module updates, and container filestore root.</li>
+<li><code>backups</code>: local backup path, UTC GFS retention, and policy-controlled S3
+  remote storage.</li>
+<li><code>pitr</code>: opt-in PostgreSQL physical base backups, independent WAL archive,
+  isolated recovery, and recovery-graph retention.</li>
+<li><code>snapshots</code>: optional AWS EBS or Hetzner Cloud coarse-DR provider and
+  protected pre-deploy policy.</li>
+<li><code>sanitization</code>: native Odoo neutralization policy, SQL extension files, and
+  built-in staging safety toggles.</li>
 <li><code>healthcheck</code>: path and retry timing used after clone/deploy/restore operations.</li>
+<li>Per-environment <code>rollout_strategy</code>, <code>canary_percent</code>, and <code>auto_rollback</code>
+  control progressive delivery; see
+  <a href="../progressive-deployment/">Progressive deployment</a>.</li>
+<li><code>local_simulation</code>: pinned k3d/PostgreSQL images, project-scoped ports,
+  Docker build inputs, Tilt live-update paths, and smoke timeout; see
+  <a href="../local-simulation/">Local production simulation</a>.</li>
 <li><code>redaction</code>: log-redaction policy for sensitive environment values.</li>
 </ul>
 <h2 id="docker-vs-host-execution">Docker vs host execution<a class="headerlink" href="#docker-vs-host-execution" title="Permanent link">&para;</a></h2>
+<p>This setting controls PostgreSQL client execution, not the workload
+orchestrator. Kubernetes always uses host mode with an externally reachable
+PostgreSQL endpoint. See <a href="../kubernetes/">Kubernetes runtime</a> for namespaces,
+Secret references, manifests, and CloudNativePG integration.</p>
 <p><code>runtime.execution_mode: docker</code> runs PostgreSQL operations through the configured Compose DB service. Use this for the common topology where the DB service is named <code>db</code> and port <code>5432</code> is not published to the host:</p>
 <div class="highlight"><pre><span></span><code><span class="nt">runtime</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">docker_compose</span>
@@ -1479,6 +1859,21 @@
 <span class="w">    </span><span class="nt">db_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">odoo_staging</span>
 </code></pre></div>
 <p>Keep production isolation stricter for real routed deployments.</p>
+<h2 id="native-odoo-neutralization">Native Odoo neutralization<a class="headerlink" href="#native-odoo-neutralization" title="Permanent link">&para;</a></h2>
+<p>Production-to-staging clone/restore uses Odoo's native <code>neutralize</code> command
+before applying odooctl's additional safeguards:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">odoo</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">cli_command</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">odoo</span>
+<span class="w">  </span><span class="nt">addons_paths</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/mnt/extra-addons</span>
+
+<span class="nt">sanitization</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">native_neutralize</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">preferred</span>
+</code></pre></div>
+<p><code>preferred</code> is the default. Use <code>required</code> when every configured image is
+expected to support native neutralization, or <code>disabled</code> only when an image is
+known not to provide it. Addon paths are passed to the native command so custom
+module <code>neutralize.sql</code> files are included.</p>
 <h2 id="s3-remote-backups">S3 remote backups<a class="headerlink" href="#s3-remote-backups" title="Permanent link">&para;</a></h2>
 <p>Install the optional extra when you want real S3 uploads:</p>
 <div class="highlight"><pre><span></span><code>pipx<span class="w"> </span>install<span class="w"> </span><span class="s1">&#39;odooctl[s3]&#39;</span>
@@ -1487,16 +1882,176 @@ uv<span class="w"> </span>tool<span class="w"> </span>install<span class="w"> </
 </code></pre></div>
 <p>Configure a bucket and optional prefix/region/endpoint. Credentials can come from AWS defaults or the configured env vars:</p>
 <div class="highlight"><pre><span></span><code><span class="nt">backups</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">local_path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">backups</span>
+<span class="w">  </span><span class="nt">retention</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">daily</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">7</span>
+<span class="w">    </span><span class="nt">weekly</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">4</span>
+<span class="w">    </span><span class="nt">monthly</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">6</span>
+<span class="w">    </span><span class="nt">grace_hours</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
 <span class="w">  </span><span class="nt">remote</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">s3</span>
 <span class="w">    </span><span class="nt">bucket</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">acme-odoo-backups</span>
-<span class="w">    </span><span class="nt">prefix</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">acme/production</span>
+<span class="w">    </span><span class="nt">prefix</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">acme</span>
 <span class="w">    </span><span class="nt">region</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">eu-central-1</span>
+<span class="w">    </span><span class="nt">policy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">required</span>
+<span class="w">    </span><span class="nt">verify_after_upload</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">orphan_grace_hours</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">24</span>
 <span class="w">    </span><span class="nt">endpoint_env</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ODOO_S3_ENDPOINT</span>
 <span class="w">    </span><span class="nt">access_key_env</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ODOO_S3_ACCESS_KEY</span>
 <span class="w">    </span><span class="nt">secret_key_env</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ODOO_S3_SECRET_KEY</span>
 </code></pre></div>
-<p>If <code>boto3</code> or credentials are unavailable, <code>odooctl</code> warns and mirrors the remote backup under <code>.odooctl/remote-backups/</code> so backup creation does not fail because remote upload is unavailable.</p>
+<p>Remote uploads never switch to another destination. <code>policy</code> controls the
+outcome when S3 support, credentials, upload, verification, or retention is
+unavailable:</p>
+<ul>
+<li><code>required</code>: fail the command after preserving the validated local backup and
+  recording the remote failure.</li>
+<li><code>best_effort</code>: keep the local operation successful and record/report a
+  degraded remote result. This is the default.</li>
+<li><code>disabled</code>: perform no remote work; <code>bucket</code> is optional in this mode.</li>
+</ul>
+<p><code>verify_after_upload</code> defaults to <code>true</code>. It reads the newly stored objects
+back and compares their actual bytes with the manifest SHA-256 checksums before
+publishing success. Set it to <code>false</code> only when immediate provider read-back is
+too expensive, then schedule <code>odooctl backup-remote verify</code> separately.</p>
+<p><code>orphan_grace_hours</code> defaults to <code>24</code> and must be at least one hour. It is a
+minimum age, not permission to delete arbitrary objects. Automatic cleanup of
+an incomplete prefix additionally requires the publisher's valid abandonment
+marker; an old markerless prefix without one is retained and reported for
+manual review because another host may still be uploading it.</p>
+<p>The configured <code>prefix</code> is a base only. New writes are automatically scoped
+below <code>projects/&lt;project-slug&gt;-&lt;project-hash&gt;/</code>, and every read/delete validates
+the manifest project and environment. Backup IDs include a UTC timestamp and
+an unconditional random 24-hex suffix so concurrent publishers do not share an
+ID.
+Local and remote retention use <code>retention.daily</code>, <code>weekly</code>, and <code>monthly</code> as
+UTC GFS tiers and always keep the newest owned backup. <code>retention.grace_hours</code>
+defaults to one and temporarily protects every newly completed backup, so
+concurrent hosts cannot prune each other's just-published restore points.</p>
+<p>See <a href="../backup-restore/#remote-s3-copies">Backup and restore</a> for object
+publication ordering, remote inspection/download commands, and scheduling.</p>
+<h2 id="postgresql-wal-archiving-and-pitr">PostgreSQL WAL archiving and PITR<a class="headerlink" href="#postgresql-wal-archiving-and-pitr" title="Permanent link">&para;</a></h2>
+<p>PITR is disabled by default and requires an independent S3-compatible
+destination, an explicit PostgreSQL system identifier, a digest-pinned recovery
+image, and acknowledgement that the filestore is not included:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">pitr</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="nt">environment</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">production</span>
+<span class="w">  </span><span class="nt">cluster_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">primary-eu-1</span>
+<span class="w">  </span><span class="nt">system_identifier</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;7623400000000000001&quot;</span>
+<span class="w">  </span><span class="nt">recovery_image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">postgres@sha256:1111111111111111111111111111111111111111111111111111111111111111</span>
+<span class="w">  </span><span class="nt">filestore_policy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">database_only</span>
+<span class="w">  </span><span class="nt">retention</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">base_backups</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span>
+<span class="w">    </span><span class="nt">grace_hours</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">24</span>
+<span class="w">  </span><span class="nt">destination</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">s3</span>
+<span class="w">    </span><span class="nt">bucket</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">acme-postgres-pitr</span>
+<span class="w">    </span><span class="nt">prefix</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">production</span>
+<span class="w">    </span><span class="nt">endpoint_env</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ODOO_PITR_S3_ENDPOINT</span>
+<span class="w">    </span><span class="nt">access_key_env</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ODOO_PITR_S3_ACCESS_KEY</span>
+<span class="w">    </span><span class="nt">secret_key_env</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ODOO_PITR_S3_SECRET_KEY</span>
+</code></pre></div>
+<p>See <a href="../pitr/">PostgreSQL WAL archiving and PITR</a> for server prerequisites,
+archive-command installation, recovery/cutover safety, retention, and expired
+coordination-lease recovery.</p>
+<h2 id="filestore-backends">Filestore backends<a class="headerlink" href="#filestore-backends" title="Permanent link">&para;</a></h2>
+<p><code>filestore_backend</code> is optional, so existing projects keep the legacy behavior:
+a configured <code>filestore_volume</code> means <code>docker_volume</code>; otherwise
+<code>filestore_path</code> is <code>local</code>.</p>
+<p>An S3-compatible mirror uses only environment-variable references for provider
+credentials:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">environments</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">production</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">branch</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">main</span>
+<span class="w">    </span><span class="nt">domain</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">odoo.example.com</span>
+<span class="w">    </span><span class="nt">db_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">odoo_prod</span>
+<span class="w">    </span><span class="nt">filestore_path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/srv/odoo/filestore/odoo_prod</span>
+<span class="w">    </span><span class="nt">filestore_backend</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">object_mirror</span>
+<span class="w">      </span><span class="nt">object_store</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">bucket</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">acme-odoo-filestore</span>
+<span class="w">        </span><span class="nt">prefix</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">acme</span>
+<span class="w">        </span><span class="nt">region</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">eu-central-1</span>
+<span class="w">        </span><span class="nt">endpoint_env</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ODOO_FILESTORE_S3_ENDPOINT</span>
+<span class="w">        </span><span class="nt">access_key_env</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ODOO_FILESTORE_S3_ACCESS_KEY</span>
+<span class="w">        </span><span class="nt">secret_key_env</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ODOO_FILESTORE_S3_SECRET_KEY</span>
+<span class="w">        </span><span class="nt">session_token_env</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ODOO_FILESTORE_S3_SESSION_TOKEN</span>
+</code></pre></div>
+<p>Use <code>type: posix_object_mount</code> with <code>mount_path</code> for a mounted object-storage
+gateway. Use <code>type: odoo_module</code> with <code>module_name</code> and <code>object_store</code> when an
+operator-selected Odoo module consumes object storage. odooctl does not assume
+or configure proprietary module APIs.</p>
+<p>See <a href="../filestore-storage/">Object-storage filestores</a> for the full backend
+schema, checksum workflow, explicit cutover, download, and deletion controls.</p>
+<h2 id="schedule-environment-files">Schedule environment files<a class="headerlink" href="#schedule-environment-files" title="Permanent link">&para;</a></h2>
+<p>The schedule generator supports <code>backup</code>, <code>backup-remote-verify</code>, <code>dr-drill</code>,
+<code>pitr-base</code>, <code>pitr-reconcile</code>, and <code>doctor</code>. Provide credentials without
+embedding them in generated units:</p>
+<div class="highlight"><pre><span></span><code>odooctl<span class="w"> </span>schedule<span class="w"> </span>backup-remote-verify<span class="w"> </span>--env<span class="w"> </span>production<span class="w"> </span>--interval<span class="w"> </span>daily<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--environment-file<span class="w"> </span>/etc/odooctl/acme.env
+</code></pre></div>
+<p>Systemd output uses <code>EnvironmentFile=</code>; cron output sources the same path and
+exports its assignments. Keep the file outside the repository, restrict it to
+the service account, and use plain <code>NAME=value</code> lines compatible with both
+formats. The generator prints configuration only—it does not install or enable
+the timer or cron entry. An explicit or scheduled <code>backup-remote verify</code>
+returns non-zero for any retention reconciliation alert even with
+<code>best_effort</code>; that policy keeps backup creation available, not monitoring
+green when remote cleanup needs attention.</p>
+<h2 id="vm-and-volume-snapshots">VM and volume snapshots<a class="headerlink" href="#vm-and-volume-snapshots" title="Permanent link">&para;</a></h2>
+<p>Snapshots are separate from portable database + filestore backups. Leave the
+provider disabled when the project has no supported infrastructure provider:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">snapshots</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">provider</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">none</span>
+<span class="w">  </span><span class="nt">pre_deploy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">disabled</span>
+</code></pre></div>
+<p>AWS EBS mode snapshots all attached instance volumes as one crash-consistent
+set and restores to new, unattached volumes:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">snapshots</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">provider</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">aws_ebs</span>
+<span class="w">  </span><span class="nt">environment</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">production</span>
+<span class="w">  </span><span class="nt">pre_deploy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">required</span>
+<span class="w">  </span><span class="nt">aws_ebs</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">instance_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">i-0123456789abcdef0</span>
+<span class="w">    </span><span class="nt">region</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">eu-central-1</span>
+<span class="w">    </span><span class="nt">recovery_availability_zone</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">eu-central-1a</span>
+<span class="w">    </span><span class="nt">include_root_volume</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">completion_timeout_seconds</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">600</span>
+<span class="w">    </span><span class="nt">poll_interval_seconds</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">15</span>
+</code></pre></div>
+<p>Hetzner Cloud mode snapshots the server root disk. It refuses servers with
+attached Hetzner Volumes because those would not be included:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">snapshots</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">provider</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">hetzner_cloud</span>
+<span class="w">  </span><span class="nt">environment</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">production</span>
+<span class="w">  </span><span class="nt">pre_deploy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">preferred</span>
+<span class="w">  </span><span class="nt">hetzner_cloud</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">server</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">odoo-production</span>
+<span class="w">    </span><span class="nt">recovery_server_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cx23</span>
+<span class="w">    </span><span class="nt">recovery_location</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nbg1</span>
+<span class="w">    </span><span class="nt">recovery_network</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">odoo-recovery</span>
+<span class="w">    </span><span class="nt">token_env</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">HCLOUD_TOKEN</span>
+</code></pre></div>
+<p><code>environment</code> is a security boundary, not a descriptive label. One snapshot
+provider configuration is bound to one declared environment and its one
+infrastructure source (<code>instance_id</code> or <code>server</code>). Snapshot create, reconcile,
+and restore operations must use that exact environment. If <code>pre_deploy</code> is
+enabled, the bound environment must also be protected. Other protected
+environments still receive their portable pre-deploy backup, but do not use
+this provider snapshot configuration; use a separate project/configuration
+when infrastructure sources need independent snapshot policies.</p>
+<p><code>pre_deploy</code> accepts <code>disabled</code>, <code>preferred</code>, or <code>required</code>. Provider commands
+use the installed AWS or hcloud CLI. Credentials stay in the standard AWS CLI
+credential chain, the selected hcloud context, or the configured Hetzner token
+environment variable. <code>recovery_network</code> must name an existing private Hetzner
+network: recovery servers are attached to it, created powered off, and given no
+public IPv4 or IPv6 address.</p>
+<p>See <a href="../disaster-recovery/">Disaster recovery</a> for required provider
+permissions, recovery behavior, lifecycle costs, and typed confirmation. The
+AWS zone is the destination for isolated recovery volumes; the source zone is
+discovered and recorded in each snapshot manifest. The legacy key
+<code>availability_zone</code> remains accepted as an input alias.</p>
 <h2 id="redaction-policy">Redaction policy<a class="headerlink" href="#redaction-policy" title="Permanent link">&para;</a></h2>
 <p>Sensitive environment variables are redacted in command output when their names contain markers like <code>PASSWORD</code>, <code>SECRET</code>, <code>TOKEN</code>, <code>KEY</code>, or <code>PASSWD</code>. Short/common values are deliberately not replaced globally because values like <code>odoo</code> make logs unreadable when over-redacted.</p>
 <div class="highlight"><pre><span></span><code><span class="nt">redaction</span><span class="p">:</span>

@@ -6,11 +6,11 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="CLI-first, Odoo-aware control plane for self-hosted Odoo on Docker Compose">
+        <meta name="description" content="CLI-first, Odoo-aware control plane for self-hosted Odoo on Compose and Kubernetes">
       
       
       
-        <link rel="canonical" href="https://odooctl.github.io/docs/0.2.0/getting-started/">
+        <link rel="canonical" href="https://odooctl.github.io/docs/0.3.0/getting-started/">
       
       
         <link rel="prev" href="../installation/">
@@ -92,7 +92,7 @@
             
             
 <div class="odooctl-version-banner" data-docs-channel="stable">
-  <span><strong>odooctl 0.2.0</strong> · stable documentation</span>
+  <span><strong>odooctl 0.3.0</strong> · stable documentation</span>
   
   <label class="odooctl-version-picker" for="odooctl-version-selector">
     Version
@@ -696,6 +696,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../git-sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git sync (CI/CD)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../backup-restore/" class="md-nav__link">
         
   
@@ -704,6 +732,62 @@
     
   
     Backup & restore
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pitr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PostgreSQL PITR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../filestore-storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Object-storage filestores
   
 
     
@@ -872,6 +956,34 @@
     
   
     Odoo versions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../documentation-versions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documentation versions
   
 
     
@@ -1063,6 +1175,118 @@
   
   
     <li class="md-nav__item">
+      <a href="../kubernetes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kubernetes runtime
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gitops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitOps & PR environments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../progressive-deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Progressive deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-simulation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    k3d + Tilt simulation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../domains-ssl/" class="md-nav__link">
         
   
@@ -1186,6 +1410,34 @@
     
   
     Security notes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../users-and-access/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Users & access
   
 
     
@@ -1514,18 +1766,22 @@
 <h1 id="getting-started-with-odooctl">Getting started with odooctl<a class="headerlink" href="#getting-started-with-odooctl" title="Permanent link">&para;</a></h1>
 <p>This guide takes a globally installed <code>odooctl</code> from zero to a first verified Docker Compose project.</p>
 <h2 id="1-install">1. Install<a class="headerlink" href="#1-install" title="Permanent link">&para;</a></h2>
-<p>Install this stable snapshot from PyPI:</p>
-<div class="highlight"><pre><span></span><code>pipx<span class="w"> </span>install<span class="w"> </span><span class="s1">&#39;odooctl==0.2.0&#39;</span>
-<span class="c1"># or: uv tool install &#39;odooctl==0.2.0&#39;</span>
+<p>Install the current stable release from PyPI:</p>
+<div class="highlight"><pre><span></span><code>pipx<span class="w"> </span>install<span class="w"> </span><span class="s1">&#39;odooctl==0.3.0&#39;</span>
+<span class="c1"># or: uv tool install &#39;odooctl==0.3.0&#39;</span>
 odooctl<span class="w"> </span>--version
 </code></pre></div>
+<p>The <code>0.3.0b1</code> beta remains an immutable prerelease snapshot. Use the stable
+upgrade and rollback commands in <a href="../installation/#release-channels">Installation</a>.</p>
 <p>Install optional S3 support only when you need remote backup uploads:</p>
-<div class="highlight"><pre><span></span><code>pipx<span class="w"> </span>install<span class="w"> </span><span class="s1">&#39;odooctl[s3]==0.2.0&#39;</span>
-<span class="c1"># or: uv tool install &#39;odooctl[s3]==0.2.0&#39;</span>
+<div class="highlight"><pre><span></span><code>pipx<span class="w"> </span>install<span class="w"> </span><span class="s1">&#39;odooctl[s3]&#39;</span>
+<span class="c1"># or</span>
+uv<span class="w"> </span>tool<span class="w"> </span>install<span class="w"> </span><span class="s1">&#39;odooctl[s3]&#39;</span>
 </code></pre></div>
 <h2 id="2-prepare-a-project-repo">2. Prepare a project repo<a class="headerlink" href="#2-prepare-a-project-repo" title="Permanent link">&para;</a></h2>
 <p>Run <code>odooctl</code> from a tracked Odoo project directory that contains your <code>docker-compose.yml</code>, addons, Odoo config, and <code>odooctl.yml</code>.</p>
 <p>You do not have to write <code>odooctl.yml</code> by hand: <code>odooctl import &lt;path&gt;</code> generates it from an existing Docker Compose deployment (read-only preview first, <code>--yes</code> to write), and <code>odooctl setup</code> scaffolds it for a brand-new project from a catalog stack template.</p>
+<p>Machine-specific values (ports, TLS off, local paths) belong in a gitignored <a href="../configuration/#machine-local-overlay-odooctllocalyml"><code>odooctl.local.yml</code> overlay</a>, not in the shared config.</p>
 <p>For Docker Compose deployments, prefer Docker-native execution mode so operators do not need host PostgreSQL clients:</p>
 <div class="highlight"><pre><span></span><code><span class="nt">runtime</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">docker_compose</span>

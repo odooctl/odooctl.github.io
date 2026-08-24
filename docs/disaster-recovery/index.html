@@ -6,11 +6,11 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="CLI-first, Odoo-aware control plane for self-hosted Odoo on Docker Compose">
+        <meta name="description" content="CLI-first, Odoo-aware control plane for self-hosted Odoo on Compose and Kubernetes">
       
       
       
-        <link rel="canonical" href="https://odooctl.github.io/docs/0.2.0/disaster-recovery/">
+        <link rel="canonical" href="https://odooctl.github.io/docs/0.3.0/disaster-recovery/">
       
       
         <link rel="prev" href="../doctor/">
@@ -92,7 +92,7 @@
             
             
 <div class="odooctl-version-banner" data-docs-channel="stable">
-  <span><strong>odooctl 0.2.0</strong> · stable documentation</span>
+  <span><strong>odooctl 0.3.0</strong> · stable documentation</span>
   
   <label class="odooctl-version-picker" for="odooctl-version-selector">
     Version
@@ -561,6 +561,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../git-sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git sync (CI/CD)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../backup-restore/" class="md-nav__link">
         
   
@@ -569,6 +597,62 @@
     
   
     Backup & restore
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pitr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PostgreSQL PITR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../filestore-storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Object-storage filestores
   
 
     
@@ -761,6 +845,67 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#provider-snapshots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Provider snapshots
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Provider snapshots">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#aws-ebs-multi-volume-snapshots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AWS EBS multi-volume snapshots
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hetzner-cloud-server-snapshots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hetzner Cloud server snapshots
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#create-list-and-recover" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Create, list, and recover
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#protected-pre-deploy-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Protected pre-deploy policy
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#backup-verification" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -806,10 +951,32 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#python-api-injectable-fakes-for-testing" class="md-nav__link">
+  <a href="#drill-report-record" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Python API (injectable fakes for testing)
+        Drill report record
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#custom-addon-prerequisite" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Custom-addon prerequisite
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#python-api-callback-wiring" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Python API callback wiring
       
     </span>
   </a>
@@ -878,6 +1045,34 @@
     
   
     Odoo versions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../documentation-versions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documentation versions
   
 
     
@@ -1069,6 +1264,118 @@
   
   
     <li class="md-nav__item">
+      <a href="../kubernetes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kubernetes runtime
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gitops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitOps & PR environments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../progressive-deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Progressive deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-simulation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    k3d + Tilt simulation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../domains-ssl/" class="md-nav__link">
         
   
@@ -1192,6 +1499,34 @@
     
   
     Security notes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../users-and-access/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Users & access
   
 
     
@@ -1410,6 +1745,67 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#provider-snapshots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Provider snapshots
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Provider snapshots">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#aws-ebs-multi-volume-snapshots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AWS EBS multi-volume snapshots
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hetzner-cloud-server-snapshots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hetzner Cloud server snapshots
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#create-list-and-recover" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Create, list, and recover
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#protected-pre-deploy-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Protected pre-deploy policy
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#backup-verification" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1455,10 +1851,32 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#python-api-injectable-fakes-for-testing" class="md-nav__link">
+  <a href="#drill-report-record" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Python API (injectable fakes for testing)
+        Drill report record
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#custom-addon-prerequisite" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Custom-addon prerequisite
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#python-api-callback-wiring" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Python API callback wiring
       
     </span>
   </a>
@@ -1524,12 +1942,201 @@
 
 
 <h1 id="disaster-recovery">Disaster Recovery<a class="headerlink" href="#disaster-recovery" title="Permanent link">&para;</a></h1>
-<p>odooctl provides three layers of backup/restore UX for production safety:</p>
+<p>odooctl provides five complementary recovery layers:</p>
 <ol>
 <li><strong>Backup verification</strong> — confirm a backup's integrity after creation.</li>
-<li><strong>Restore-point browser</strong> — list and audit all local backups with checksum integrity.</li>
-<li><strong>DR drills</strong> — automated drill that restores a backup into a throwaway database, healthchecks it, and cleans up.</li>
+<li><strong>Remote portable backups</strong> — policy-controlled, project-scoped S3 copies
+   with byte verification, retrieval, and GFS retention.</li>
+<li><strong>Restore-point browser</strong> — list and audit all local backups with checksum
+   integrity.</li>
+<li><strong>DR drills</strong> — an isolated disposable PostgreSQL + Odoo restore and
+   healthcheck, with no connection to live data services.</li>
+<li><strong>Provider snapshots</strong> — coarse VM/volume recovery points kept separate
+   from portable Odoo backups.</li>
 </ol>
+<h2 id="provider-snapshots">Provider snapshots<a class="headerlink" href="#provider-snapshots" title="Permanent link">&para;</a></h2>
+<p>Provider snapshots supplement database + filestore backups. They are
+infrastructure recovery points, not portable Odoo backups and not an hourly
+backup policy. Their manifests live under
+<code>.odooctl/snapshots/</code>; portable backup manifests remain under
+<code>.odooctl/backups/</code>.</p>
+<p>Snapshot manifests are durable state machines: <code>requested</code>, <code>pending</code>,
+<code>complete</code>, or <code>failed</code>. odooctl writes the requested intent before calling a
+cloud mutation, then records provider IDs as soon as they are observed.
+Interrupted and long-running requests can therefore be resumed with
+<code>odooctl dr snapshot reconcile SNAPSHOT_ID</code>.</p>
+<p>One provider configuration is deliberately bound to one
+<code>snapshots.environment</code> and one infrastructure source. The environment is an
+authorization and locking boundary, not a caller-supplied label: create,
+reconcile, and restore refuse any other environment even if the caller has
+access to it.</p>
+<p>The default is an explicit no-provider mode:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">snapshots</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">provider</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">none</span>
+<span class="w">  </span><span class="nt">pre_deploy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">disabled</span>
+</code></pre></div>
+<h3 id="aws-ebs-multi-volume-snapshots">AWS EBS multi-volume snapshots<a class="headerlink" href="#aws-ebs-multi-volume-snapshots" title="Permanent link">&para;</a></h3>
+<p>AWS mode uses the official <code>aws ec2 create-snapshots</code> operation, which creates
+a crash-consistent set across the EBS volumes attached to one EC2 instance:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">snapshots</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">provider</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">aws_ebs</span>
+<span class="w">  </span><span class="nt">environment</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">production</span>
+<span class="w">  </span><span class="nt">pre_deploy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">required</span>
+<span class="w">  </span><span class="nt">aws_ebs</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">instance_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">i-0123456789abcdef0</span>
+<span class="w">    </span><span class="nt">region</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">eu-central-1</span>
+<span class="w">    </span><span class="nt">recovery_availability_zone</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">eu-central-1a</span>
+<span class="w">    </span><span class="nt">profile</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">production</span><span class="w">       </span><span class="c1"># optional; normal AWS credential chain is used</span>
+<span class="w">    </span><span class="nt">include_root_volume</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">completion_timeout_seconds</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">600</span>
+<span class="w">    </span><span class="nt">poll_interval_seconds</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">15</span>
+</code></pre></div>
+<p>Before creation, odooctl records the source Availability Zone, root/device
+mapping, volume type, provisioned IOPS and throughput, encryption/KMS identity,
+and AWS account/region. Status checks are always owner-scoped. AWS snapshot
+sets are labelled <code>crash_consistent</code>: odooctl does not claim PostgreSQL
+application consistency because it does not stop or quiesce the instance.</p>
+<p>Install the AWS CLI on the host that runs the CLI/runner and configure the
+selected profile or normal AWS credential chain. The principal needs access to
+the configured instance, volumes, snapshots, and recovery Availability Zone.
+The commands used require, at minimum, permissions corresponding to
+<code>sts:GetCallerIdentity</code>, <code>ec2:DescribeInstances</code>, <code>ec2:DescribeVolumes</code>,
+<code>ec2:DescribeSnapshots</code>, <code>ec2:CreateSnapshots</code>, <code>ec2:CreateVolume</code>, and
+snapshot/volume tagging (<code>ec2:CreateTags</code>). Encrypted snapshots also require
+the applicable KMS key policy and KMS permissions for volume creation. Scope
+the policy to the configured account, Region, source resources, recovery
+resources, and odooctl tags where AWS supports that restriction.</p>
+<p>If the configured wait expires while AWS still reports <code>pending</code>, creation
+returns a durable pending manifest instead of falsely declaring failure.
+<code>dr snapshot reconcile</code> refreshes that manifest later. Recovery recreates the
+source volume type/performance in <code>recovery_availability_zone</code>, uses
+deterministic per-volume client tokens and tags for safe retries, and leaves
+every new volume unattached. It never replaces or attaches over live volumes.
+The legacy input key <code>availability_zone</code> is accepted, but new configuration
+should use <code>recovery_availability_zone</code>. See the
+<a href="https://docs.aws.amazon.com/cli/latest/reference/ec2/create-snapshots.html">AWS <code>create-snapshots</code> reference</a>.</p>
+<h3 id="hetzner-cloud-server-snapshots">Hetzner Cloud server snapshots<a class="headerlink" href="#hetzner-cloud-server-snapshots" title="Permanent link">&para;</a></h3>
+<p>Hetzner mode uses <code>hcloud server create-image --type snapshot</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">snapshots</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">provider</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">hetzner_cloud</span>
+<span class="w">  </span><span class="nt">environment</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">production</span>
+<span class="w">  </span><span class="nt">pre_deploy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">preferred</span>
+<span class="w">  </span><span class="nt">hetzner_cloud</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">server</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">odoo-production</span>
+<span class="w">    </span><span class="nt">context</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">production</span><span class="w">       </span><span class="c1"># optional hcloud context</span>
+<span class="w">    </span><span class="nt">token_env</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">HCLOUD_TOKEN</span>
+<span class="w">    </span><span class="nt">recovery_server_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cx23</span>
+<span class="w">    </span><span class="nt">recovery_location</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nbg1</span>
+<span class="w">    </span><span class="nt">recovery_network</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">odoo-recovery</span>
+</code></pre></div>
+<p><code>token_env</code> names the source variable; odooctl passes its value to hcloud as
+<code>HCLOUD_TOKEN</code>, never on argv or in a manifest. When <code>context</code> is configured,
+that hcloud context may supply credentials without a token environment
+variable. A context name is only a local credential selector: it may be renamed
+or replaced by token credentials for recovery, provided those credentials
+still address the same Hetzner project and recorded provider resources. Before
+creating an image, odooctl describes the server and refuses
+the operation if it has attached Hetzner Volumes:
+server images cover the root disk only, so accepting that topology would
+produce an incomplete Odoo recovery point.</p>
+<p>Install the <code>hcloud</code> CLI on the host that runs the CLI/runner. The selected
+context or API token must belong to the source server's Hetzner project and
+have Read &amp; Write access: odooctl reads servers, images, and networks, creates a
+snapshot image, and creates a recovery server. Create
+<code>recovery_network</code> in that project before recovery and restrict it as an
+isolated private network for inspection hosts and recovery systems.</p>
+<p>Hetzner does not guarantee consistency for a running-server snapshot. odooctl
+therefore records <code>live_unverified</code> unless the source was observed as powered
+off, in which case it records <code>powered_off_consistent</code>. Images still in
+<code>creating</code> remain pending and cannot be restored until reconciliation observes
+<code>available</code>.</p>
+<p>Recovery uses <code>hcloud server create</code> to materialize a separate stopped server
+from the image. It attaches the server to <code>recovery_network</code>, assigns no public
+IPv4 or IPv6, and verifies the image, powered-off state, and private-network
+attachment after creation. The source server is never rebuilt. See the official
+<a href="https://github.com/hetznercloud/cli/blob/main/docs/reference/manual/hcloud_server_create-image.md"><code>create-image</code> command</a>
+and <a href="https://github.com/hetznercloud/cli/blob/main/docs/reference/manual/hcloud_server_create.md"><code>server create</code> options</a>.</p>
+<h3 id="create-list-and-recover">Create, list, and recover<a class="headerlink" href="#create-list-and-recover" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="c1"># Create an explicit provider snapshot</span>
+odooctl<span class="w"> </span>dr<span class="w"> </span>snapshot<span class="w"> </span>create<span class="w"> </span>production
+
+<span class="c1"># Read odooctl&#39;s separate snapshot index</span>
+odooctl<span class="w"> </span>dr<span class="w"> </span>snapshot<span class="w"> </span>list
+odooctl<span class="w"> </span>dr<span class="w"> </span>snapshot<span class="w"> </span>list<span class="w"> </span>--environment<span class="w"> </span>production<span class="w"> </span>--json
+
+<span class="c1"># Refresh a requested/pending snapshot without creating another one</span>
+odooctl<span class="w"> </span>dr<span class="w"> </span>snapshot<span class="w"> </span>reconcile<span class="w"> </span>production-20260730T120000Z-deadbeef
+
+<span class="c1"># Safe default: print the recovery commands without changing provider state</span>
+odooctl<span class="w"> </span>dr<span class="w"> </span>snapshot<span class="w"> </span>restore<span class="w"> </span>production-20260730T120000Z-deadbeef
+
+<span class="c1"># Execute only after typing both exact identities</span>
+odooctl<span class="w"> </span>dr<span class="w"> </span>snapshot<span class="w"> </span>restore<span class="w"> </span>production-20260730T120000Z-deadbeef<span class="w"> </span>--execute
+</code></pre></div>
+<p>Planning is local and side-effect free: it reads the complete manifest and
+configured recovery destination, but does not invoke AWS/hcloud or require
+provider credentials. This lets an operator review the exact commands and
+identities before arranging privileged recovery access. Create, reconcile, and
+<code>--execute</code> do invoke the provider CLI and require the prerequisites above.</p>
+<p>There is deliberately no <code>--yes</code> bypass. Interactive execution prompts for
+the exact odooctl snapshot ID and exact source resource ID. Automation must
+provide both explicitly:</p>
+<div class="highlight"><pre><span></span><code>odooctl<span class="w"> </span>dr<span class="w"> </span>snapshot<span class="w"> </span>restore<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$SNAPSHOT_ID</span><span class="s2">&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--execute<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--confirm-snapshot<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$SNAPSHOT_ID</span><span class="s2">&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--confirm-resource<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$SOURCE_RESOURCE_ID</span><span class="s2">&quot;</span>
+</code></pre></div>
+<p>Only a <code>complete</code> manifest whose individual resources are all complete or
+available can enter the restore path. A provider timeout is not automatically a
+failure:</p>
+<ul>
+<li>Snapshot creation may complete as <code>pending</code>; run <code>dr snapshot reconcile</code>
+  until it becomes <code>complete</code> or <code>failed</code>.</li>
+<li>If creation raises after the provider may have accepted the request, odooctl
+  preserves the last <code>requested</code>/<code>pending</code> manifest and its discovery marker.
+  Reconcile that snapshot ID before starting another create. AWS
+  <code>create-snapshots</code> and Hetzner <code>create-image</code> do not provide a client token,
+  so blindly retrying can create duplicate billable artifacts.</li>
+<li>Recovery execution may also return <code>pending</code> after recording newly created
+  volume/server IDs. Re-running the same typed execution is retry-safe:
+  deterministic AWS client tokens/tags and Hetzner labels discover the existing
+  recovery resources instead of intentionally creating a second set. Always
+  inspect the recorded provider IDs before retrying or cleaning up.</li>
+</ul>
+<p>Explicit CLI/API create, reconcile, plan, and execute actions each receive an
+operation record, events, and an audit entry. An automatic pre-deploy snapshot
+is part of the enclosing <code>deploy</code> operation rather than a second
+<code>snapshot_create</code> operation; its manifest ID/status are recorded in deployment
+metadata. Restore metadata is written after each provider mutation, so a later
+failure does not hide already-created resources.</p>
+<blockquote>
+<p><strong>Cost and retention:</strong> EBS snapshots, replacement EBS volumes, Hetzner
+snapshot images, and stopped recovery servers can all remain billable.
+odooctl does not currently prune or delete provider snapshots or recovery
+resources, and portable-backup retention settings do not apply to them.
+Configure provider lifecycle policy where appropriate and remove artifacts
+manually only after checking their manifest/restore IDs.</p>
+</blockquote>
+<p>The local API exposes the same plan-first flow and exact identities; see
+<a href="../api/#snapshot-operations">Snapshot operations through the API</a>.</p>
+<h3 id="protected-pre-deploy-policy">Protected pre-deploy policy<a class="headerlink" href="#protected-pre-deploy-policy" title="Permanent link">&para;</a></h3>
+<p>For the protected environment named by <code>snapshots.environment</code>,
+<code>pre_deploy: preferred</code> or <code>required</code> runs the provider snapshot after the
+portable database + filestore backup succeeds and before any rollout:</p>
+<ul>
+<li><code>required</code>: a provider failure or still-pending snapshot stops the deploy
+  before code or database mutation.</li>
+<li><code>preferred</code>: a failure or pending status is recorded in deployment metadata
+  and the deploy continues.</li>
+<li><code>disabled</code>: no automatic snapshot; explicit snapshot commands still work.</li>
+</ul>
+<p>Configuration validation requires the bound environment to be protected when
+automatic snapshots are enabled. A single provider block never snapshots a
+different protected environment: that environment still gets its normal
+portable pre-deploy backup, but needs a separate project/provider binding for
+provider-native snapshots.</p>
+<p>The portable backup is always retained as the primary application-level
+rollback artifact.</p>
 <h2 id="backup-verification">Backup verification<a class="headerlink" href="#backup-verification" title="Permanent link">&para;</a></h2>
 <p>Run a backup and immediately verify its checksums:</p>
 <div class="highlight"><pre><span></span><code>odooctl<span class="w"> </span>backup<span class="w"> </span>production<span class="w"> </span>--verify
@@ -1538,9 +2145,25 @@
 <p>You can also verify any existing backup by backup ID:</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># Python API</span>
 from<span class="w"> </span>odooctl.services.backup<span class="w"> </span>import<span class="w"> </span>verify_backup
-<span class="nv">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>verify_backup<span class="o">(</span>backups_root,<span class="w"> </span><span class="s2">&quot;production_2026-05-31_100000&quot;</span><span class="o">)</span>
+<span class="nv">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>verify_backup<span class="o">(</span>
+<span class="w">    </span>backups_root,
+<span class="w">    </span><span class="s2">&quot;production_2026-05-31_100000_deadbeefcafefeed01234567&quot;</span>,
+<span class="o">)</span>
 print<span class="o">(</span>result.ok,<span class="w"> </span>result.error<span class="o">)</span>
 </code></pre></div>
+<p>For off-host portable copies, use:</p>
+<div class="highlight"><pre><span></span><code>odooctl<span class="w"> </span>backup-remote<span class="w"> </span>list<span class="w"> </span>production
+odooctl<span class="w"> </span>backup-remote<span class="w"> </span>verify<span class="w"> </span>production<span class="w"> </span>--backup<span class="w"> </span>latest
+odooctl<span class="w"> </span>backup-remote<span class="w"> </span>download<span class="w"> </span>production<span class="w"> </span>--backup<span class="w"> </span>latest
+</code></pre></div>
+<p>Remote list/latest only accepts completed manifests owned by the configured
+project and environment. Verification streams and hashes actual object bytes,
+then reconciles remote GFS retention; any reconciliation alert makes this
+explicit verification command exit non-zero so a schedule can page an
+operator. Download verifies first and atomically publishes a new local backup
+directory. See <a href="../backup-restore/#remote-s3-copies">Remote S3 copies</a> for
+<code>required</code>/<code>best_effort</code>/<code>disabled</code>, <code>verify_after_upload</code>, project
+namespacing, and orphan-abandonment rules.</p>
 <h2 id="restore-point-browser">Restore-point browser<a class="headerlink" href="#restore-point-browser" title="Permanent link">&para;</a></h2>
 <p>List all local restore points with integrity status:</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># CLI (via the web UI or API)</span>
@@ -1579,7 +2202,8 @@ GET<span class="w"> </span>/projects/<span class="o">{</span>project<span class=
 <h2 id="restore-production-backup-to-staging">Restore production backup to staging<a class="headerlink" href="#restore-production-backup-to-staging" title="Permanent link">&para;</a></h2>
 <p>Restore a production backup into staging without touching production:</p>
 <div class="highlight"><pre><span></span><code>odooctl<span class="w"> </span>restore<span class="w"> </span>production<span class="w"> </span>--to<span class="w"> </span>staging
-odooctl<span class="w"> </span>restore<span class="w"> </span>production<span class="w"> </span>--to<span class="w"> </span>staging<span class="w"> </span>--backup<span class="w"> </span>production_2026-05-31_100000
+odooctl<span class="w"> </span>restore<span class="w"> </span>production<span class="w"> </span>--to<span class="w"> </span>staging<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--backup<span class="w"> </span>production_2026-05-31_100000_deadbeefcafefeed01234567
 </code></pre></div>
 <p>Safety rules:
 - The <strong>target</strong> environment must not be protected (production is always protected).
@@ -1597,31 +2221,92 @@ odooctl<span class="w"> </span>restore<span class="w"> </span>production<span cl
 <span class="w">    </span><span class="nt">sanitize</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">   </span><span class="c1"># required for production→staging restore</span>
 </code></pre></div>
 <h2 id="dr-drills">DR drills<a class="headerlink" href="#dr-drills" title="Permanent link">&para;</a></h2>
-<p>A DR drill restores the latest backup into a <strong>throwaway database</strong>, runs a healthcheck, then drops the throwaway DB. The live database is never touched.</p>
+<p>A DR drill restores the newest backup owned by the configured project into a
+fully disposable PostgreSQL + Odoo boundary. The restored production data is
+not sanitized, so isolation is the safety boundary: no live database,
+filestore, Odoo service, or Compose network is used.</p>
 <div class="highlight"><pre><span></span><code>odooctl<span class="w"> </span>dr<span class="w"> </span>drill<span class="w"> </span>production
 </code></pre></div>
 <p>Steps:
-1. Resolve the latest backup for the source environment.
-2. Validate backup checksums.
-3. Restore the DB dump into <code>{source_db}_dr_drill</code> (a throwaway DB name).
-4. Run a healthcheck.
-5. Drop the throwaway DB (always, even on failure).
-6. Report <code>success</code> or <code>failed</code>.</p>
-<p>Protected environments (production by default) cannot be passed as drill <em>targets</em> — the drill reads from their backups but never writes to the live DB. Since the throwaway DB is always dropped, drills are safe to run repeatedly.</p>
-<h3 id="python-api-injectable-fakes-for-testing">Python API (injectable fakes for testing)<a class="headerlink" href="#python-api-injectable-fakes-for-testing" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">odooctl.services.dr</span><span class="w"> </span><span class="kn">import</span> <span class="n">run_dr_drill</span>
+1. Search the backup root newest-first for the requested environment, skipping
+   newer manifests owned by other projects in a shared root.
+2. Validate the selected manifest's project, environment, backup ID,
+   completion status, mode, and artifact checksums.
+3. Create a fresh Docker <code>--internal</code> network, a dedicated filestore volume,
+   a dedicated secret-config volume, and a disposable PostgreSQL container
+   whose data directory is on tmpfs. PostgreSQL publishes no host port.
+4. Restore the dump into the exact <code>{source_db}_dr_drill</code> name and restore the
+   matching filestore directory into the dedicated volume.
+5. Start the configured Odoo image directly on that internal network. It can
+   reach only the disposable PostgreSQL peer; it has no external egress.
+   Database listing and cron workers are disabled, and only an ephemeral
+   <code>127.0.0.1</code> HTTP port is published for the health probe.
+6. Probe Odoo with the exact drill database selector, then remove both
+   containers, both volumes, the network, and temporary config material.
+   Teardown is attempted after partial preparation, restore, startup, and
+   healthcheck failures. A teardown error makes the drill fail.</p>
+<p>The PostgreSQL image is resolved from the configured Compose database service,
+but the live service is never executed against, joined, or used as a restore
+target. The drill creates a random database credential; secret values are
+passed through process environments or the dedicated config volume, never on
+command argv.</p>
+<p>Protected environments such as production are valid drill <em>sources</em>. There is
+no live drill target: every write stays inside the disposable boundary. The
+CLI and runner record the drill as a locked, audited operation and return
+non-zero when restore, healthcheck, or cleanup fails.</p>
+<h3 id="drill-report-record">Drill report record<a class="headerlink" href="#drill-report-record" title="Permanent link">&para;</a></h3>
+<p>Record the exact <code>odooctl --version</code> output and Git commit together with every
+drill result. This lets an operator distinguish behavior that changed between
+releases from environment-specific failure. At minimum, retain date, source
+environment, backup ID, Odoo/PostgreSQL images, odooctl package/commit,
+health result, and cleanup result; do not record credentials or bearer tokens.</p>
+<h3 id="custom-addon-prerequisite">Custom-addon prerequisite<a class="headerlink" href="#custom-addon-prerequisite" title="Permanent link">&para;</a></h3>
+<p>The isolated Odoo container deliberately does not inherit arbitrary Compose
+bind mounts, environment variables, networks, or the live Odoo data volume.
+<code>odoo.addons_paths</code> is written into its config, so every referenced custom
+addon path must already exist inside <code>odoo.image</code>—normally by baking the addons
+into the image. If production depends on addons available only through a host
+bind mount, the drill should fail with missing modules until you build a
+self-contained image. Do not attach the live addon/data mounts as a shortcut;
+that would weaken the isolation contract.</p>
+<h3 id="python-api-callback-wiring">Python API callback wiring<a class="headerlink" href="#python-api-callback-wiring" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">odooctl.adapters.dr_runtime</span><span class="w"> </span><span class="kn">import</span> <span class="n">DockerComposeDrillRuntime</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">odooctl.odoo.healthcheck</span><span class="w"> </span><span class="kn">import</span> <span class="n">check_url</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">odooctl.services.context</span><span class="w"> </span><span class="kn">import</span> <span class="n">ServiceContext</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">odooctl.services.dr</span><span class="w"> </span><span class="kn">import</span> <span class="n">run_dr_drill</span>
+
+<span class="n">service_ctx</span> <span class="o">=</span> <span class="n">ServiceContext</span><span class="o">.</span><span class="n">from_config_path</span><span class="p">(</span><span class="s2">&quot;odooctl.yml&quot;</span><span class="p">)</span>
+<span class="n">config</span> <span class="o">=</span> <span class="n">service_ctx</span><span class="o">.</span><span class="n">project</span><span class="o">.</span><span class="n">config</span>
+<span class="n">runtime</span> <span class="o">=</span> <span class="n">DockerComposeDrillRuntime</span><span class="p">(</span><span class="n">service_ctx</span><span class="o">.</span><span class="n">project</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">healthcheck</span><span class="p">(</span><span class="n">url</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+    <span class="n">check_url</span><span class="p">(</span>
+        <span class="n">url</span><span class="p">,</span>
+        <span class="n">timeout</span><span class="o">=</span><span class="n">config</span><span class="o">.</span><span class="n">healthcheck</span><span class="o">.</span><span class="n">timeout_seconds</span><span class="p">,</span>
+        <span class="n">retries</span><span class="o">=</span><span class="n">config</span><span class="o">.</span><span class="n">healthcheck</span><span class="o">.</span><span class="n">retries</span><span class="p">,</span>
+        <span class="n">interval</span><span class="o">=</span><span class="n">config</span><span class="o">.</span><span class="n">healthcheck</span><span class="o">.</span><span class="n">interval_seconds</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="kc">True</span>
 
 <span class="n">result</span> <span class="o">=</span> <span class="n">run_dr_drill</span><span class="p">(</span>
     <span class="n">environment</span><span class="o">=</span><span class="s2">&quot;production&quot;</span><span class="p">,</span>
-    <span class="n">backups_root</span><span class="o">=</span><span class="n">project</span><span class="o">.</span><span class="n">backups_dir</span><span class="p">,</span>
-    <span class="n">db_adapter</span><span class="o">=</span><span class="n">my_db_adapter</span><span class="p">,</span>
-    <span class="n">fs_adapter</span><span class="o">=</span><span class="n">my_fs_adapter</span><span class="p">,</span>
-    <span class="n">healthcheck_fn</span><span class="o">=</span><span class="k">lambda</span> <span class="n">url</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-    <span class="n">is_protected_fn</span><span class="o">=</span><span class="n">config</span><span class="o">.</span><span class="n">is_protected</span><span class="p">,</span>
+    <span class="n">expected_project</span><span class="o">=</span><span class="n">config</span><span class="o">.</span><span class="n">project</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+    <span class="n">backups_root</span><span class="o">=</span><span class="n">service_ctx</span><span class="o">.</span><span class="n">project</span><span class="o">.</span><span class="n">backups_dir</span><span class="p">,</span>
+    <span class="n">healthcheck_fn</span><span class="o">=</span><span class="n">healthcheck</span><span class="p">,</span>
+    <span class="n">runtime_filestore_root</span><span class="o">=</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">config</span><span class="o">.</span><span class="n">odoo</span><span class="o">.</span><span class="n">filestore_container_path</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s1">&#39;/&#39;</span><span class="p">)</span><span class="si">}</span><span class="s2">/filestore&quot;</span>
+    <span class="p">),</span>
+    <span class="n">prepare_runtime_fn</span><span class="o">=</span><span class="n">runtime</span><span class="o">.</span><span class="n">prepare</span><span class="p">,</span>
+    <span class="n">restore_database_fn</span><span class="o">=</span><span class="n">runtime</span><span class="o">.</span><span class="n">restore_database</span><span class="p">,</span>
+    <span class="n">restore_filestore_fn</span><span class="o">=</span><span class="n">runtime</span><span class="o">.</span><span class="n">restore_filestore</span><span class="p">,</span>
+    <span class="n">start_runtime_fn</span><span class="o">=</span><span class="n">runtime</span><span class="o">.</span><span class="n">start</span><span class="p">,</span>
+    <span class="n">stop_runtime_fn</span><span class="o">=</span><span class="n">runtime</span><span class="o">.</span><span class="n">stop</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">status</span><span class="p">,</span> <span class="n">result</span><span class="o">.</span><span class="n">backup_id</span><span class="p">)</span>
 </code></pre></div>
-<p>All dependencies are injectable, making unit tests use fakes without touching real databases.</p>
+<p>The service fails closed unless the complete isolated-runtime callback set is
+provided. Compatibility arguments for live database or filestore adapters are
+never called.</p>
 <h2 id="web-ui">Web UI<a class="headerlink" href="#web-ui" title="Permanent link">&para;</a></h2>
 <p>The <strong>Restore Points</strong> tab in <code>odooctl serve</code> shows restore points with integrity badges for each environment. Admin users see a <strong>DR Drill</strong> button that enqueues a drill operation via the API.</p>
 <h2 id="encrypted-off-site-backup-metadata">Encrypted off-site backup metadata<a class="headerlink" href="#encrypted-off-site-backup-metadata" title="Permanent link">&para;</a></h2>
@@ -1639,16 +2324,28 @@ odooctl<span class="w"> </span>restore<span class="w"> </span>production<span cl
 <span class="w">  </span><span class="nt">&quot;key_ref&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;env:ODOO_BACKUP_KMS_KEY_ID&quot;</span>
 <span class="p">}</span>
 </code></pre></div>
-<p>For real S3 uploads, the adapter passes the matching <code>ServerSideEncryption</code> and optional <code>SSEKMSKeyId</code> <code>ExtraArgs</code> to <code>boto3.upload_file()</code>. The key ID is read from the named environment variable and is not written to the manifest or logs. If boto3 is unavailable and the adapter falls back to the local mirror used by tests/offline runs, the mirror is a local copy and should not be treated as an encrypted off-site destination.</p>
+<p>For S3 uploads, the adapter passes the matching <code>ServerSideEncryption</code> and
+optional <code>SSEKMSKeyId</code> <code>ExtraArgs</code> to <code>boto3.upload_file()</code>. The key ID is read
+from the named environment variable and is not written to the manifest or
+logs. Missing S3 support, credentials, or provider access follows
+<code>backups.remote.policy</code>; no alternate destination is treated as an off-site
+copy.</p>
 <h2 id="safety-invariants">Safety invariants<a class="headerlink" href="#safety-invariants" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Production is never used as a restore <em>target</em> (enforced in <code>restore_to_env</code>).</li>
 <li>Cross-env restore from a protected source (production) is refused if the target environment has <code>sanitize: false</code> — the refusal happens before any DB or filesystem work.</li>
 <li>When source is protected, the temp DB is sanitized (mail servers, crons, payment providers, API keys, webhooks) before the atomic swap promotes it into the target DB name.</li>
 <li>Restore-to-staging restores the DB into a temporary incoming DB, sanitizes it, and swaps before target healthcheck.</li>
-<li>DR drill throwaway DB is always dropped in a <code>finally</code> block.</li>
+<li>A DR drill never restores into the live PostgreSQL cluster or live
+  filestore. It tears down the disposable PostgreSQL, isolated Odoo,
+  drill-only volumes, internal network, and temporary credential material even
+  after partial setup; cleanup failure is a drill failure.</li>
 <li>Backup checksums are verified before any restore or drill.</li>
-<li>Remote S3 encryption metadata is recorded in the backup manifest and real boto3 uploads request S3 server-side encryption; no key material is stored.</li>
+<li>Remote S3 encryption metadata is recorded in the backup manifest and S3
+  uploads request server-side encryption; no key material is stored.</li>
+<li>Remote backup list/latest/retention operations are project- and
+  environment-scoped, and incomplete markerless prefixes are never deleted
+  based on age alone.</li>
 </ul>
 
 

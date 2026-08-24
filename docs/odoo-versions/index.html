@@ -6,17 +6,17 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="CLI-first, Odoo-aware control plane for self-hosted Odoo on Docker Compose">
+        <meta name="description" content="CLI-first, Odoo-aware control plane for self-hosted Odoo on Compose and Kubernetes">
       
       
       
-        <link rel="canonical" href="https://odooctl.github.io/docs/0.2.0/odoo-versions/">
+        <link rel="canonical" href="https://odooctl.github.io/docs/0.3.0/odoo-versions/">
       
       
         <link rel="prev" href="../disaster-recovery/">
       
       
-        <link rel="next" href="../migration/">
+        <link rel="next" href="../documentation-versions/">
       
       
         
@@ -92,7 +92,7 @@
             
             
 <div class="odooctl-version-banner" data-docs-channel="stable">
-  <span><strong>odooctl 0.2.0</strong> · stable documentation</span>
+  <span><strong>odooctl 0.3.0</strong> · stable documentation</span>
   
   <label class="odooctl-version-picker" for="odooctl-version-selector">
     Version
@@ -561,6 +561,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../git-sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git sync (CI/CD)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../backup-restore/" class="md-nav__link">
         
   
@@ -569,6 +597,62 @@
     
   
     Backup & restore
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pitr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PostgreSQL PITR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../filestore-storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Object-storage filestores
   
 
     
@@ -789,10 +873,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#supported-baseline" class="md-nav__link">
+  <a href="#support-matrix" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Supported baseline
+        Support matrix
       
     </span>
   </a>
@@ -886,6 +970,34 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../documentation-versions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documentation versions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -1069,6 +1181,118 @@
   
   
     <li class="md-nav__item">
+      <a href="../kubernetes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kubernetes runtime
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gitops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitOps & PR environments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../progressive-deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Progressive deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-simulation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    k3d + Tilt simulation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../domains-ssl/" class="md-nav__link">
         
   
@@ -1192,6 +1416,34 @@
     
   
     Security notes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../users-and-access/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Users & access
   
 
     
@@ -1410,10 +1662,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#supported-baseline" class="md-nav__link">
+  <a href="#support-matrix" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Supported baseline
+        Support matrix
       
     </span>
   </a>
@@ -1525,15 +1777,77 @@
 
 <h1 id="odoo-version-notes">Odoo version notes<a class="headerlink" href="#odoo-version-notes" title="Permanent link">&para;</a></h1>
 <p><code>odooctl</code> is version-aware where Odoo CLI behavior or Docker images differ, but it intentionally keeps configuration explicit instead of guessing too much from an image tag.</p>
-<h2 id="supported-baseline">Supported baseline<a class="headerlink" href="#supported-baseline" title="Permanent link">&para;</a></h2>
-<p>The current production-readiness validation used:</p>
-<ul>
-<li>Odoo image: <code>odoo:19.0</code></li>
-<li>Odoo runtime version: <code>19.0-20260513</code></li>
-<li>PostgreSQL image: <code>postgres:17</code></li>
-<li>Docker Compose stack with services named <code>odoo</code> and <code>db</code></li>
-</ul>
-<p>The same Docker-native execution model is intended for recent official Odoo images, provided your compose service has PostgreSQL client tools available in the DB container and the Odoo service can run the <code>odoo</code> CLI.</p>
+<h2 id="support-matrix">Support matrix<a class="headerlink" href="#support-matrix" title="Permanent link">&para;</a></h2>
+<p>Only cells recorded below are integration-tested support claims. A successful
+beta run never retroactively changes the guarantees for an earlier stable
+release. The matrix uses the official image tags and <code>postgres:16-alpine</code> in a
+disposable Docker Compose stack (<code>odoo</code> and <code>db</code> services).</p>
+<table>
+<thead>
+<tr>
+<th>odooctl release</th>
+<th>Odoo major / image</th>
+<th>PostgreSQL</th>
+<th>Tested operations</th>
+<th>Date</th>
+<th>Known limitations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0.2.0</code> (<code>1b482535f060054d98efc258ce4cc61384a465e4</code>)</td>
+<td>17.0 / <code>odoo:17.0</code></td>
+<td>16</td>
+<td>validate, doctor, status, backup verify, sanitized clone, cross-env restore, API/runner parity</td>
+<td>2026-07-19</td>
+<td>The gate did not render the staging login form; the released sanitizer can clear <code>database.secret</code>.</td>
+</tr>
+<tr>
+<td><code>0.2.0</code> (<code>1b482535f060054d98efc258ce4cc61384a465e4</code>)</td>
+<td>18.0 / <code>odoo:18.0</code></td>
+<td>16</td>
+<td>validate, doctor, status, backup verify, sanitized clone, cross-env restore, API/runner parity</td>
+<td>2026-07-19</td>
+<td>The gate did not render the staging login form; the released sanitizer can clear <code>database.secret</code>.</td>
+</tr>
+<tr>
+<td><code>0.2.0</code> (<code>1b482535f060054d98efc258ce4cc61384a465e4</code>)</td>
+<td>19.0 / <code>odoo:19.0</code></td>
+<td>16</td>
+<td>validate, doctor, status, backup verify, sanitized clone, cross-env restore, API/runner parity</td>
+<td>2026-07-19</td>
+<td>The gate did not render the staging login form; the released sanitizer can clear <code>database.secret</code>.</td>
+</tr>
+<tr>
+<td><code>0.3.0b1</code> (<code>ea14df128ad4377f52ded427156e0b7383408f5e</code>)</td>
+<td>17.0 / <code>odoo:17.0</code></td>
+<td>16</td>
+<td>then-current lifecycle; no login-form assertion</td>
+<td>2026-08-08</td>
+<td>Beta; the released sanitizer can clear <code>database.secret</code> and break staging login.</td>
+</tr>
+<tr>
+<td><code>0.3.0b1</code> (<code>ea14df128ad4377f52ded427156e0b7383408f5e</code>)</td>
+<td>18.0 / <code>odoo:18.0</code></td>
+<td>16</td>
+<td>then-current lifecycle; no login-form assertion</td>
+<td>2026-08-08</td>
+<td>Beta; the released sanitizer can clear <code>database.secret</code> and break staging login.</td>
+</tr>
+<tr>
+<td><code>0.3.0b1</code> (<code>ea14df128ad4377f52ded427156e0b7383408f5e</code>)</td>
+<td>19.0 / <code>odoo:19.0</code></td>
+<td>16</td>
+<td>then-current lifecycle; no login-form assertion</td>
+<td>2026-08-08</td>
+<td>Beta; the released sanitizer can clear <code>database.secret</code> and break staging login.</td>
+</tr>
+</tbody>
+</table>
+<p>The current unreleased support gate verifies <code>/web/health</code> as the machine
+endpoint, then separately loads the cookie/redirect-aware staging login form
+and checks its CSRF token after sanitization. That assertion and the
+<code>database.secret</code> rotation fix are not part of the tagged releases above.</p>
 <h2 id="config-fields-to-review-per-version">Config fields to review per version<a class="headerlink" href="#config-fields-to-review-per-version" title="Permanent link">&para;</a></h2>
 <h3 id="odooimage"><code>odoo.image</code><a class="headerlink" href="#odooimage" title="Permanent link">&para;</a></h3>
 <p>Set the image tag you actually deploy:</p>
@@ -1553,7 +1867,9 @@
 </code></pre></div>
 <p>This avoids relying on official-image entrypoint environment handling, which is not always applied to direct <code>docker compose exec odoo odoo ...</code> calls.</p>
 <h3 id="health-checks">Health checks<a class="headerlink" href="#health-checks" title="Permanent link">&para;</a></h3>
-<p>Odoo login endpoints commonly return HTTP <code>302</code> redirects. <code>odooctl</code> treats 2xx and 3xx responses as healthy.</p>
+<p><code>odooctl</code> requires a 2xx response. Redirects are unhealthy because they may
+hide an error page or route to the wrong database. Use <code>/web/health</code> (the
+default on Odoo 15+) as the machine health endpoint.</p>
 <p>For local or shared-stack multi-database setups, use:</p>
 <div class="highlight"><pre><span></span><code><span class="nt">environments</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">staging</span><span class="p">:</span>
@@ -1572,7 +1888,11 @@
 <li>Review Odoo logs for deprecated CLI flags or addon migration warnings.</li>
 </ol>
 <h2 id="integration-coverage">Integration coverage<a class="headerlink" href="#integration-coverage" title="Permanent link">&para;</a></h2>
-<p>The checked-in experiment under <code>experiments/odoo19-community-staging/</code> is the reference fixture for Odoo 19 Community Docker behavior. Use it as the model for service names, Docker-native DB access, filestore named volumes, and local multi-DB <code>db_selector</code> health checks.</p>
+<p>Browser login checks are not health checks: they use cookies and normal redirect
+handling only as an integration assertion that Odoo can render the login form.
+The checked-in integration harness is the reference fixture for service names,
+Docker-native DB access, filestore named volumes, and local multi-DB
+<code>db_selector</code> health checks.</p>
 
 
 

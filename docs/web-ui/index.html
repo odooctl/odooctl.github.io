@@ -6,11 +6,11 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="CLI-first, Odoo-aware control plane for self-hosted Odoo on Docker Compose">
+        <meta name="description" content="CLI-first, Odoo-aware control plane for self-hosted Odoo on Compose and Kubernetes">
       
       
       
-        <link rel="canonical" href="https://odooctl.github.io/docs/0.2.0/web-ui/">
+        <link rel="canonical" href="https://odooctl.github.io/docs/0.3.0/web-ui/">
       
       
         <link rel="prev" href="../migration/">
@@ -92,7 +92,7 @@
             
             
 <div class="odooctl-version-banner" data-docs-channel="stable">
-  <span><strong>odooctl 0.2.0</strong> · stable documentation</span>
+  <span><strong>odooctl 0.3.0</strong> · stable documentation</span>
   
   <label class="odooctl-version-picker" for="odooctl-version-selector">
     Version
@@ -559,6 +559,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../git-sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git sync (CI/CD)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../backup-restore/" class="md-nav__link">
         
   
@@ -567,6 +595,62 @@
     
   
     Backup & restore
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pitr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PostgreSQL PITR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../filestore-storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Object-storage filestores
   
 
     
@@ -735,6 +819,34 @@
     
   
     Odoo versions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../documentation-versions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documentation versions
   
 
     
@@ -934,6 +1046,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Running the UI">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#remote-access" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Remote access
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Troubleshooting
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1043,6 +1183,118 @@
     
   
     Runner architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kubernetes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kubernetes runtime
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gitops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitOps & PR environments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../progressive-deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Progressive deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-simulation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    k3d + Tilt simulation
   
 
     
@@ -1186,6 +1438,34 @@
     
   
     Security notes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../users-and-access/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Users & access
   
 
     
@@ -1434,6 +1714,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Running the UI">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#remote-access" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Remote access
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Troubleshooting
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1552,21 +1860,63 @@ from disk on each request.</p>
 pip<span class="w"> </span>install<span class="w"> </span>odooctl<span class="o">[</span>api<span class="o">]</span>
 
 <span class="c1"># Start server (auto-serves bundled SPA at /)</span>
-<span class="nv">ODOOCTL_API_KEY</span><span class="o">=</span>mysecret<span class="w"> </span>odooctl<span class="w"> </span>serve
+<span class="nb">export</span><span class="w"> </span><span class="nv">ODOOCTL_API_KEY</span><span class="o">=</span><span class="s2">&quot;</span><span class="k">$(</span>python<span class="w"> </span>-c<span class="w"> </span><span class="s1">&#39;import secrets; print(secrets.token_hex(32))&#39;</span><span class="k">)</span><span class="s2">&quot;</span>
+odooctl<span class="w"> </span>serve
 
 <span class="c1"># Override with a custom dist directory (for local development)</span>
-<span class="nv">ODOOCTL_API_KEY</span><span class="o">=</span>mysecret<span class="w"> </span>odooctl<span class="w"> </span>serve<span class="w"> </span>--static-dir<span class="w"> </span>path/to/custom/dist
+odooctl<span class="w"> </span>serve<span class="w"> </span>--static-dir<span class="w"> </span>path/to/custom/dist
 
 <span class="c1"># Custom port (keep the default localhost-only bind)</span>
-<span class="nv">ODOOCTL_API_KEY</span><span class="o">=</span>mysecret<span class="w"> </span>odooctl<span class="w"> </span>serve<span class="w"> </span>--host<span class="w"> </span><span class="m">127</span>.0.0.1<span class="w"> </span>--port<span class="w"> </span><span class="m">9000</span>
+odooctl<span class="w"> </span>serve<span class="w"> </span>--host<span class="w"> </span><span class="m">127</span>.0.0.1<span class="w"> </span>--port<span class="w"> </span><span class="m">9000</span>
 </code></pre></div>
 <blockquote>
-<p><strong>Warning:</strong> do not bind to a non-loopback address (e.g. <code>--host 0.0.0.0</code>).
-The server speaks plain HTTP and is designed for localhost-only operation;
-exposing it puts bearer tokens on the wire unencrypted and lets anyone with
-a token enqueue privileged operations. Use an SSH tunnel (or an
-authenticating TLS reverse proxy plus firewall rules) for remote access.</p>
+<p><strong>Warning:</strong> the server speaks plain HTTP. Do not expose <code>--host 0.0.0.0</code>
+directly: it puts bearer tokens on the wire unencrypted and lets anyone with
+a token enqueue privileged operations. The default is loopback-only.</p>
 </blockquote>
+<h3 id="remote-access">Remote access<a class="headerlink" href="#remote-access" title="Permanent link">&para;</a></h3>
+<p>For occasional access, keep the server bound to loopback and tunnel it:</p>
+<div class="highlight"><pre><span></span><code>ssh<span class="w"> </span>-L<span class="w"> </span><span class="m">8787</span>:127.0.0.1:8787<span class="w"> </span>operator@odoo-host
+</code></pre></div>
+<p>Then open <code>http://127.0.0.1:8787/</code> locally. For a persistent deployment,
+place a TLS-terminating, authenticating reverse proxy in front of the service,
+restrict its firewall scope to the proxy/Tailscale network, and name every
+public host explicitly:</p>
+<div class="highlight"><pre><span></span><code>odooctl<span class="w"> </span>serve<span class="w"> </span>--host<span class="w"> </span><span class="m">0</span>.0.0.0<span class="w"> </span>--port<span class="w"> </span><span class="m">8787</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--allowed-host<span class="w"> </span>odooctl.ops.example.com
+</code></pre></div>
+<p><code>--allowed-host</code> is repeatable but accepts exact hostnames/IP addresses only;
+wildcards are rejected. Configure the proxy to forward the matching <code>Host</code>
+header, terminate TLS, require its own authentication where appropriate, and
+keep <code>ODOOCTL_API_KEY</code> in a root/service-account-readable environment file
+(mode <code>0600</code>), never in the proxy config, command line, or repository.</p>
+<p>For systemd, run <code>odooctl serve</code> as an unprivileged dedicated account with an
+<code>EnvironmentFile=</code> containing the API key, <code>Restart=on-failure</code>, and a
+firewall rule allowing only the reverse proxy or Tailscale interface. Run the
+privileged <code>odooctl runner</code> separately; it alone needs Docker/filestore access.</p>
+<h3 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Cause and resolution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Invalid host header</code></td>
+<td>The request host is not loopback or an explicit <code>--allowed-host</code>. Correct the reverse-proxy <code>Host</code> header and add only the exact public hostname.</td>
+</tr>
+<tr>
+<td><code>401 Unauthorized</code></td>
+<td>The UI token is absent, expired, malformed, or signed by a different <code>ODOOCTL_API_KEY</code>. Mint a new token with the server's key and paste it into the UI.</td>
+</tr>
+<tr>
+<td>Dashboard does not show Odoo</td>
+<td>Port <code>8787</code> is the odooctl dashboard/API. Odoo environment ports (often <code>8069</code> or a reverse-proxy port) are separate and are not interchangeable.</td>
+</tr>
+</tbody>
+</table>
 <p>Open <code>http://localhost:8787/</code> and paste an API token. Generate one with:</p>
 <div class="highlight"><pre><span></span><code>odooctl<span class="w"> </span>security<span class="w"> </span>token<span class="w"> </span>mint<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--action<span class="w"> </span>api<span class="w"> </span>--env<span class="w"> </span><span class="s2">&quot;*&quot;</span><span class="w"> </span>--project<span class="w"> </span><span class="s2">&quot;*&quot;</span><span class="w"> </span><span class="se">\</span>

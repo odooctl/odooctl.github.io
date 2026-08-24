@@ -6,11 +6,11 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="CLI-first, Odoo-aware control plane for self-hosted Odoo on Docker Compose">
+        <meta name="description" content="CLI-first, Odoo-aware control plane for self-hosted Odoo on Compose and Kubernetes">
       
       
       
-        <link rel="canonical" href="https://odooctl.github.io/docs/0.2.0/api/">
+        <link rel="canonical" href="https://odooctl.github.io/docs/0.3.0/api/">
       
       
         <link rel="prev" href="../web-ui/">
@@ -92,7 +92,7 @@
             
             
 <div class="odooctl-version-banner" data-docs-channel="stable">
-  <span><strong>odooctl 0.2.0</strong> · stable documentation</span>
+  <span><strong>odooctl 0.3.0</strong> · stable documentation</span>
   
   <label class="odooctl-version-picker" for="odooctl-version-selector">
     Version
@@ -559,6 +559,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../git-sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git sync (CI/CD)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../backup-restore/" class="md-nav__link">
         
   
@@ -567,6 +595,62 @@
     
   
     Backup & restore
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pitr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PostgreSQL PITR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../filestore-storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Object-storage filestores
   
 
     
@@ -735,6 +819,34 @@
     
   
     Odoo versions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../documentation-versions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documentation versions
   
 
     
@@ -1032,6 +1144,23 @@
   
 </li>
         
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#snapshot-operations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Snapshot operations
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Snapshot operations">
+      <ul class="md-nav__list">
+        
           <li class="md-nav__item">
   <a href="#get-operationsidevents" class="md-nav__link">
     <span class="md-ellipsis">
@@ -1099,6 +1228,118 @@
     
   
     Runner architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kubernetes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kubernetes runtime
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gitops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitOps & PR environments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../progressive-deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Progressive deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-simulation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    k3d + Tilt simulation
   
 
     
@@ -1242,6 +1483,34 @@
     
   
     Security notes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../users-and-access/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Users & access
   
 
     
@@ -1560,6 +1829,23 @@
   
 </li>
         
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#snapshot-operations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Snapshot operations
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Snapshot operations">
+      <ul class="md-nav__list">
+        
           <li class="md-nav__item">
   <a href="#get-operationsidevents" class="md-nav__link">
     <span class="md-ellipsis">
@@ -1645,12 +1931,20 @@ restricts accepted <code>Host</code> headers to <code>127.0.0.1</code> / <code>l
 way: the API is designed for localhost-only operation.</p>
 <blockquote>
 <p><strong>Warning:</strong> do not bind the API to a non-loopback address (e.g.
-<code>--host 0.0.0.0</code>) without an authenticating reverse proxy, TLS, and firewall
-rules in front of it. The API speaks plain HTTP, so bearer tokens would
-cross the network unencrypted, and anyone who obtains one can enqueue
-privileged operations. If remote access is needed, prefer an SSH tunnel to
-<code>127.0.0.1:8787</code>.</p>
+<code>--host 0.0.0.0</code>) without an authenticating TLS reverse proxy and restrictive
+firewall rules. The API speaks plain HTTP, so bearer tokens would otherwise
+cross the network unencrypted. Prefer an SSH tunnel to <code>127.0.0.1:8787</code>.</p>
 </blockquote>
+<p>For a persistent proxy/Tailscale deployment, opt in to only the exact public
+Host headers accepted by <code>TrustedHostMiddleware</code>:</p>
+<div class="highlight"><pre><span></span><code>odooctl<span class="w"> </span>serve<span class="w"> </span>--host<span class="w"> </span><span class="m">0</span>.0.0.0<span class="w"> </span>--allowed-host<span class="w"> </span>odooctl.ops.example.com
+</code></pre></div>
+<p>The option is repeatable but rejects wildcard patterns. The reverse proxy must
+terminate TLS, preserve that <code>Host</code> header, and be the only network peer
+allowed through the host firewall. Keep bearer tokens and <code>ODOOCTL_API_KEY</code>
+out of proxy configuration and command lines; use a mode-<code>0600</code> systemd
+environment file. See <a href="../web-ui/#remote-access">Web UI</a> for SSH and persistent
+service guidance.</p>
 <p>Rebuilding the SPA dist requires a server restart: <code>index.html</code> is read once
 at startup and served from memory for the lifetime of the process.</p>
 <p>Keys shorter than 32 characters are rejected at startup (both <code>odooctl serve</code>
@@ -1730,7 +2024,7 @@ deliberately uses a separate signing domain.</p>
 <tbody>
 <tr>
 <td><code>viewer</code></td>
-<td>Read-only: projects, environments, status, backups, audit</td>
+<td>Read-only: projects, environments, status, backup/snapshot manifests, audit</td>
 </tr>
 <tr>
 <td><code>operator</code></td>
@@ -1787,6 +2081,24 @@ deliberately uses a separate signing domain.</p>
 <td><code>/projects/{project}/backups</code></td>
 <td>viewer</td>
 <td>List backup manifests</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/projects/{project}/snapshots</code></td>
+<td>viewer</td>
+<td>List local snapshot manifests</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/projects/{project}/snapshots/{id}</code></td>
+<td>viewer</td>
+<td>Read one snapshot and exact IDs</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/projects/{project}/restore-points</code></td>
+<td>viewer</td>
+<td>List portable restore points</td>
 </tr>
 <tr>
 <td>GET</td>
@@ -1882,6 +2194,54 @@ design:</p>
 <td></td>
 </tr>
 <tr>
+<td><code>snapshot_create</code></td>
+<td>yes</td>
+<td>yes</td>
+<td>uses the config-bound snapshot environment</td>
+</tr>
+<tr>
+<td><code>snapshot_reconcile</code></td>
+<td>yes</td>
+<td>yes</td>
+<td>requires <code>params.snapshot_id</code></td>
+</tr>
+<tr>
+<td><code>snapshot_restore</code></td>
+<td>yes</td>
+<td>yes</td>
+<td>plan-only unless <code>params.execute</code> is <code>true</code></td>
+</tr>
+<tr>
+<td><code>pitr_base_create</code></td>
+<td>yes</td>
+<td>yes</td>
+<td>creates and verifies a physical base backup</td>
+</tr>
+<tr>
+<td><code>pitr_reconcile</code></td>
+<td>yes</td>
+<td>yes</td>
+<td>reconciles the configured recovery graph</td>
+</tr>
+<tr>
+<td><code>pitr_restore</code></td>
+<td>yes</td>
+<td>yes</td>
+<td>requires a safe <code>params.plan_id</code></td>
+</tr>
+<tr>
+<td><code>pitr_cutover</code></td>
+<td>yes</td>
+<td>yes</td>
+<td>requires exact typed confirmations</td>
+</tr>
+<tr>
+<td><code>filestore_migrate</code></td>
+<td>yes</td>
+<td>yes</td>
+<td>action-specific params; see below</td>
+</tr>
+<tr>
 <td><code>migrate_rehearsal</code></td>
 <td>yes</td>
 <td>yes</td>
@@ -1938,6 +2298,16 @@ these workflows involve interactive confirmation and host-level judgment and
 are intentionally kept on the CLI for now.</p>
 <p>User-supplied <code>params</code> are redacted (via <code>odooctl.security.redaction.redact</code>)
 before being recorded in the operation store and queue entry.</p>
+<p><code>filestore_migrate</code> accepts <code>action</code> values <code>plan</code>, <code>sync</code>, <code>verify</code>,
+<code>cutover</code>, <code>download</code>, <code>delete_source</code>, and <code>delete_remote_marker</code>. Every
+action except <code>plan</code> requires a safe <code>migration_id</code>. Cutover additionally
+requires the exact <code>confirm_environment</code> and
+<code>confirm_source_retained: true</code>; source deletion requires exact environment
+and migration confirmations plus <code>delete_source: true</code>. The configured
+environment must have an explicit <code>object_mirror</code>, <code>posix_object_mount</code>, or
+<code>odoo_module</code> backend. Queued downloads accept only a safe project-relative
+destination; the runner repeats this containment check even if a queue entry
+bypasses the API. Protected environments retain restore-class RBAC.</p>
 <p>Response (202 Accepted):</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">&quot;op_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;abc123def456&quot;</span><span class="p">,</span>
@@ -1948,6 +2318,102 @@ before being recorded in the operation store and queue entry.</p>
 <span class="w">  </span><span class="nt">&quot;created_at&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2026-05-30T12:00:00+00:00&quot;</span>
 <span class="p">}</span>
 </code></pre></div>
+<h3 id="snapshot-operations">Snapshot operations<a class="headerlink" href="#snapshot-operations" title="Permanent link">&para;</a></h3>
+<p>All three snapshot operation kinds require <code>environment</code> to equal
+<code>snapshots.environment</code>. That setting binds one project environment to one
+provider source; the API rejects a different label before queueing, and the
+runner rechecks the environment while holding its lock. <code>snapshot_create</code> and
+<code>snapshot_reconcile</code> use backup-class RBAC. <code>snapshot_restore</code> uses
+restore-class RBAC, so a protected bound environment requires an <code>admin</code> or
+<code>owner</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Kind</th>
+<th><code>params</code></th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>snapshot_create</code></td>
+<td><code>{}</code></td>
+<td>Requests a provider snapshot and emits its manifest ID/status.</td>
+</tr>
+<tr>
+<td><code>snapshot_reconcile</code></td>
+<td><code>{"snapshot_id": "..."}</code></td>
+<td>Refreshes a requested/pending manifest without creating a new snapshot.</td>
+</tr>
+<tr>
+<td><code>snapshot_restore</code></td>
+<td><code>{"snapshot_id": "...", "execute": false}</code></td>
+<td>Generates and emits a local recovery plan; no provider command or credentials are required.</td>
+</tr>
+<tr>
+<td><code>snapshot_restore</code></td>
+<td><code>{"snapshot_id": "...", "execute": true, "confirm_snapshot": "...", "confirm_resource": "..."}</code></td>
+<td>Executes only when both confirmations exactly match the stored identities.</td>
+</tr>
+</tbody>
+</table>
+<p>Use a plan-then-execute workflow:</p>
+<ol>
+<li>Read the local manifest and exact confirmation identities:</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="err">GET /projects/my-project/snapshots?environment=production</span>
+<span class="err">GET /projects/my-project/snapshots/production-20260730T120000Z-deadbeef</span>
+</code></pre></div>
+<p>The detail response includes <code>snapshot_id</code>, <code>source_resource_id</code>, provider
+   resource IDs, consistency, and status. Listing and detail reads do not call
+   the provider.</p>
+<ol>
+<li>Queue a plan-only restore:</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;kind&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;snapshot_restore&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;environment&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;production&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;params&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;snapshot_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;production-20260730T120000Z-deadbeef&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;execute&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<ol>
+<li>
+<p>Stream <code>GET /operations/{op_id}/events</code> and inspect the
+   <code>snapshot_restore</code> event. Its <code>data</code> includes the canonical
+   <code>source_resource_id</code>, <code>status</code>, <code>message</code>, restored IDs (if any), and a
+   structured <code>plan</code> containing <code>provider</code>, <code>commands</code>, <code>destructive</code>, and
+   <code>notes</code>. Planning reads local state only, which allows review even when AWS
+   or Hetzner credentials are unavailable.</p>
+</li>
+<li>
+<p>Queue a second operation only after reviewing that event:</p>
+</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;kind&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;snapshot_restore&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;environment&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;production&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;params&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;snapshot_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;production-20260730T120000Z-deadbeef&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;execute&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;confirm_snapshot&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;production-20260730T120000Z-deadbeef&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;confirm_resource&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;i-0123456789abcdef0&quot;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><code>execute</code> must be a JSON boolean; strings such as <code>"false"</code> are rejected by
+   the runner. Both confirmation values must match exactly. Execution requires
+   the provider CLI and credentials documented in
+   <a href="../disaster-recovery/">Disaster recovery</a>.</p>
+<p>A successfully handled provider request can still report <code>pending</code>. For
+snapshot creation, queue <code>snapshot_reconcile</code> for the same manifest before
+considering another create. For recovery, the result event and restore metadata
+retain every created resource ID; retrying the same typed execution uses
+provider idempotency markers to discover that recovery set. Provider snapshots
+and recovery resources are not deleted or retained by the API and can remain
+billable.</p>
 <h4 id="get-operationsidevents">GET /operations/{id}/events<a class="headerlink" href="#get-operationsidevents" title="Permanent link">&para;</a></h4>
 <p>Returns a <code>text/event-stream</code> (SSE) response. Each event is a JSON-encoded
 operation event:</p>
@@ -1978,7 +2444,8 @@ short-lived clients). <code>max_polls</code> is clamped server-side to <code>[1,
 <li><strong>Param redaction</strong>: user-supplied operation params are passed through
   <code>odooctl.security.redaction.redact</code> before being stored or logged.</li>
 <li><strong>Localhost-only default</strong>: <code>TrustedHostMiddleware</code> restricts the API to
-  <code>127.0.0.1</code> / <code>localhost</code> by default.</li>
+  <code>127.0.0.1</code> / <code>localhost</code> by default. A non-loopback deployment must opt in
+  to exact <code>--allowed-host</code> values; wildcards are rejected before startup.</li>
 </ul>
 <h2 id="queue-format">Queue format<a class="headerlink" href="#queue-format" title="Permanent link">&para;</a></h2>
 <p>The durable queue lives at <code>{project_root}/.odooctl/queue/</code>. Each entry is a

@@ -6,11 +6,11 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="CLI-first, Odoo-aware control plane for self-hosted Odoo on Docker Compose">
+        <meta name="description" content="CLI-first, Odoo-aware control plane for self-hosted Odoo on Compose and Kubernetes">
       
       
       
-        <link rel="canonical" href="https://odooctl.github.io/docs/0.2.0/installation/">
+        <link rel="canonical" href="https://odooctl.github.io/docs/0.3.0/installation/">
       
       
         <link rel="prev" href="..">
@@ -92,7 +92,7 @@
             
             
 <div class="odooctl-version-banner" data-docs-channel="stable">
-  <span><strong>odooctl 0.2.0</strong> · stable documentation</span>
+  <span><strong>odooctl 0.3.0</strong> · stable documentation</span>
   
   <label class="odooctl-version-picker" for="odooctl-version-selector">
     Version
@@ -394,10 +394,60 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#stable-020" class="md-nav__link">
+  <a href="#release-channels" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Stable 0.2.0
+        Release channels
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Release channels">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#stable-030" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stable 0.3.0
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#explicit-beta-030b1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Explicit beta 0.3.0b1
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#return-from-beta-to-stable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Return from beta to stable
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#release-tags-and-release-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Release tags and release checklist
       
     </span>
   </a>
@@ -652,6 +702,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../git-sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git sync (CI/CD)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../backup-restore/" class="md-nav__link">
         
   
@@ -660,6 +738,62 @@
     
   
     Backup & restore
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pitr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PostgreSQL PITR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../filestore-storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Object-storage filestores
   
 
     
@@ -828,6 +962,34 @@
     
   
     Odoo versions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../documentation-versions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documentation versions
   
 
     
@@ -1019,6 +1181,118 @@
   
   
     <li class="md-nav__item">
+      <a href="../kubernetes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kubernetes runtime
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gitops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitOps & PR environments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../progressive-deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Progressive deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-simulation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    k3d + Tilt simulation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../domains-ssl/" class="md-nav__link">
         
   
@@ -1142,6 +1416,34 @@
     
   
     Security notes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../users-and-access/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Users & access
   
 
     
@@ -1360,10 +1662,60 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#stable-020" class="md-nav__link">
+  <a href="#release-channels" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Stable 0.2.0
+        Release channels
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Release channels">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#stable-030" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stable 0.3.0
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#explicit-beta-030b1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Explicit beta 0.3.0b1
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#return-from-beta-to-stable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Return from beta to stable
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#release-tags-and-release-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Release tags and release checklist
       
     </span>
   </a>
@@ -1426,15 +1778,48 @@
 <h1 id="installation">Installation<a class="headerlink" href="#installation" title="Permanent link">&para;</a></h1>
 <p><code>odooctl</code> is packaged as a normal Python CLI. The recommended operator install is an
 isolated tool environment, not a checkout-specific virtualenv.</p>
-<h2 id="stable-020">Stable 0.2.0<a class="headerlink" href="#stable-020" title="Permanent link">&para;</a></h2>
+<h2 id="release-channels">Release channels<a class="headerlink" href="#release-channels" title="Permanent link">&para;</a></h2>
+<p>Stable installs stay on the stable channel unless you explicitly request a
+prerelease. Do not use an unpinned beta in automation: pin the exact version
+and record it with the deployment or drill report.</p>
+<h3 id="stable-030">Stable <code>0.3.0</code><a class="headerlink" href="#stable-030" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--user<span class="w"> </span>pipx
 python3<span class="w"> </span>-m<span class="w"> </span>pipx<span class="w"> </span>ensurepath
-pipx<span class="w"> </span>install<span class="w"> </span><span class="s1">&#39;odooctl==0.2.0&#39;</span>
-<span class="c1"># or: uv tool install &#39;odooctl==0.2.0&#39;</span>
+pipx<span class="w"> </span>install<span class="w"> </span><span class="s1">&#39;odooctl==0.3.0&#39;</span>
 odooctl<span class="w"> </span>--version
 </code></pre></div>
-<p>Keep this exact pin while using the 0.2.0 documentation. If you upgrade to
-a later stable release, switch to that release's documentation snapshot.</p>
+<p>With uv instead:</p>
+<div class="highlight"><pre><span></span><code>uv<span class="w"> </span>tool<span class="w"> </span>install<span class="w"> </span><span class="s1">&#39;odooctl==0.3.0&#39;</span>
+odooctl<span class="w"> </span>--version
+</code></pre></div>
+<h3 id="explicit-beta-030b1">Explicit beta <code>0.3.0b1</code><a class="headerlink" href="#explicit-beta-030b1" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="c1"># pipx: replace an existing stable tool environment with the beta</span>
+pipx<span class="w"> </span>install<span class="w"> </span>--force<span class="w"> </span><span class="s1">&#39;odooctl==0.3.0b1&#39;</span>
+
+<span class="c1"># uv: replace an existing stable tool environment with the beta</span>
+uv<span class="w"> </span>tool<span class="w"> </span>install<span class="w"> </span>--force<span class="w"> </span><span class="s1">&#39;odooctl==0.3.0b1&#39;</span>
+
+odooctl<span class="w"> </span>--version
+</code></pre></div>
+<p><code>0.3.0b1</code> is prerelease documentation. Commands and configuration can change
+before <code>0.3.0</code> final; consult the beta docs selector rather than assuming a
+stable command is unchanged.</p>
+<h3 id="return-from-beta-to-stable">Return from beta to stable<a class="headerlink" href="#return-from-beta-to-stable" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>pipx<span class="w"> </span>install<span class="w"> </span>--force<span class="w"> </span><span class="s1">&#39;odooctl==0.3.0&#39;</span>
+<span class="c1"># or: uv tool install --force &#39;odooctl==0.2.0&#39;</span>
+odooctl<span class="w"> </span>--version
+</code></pre></div>
+<p>For later stable maintenance upgrades, use <code>pipx upgrade odooctl</code> or
+<code>uv tool upgrade odooctl</code>; their normal resolver behavior does not select a
+prerelease unless you opt in.</p>
+<h2 id="release-tags-and-release-checklist">Release tags and release checklist<a class="headerlink" href="#release-tags-and-release-checklist" title="Permanent link">&para;</a></h2>
+<p>Release tags must be valid PEP 440 versions prefixed with <code>v</code>: for example,
+<code>v0.3.0</code>, <code>v0.3.0b1</code>, <code>v0.3.0a1</code>, or <code>v0.3.0rc1</code>. The release workflow parses
+the package version, rejects a tag mismatch, and treats every PEP 440
+prerelease as a prerelease GitHub release.</p>
+<p>Before publishing a release, verify the exact artifact with each installation
+command documented for its channel, run <code>odooctl --version</code>, and confirm the
+immutable documentation snapshot displays that same package version.</p>
 <h2 id="development-install-from-a-checkout">Development install from a checkout<a class="headerlink" href="#development-install-from-a-checkout" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>uv<span class="w"> </span>venv
 uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s1">&#39;.[dev]&#39;</span>
@@ -1443,9 +1828,9 @@ pytest<span class="w"> </span>-q
 <h2 id="optional-s3-dependencies">Optional S3 dependencies<a class="headerlink" href="#optional-s3-dependencies" title="Permanent link">&para;</a></h2>
 <p>The core package intentionally avoids cloud SDK dependencies. Install the optional
 S3 extra only on hosts that use a future real S3 remote adapter:</p>
-<div class="highlight"><pre><span></span><code>pipx<span class="w"> </span>inject<span class="w"> </span>odooctl<span class="w"> </span><span class="s1">&#39;odooctl[s3]==0.2.0&#39;</span>
+<div class="highlight"><pre><span></span><code>pipx<span class="w"> </span>inject<span class="w"> </span>odooctl<span class="w"> </span><span class="s1">&#39;odooctl[s3]&#39;</span>
 <span class="c1"># or for uv tool installs:</span>
-uv<span class="w"> </span>tool<span class="w"> </span>install<span class="w"> </span><span class="s1">&#39;odooctl[s3]==0.2.0&#39;</span>
+uv<span class="w"> </span>tool<span class="w"> </span>install<span class="w"> </span><span class="s1">&#39;odooctl[s3]&#39;</span>
 </code></pre></div>
 <h2 id="runtime-prerequisites">Runtime prerequisites<a class="headerlink" href="#runtime-prerequisites" title="Permanent link">&para;</a></h2>
 <p>A Python package manager only installs the <code>odooctl</code> CLI. The deployment host still

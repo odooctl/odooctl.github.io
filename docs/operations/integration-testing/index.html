@@ -6,11 +6,11 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="CLI-first, Odoo-aware control plane for self-hosted Odoo on Docker Compose">
+        <meta name="description" content="CLI-first, Odoo-aware control plane for self-hosted Odoo on Compose and Kubernetes">
       
       
       
-        <link rel="canonical" href="https://odooctl.github.io/docs/0.2.0/operations/integration-testing/">
+        <link rel="canonical" href="https://odooctl.github.io/docs/0.3.0/operations/integration-testing/">
       
       
       
@@ -88,7 +88,7 @@
             
             
 <div class="odooctl-version-banner" data-docs-channel="stable">
-  <span><strong>odooctl 0.2.0</strong> · stable documentation</span>
+  <span><strong>odooctl 0.3.0</strong> · stable documentation</span>
   
   <label class="odooctl-version-picker" for="odooctl-version-selector">
     Version
@@ -555,6 +555,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../git-sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git sync (CI/CD)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../backup-restore/" class="md-nav__link">
         
   
@@ -563,6 +591,62 @@
     
   
     Backup & restore
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pitr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PostgreSQL PITR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../filestore-storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Object-storage filestores
   
 
     
@@ -731,6 +815,34 @@
     
   
     Odoo versions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../documentation-versions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documentation versions
   
 
     
@@ -922,6 +1034,118 @@
   
   
     <li class="md-nav__item">
+      <a href="../../kubernetes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kubernetes runtime
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gitops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitOps & PR environments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../progressive-deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Progressive deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../local-simulation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    k3d + Tilt simulation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../domains-ssl/" class="md-nav__link">
         
   
@@ -1045,6 +1269,34 @@
     
   
     Security notes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../users-and-access/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Users & access
   
 
     
@@ -1327,7 +1579,7 @@
 
 
 <h1 id="integration-testing-against-real-odoo">Integration testing against real Odoo<a class="headerlink" href="#integration-testing-against-real-odoo" title="Permanent link">&para;</a></h1>
-<p>The unit suite (900+ tests) uses fakes for Docker, PostgreSQL, and Odoo. The
+<p>The unit suite uses fakes for Docker, PostgreSQL, and Odoo. The
 integration harness in <code>tests/integration/</code> complements it by exercising the
 full operator lifecycle against disposable, real Odoo stacks built from the
 official images.</p>
@@ -1346,7 +1598,9 @@ host.</p>
 <p>Per version: <code>validate</code>, <code>doctor --json</code>, <code>status --json</code>,
 <code>backup --verify</code> (manifest + checksums asserted on disk),
 <code>clone production staging</code> (sanitization asserted via SQL: crons and mail
-servers disabled in the cloned DB), <code>restore production --to staging</code>
+servers disabled, a rotated non-empty <code>database.secret</code>, and the
+CSRF-protected staging login form loads with normal cookies/redirects),
+<code>restore production --to staging</code>
 (temp-DB + swap path), and <strong>API/runner parity</strong>: an operation enqueued
 through the authenticated local API is executed by <code>odooctl runner --once</code>,
 which must exit 0 and mark the operation <code>succeeded</code> (regression for the
@@ -1371,6 +1625,8 @@ which must exit 0 and mark the operation <code>succeeded</code> (regression for 
    credentials that a naive clone would carry into staging — sanitization now
    deletes them).</li>
 <li>Update <code>docs/odoo-versions.md</code> with findings before claiming support.</li>
+<li>Record the exact odooctl package version and Git commit in
+   <code>docs/operations/integration-status.md</code>.</li>
 </ol>
 
 
