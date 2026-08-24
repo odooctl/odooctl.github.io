@@ -92,7 +92,7 @@
             
             
 <div class="odooctl-version-banner" data-docs-channel="dev">
-  <span><strong>odooctl 0.3.0b1</strong> · dev documentation</span>
+  <span><strong>odooctl 0.3.0</strong> · dev documentation</span>
   
   <span>This is unreleased development documentation and may not match any published package.</span>
   
@@ -541,6 +541,34 @@
     
   
     Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../git-sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git sync (CI/CD)
   
 
     
@@ -1090,6 +1118,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#container-status-snapshots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Container-status snapshots
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#runner-liveness-heartbeat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Runner liveness heartbeat
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#capability-tokens-across-the-boundary" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1393,6 +1443,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../users-and-access/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Users & access
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../rbac/" class="md-nav__link">
         
   
@@ -1635,6 +1713,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#container-status-snapshots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Container-status snapshots
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#runner-liveness-heartbeat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Runner liveness heartbeat
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#capability-tokens-across-the-boundary" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1842,6 +1942,16 @@ host-level judgment — and the runner marks them <code>failed</code> at dispatc
 <td>—</td>
 </tr>
 <tr>
+<td><code>service_logs</code></td>
+<td>yes</td>
+<td><code>odooctl logs</code> (CLI streams)</td>
+</tr>
+<tr>
+<td><code>service_restart</code></td>
+<td>yes</td>
+<td><code>docker compose restart</code></td>
+</tr>
+<tr>
 <td><code>restore</code></td>
 <td>no (CLI-only)</td>
 <td><code>odooctl restore</code></td>
@@ -1878,6 +1988,32 @@ host-level judgment — and the runner marks them <code>failed</code> at dispatc
 </tr>
 </tbody>
 </table>
+<p><code>service_logs</code> (viewer-allowed) captures a redacted <code>docker compose logs
+--tail</code> for one configured service and streams it back as operation events.
+<code>service_restart</code> is gated like a deploy, with one extra rule: because compose
+services are shared by every environment in a project, restart counts as
+<em>protected</em> whenever <strong>any</strong> environment in the project is protected
+(<code>rbac.kind_protected</code>), so an operator cannot bounce production's container
+by naming staging. Both kinds validate the <code>service</code> param against the
+configured odoo/postgres service names only.</p>
+<h2 id="container-status-snapshots">Container-status snapshots<a class="headerlink" href="#container-status-snapshots" title="Permanent link">&para;</a></h2>
+<p>Alongside the heartbeat, the runner probes <code>docker compose ps -a --format
+json</code> for every registered project every 10 s and writes a normalized
+snapshot to <code>&lt;state_dir&gt;/container-status.json</code>
+(<code>odooctl/operations/container_status.py</code>, stdlib-only). The API serves it at
+<code>GET /projects/{p}/containers</code>; a snapshot older than 30 s is flagged stale.
+Probe failures are recorded in the snapshot's <code>error</code> field (redacted) rather
+than crashing the loop.</p>
+<h2 id="runner-liveness-heartbeat">Runner liveness heartbeat<a class="headerlink" href="#runner-liveness-heartbeat" title="Permanent link">&para;</a></h2>
+<p>While looping, the runner refreshes a heartbeat file
+(<code>runner-heartbeat.json</code>, next to the global registry) on every iteration —
+<code>{pid, ts, started_at}</code>. The unprivileged API reads it via
+<code>GET /runner/status</code> and reports <code>online: false</code> when it is missing or older
+than 15 s. This is how the web UI knows whether enqueued operations will
+actually be processed. The heartbeat helper
+(<code>odooctl/operations/runner_heartbeat.py</code>) is stdlib-only and lives in the
+shared <code>operations</code> package so the API can read it without importing anything
+from the privileged <code>runner</code> package (preserving the boundary above).</p>
 <h2 id="capability-tokens-across-the-boundary">Capability tokens across the boundary<a class="headerlink" href="#capability-tokens-across-the-boundary" title="Permanent link">&para;</a></h2>
 <p>Because the API cannot act directly, it authorizes the runner per operation
 with a signed <a href="../rbac/#capability-tokens">capability token</a>. The token binds the

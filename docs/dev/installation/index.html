@@ -92,7 +92,7 @@
             
             
 <div class="odooctl-version-banner" data-docs-channel="dev">
-  <span><strong>odooctl 0.3.0b1</strong> · dev documentation</span>
+  <span><strong>odooctl 0.3.0</strong> · dev documentation</span>
   
   <span>This is unreleased development documentation and may not match any published package.</span>
   
@@ -408,10 +408,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#stable-020" class="md-nav__link">
+  <a href="#stable-030" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Stable 0.2.0
+        Stable 0.3.0
       
     </span>
   </a>
@@ -684,6 +684,34 @@
     
   
     Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../git-sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git sync (CI/CD)
   
 
     
@@ -1410,6 +1438,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../users-and-access/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Users & access
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../rbac/" class="md-nav__link">
         
   
@@ -1620,10 +1676,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#stable-020" class="md-nav__link">
+  <a href="#stable-030" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Stable 0.2.0
+        Stable 0.3.0
       
     </span>
   </a>
@@ -1728,14 +1784,14 @@ isolated tool environment, not a checkout-specific virtualenv.</p>
 <p>Stable installs stay on the stable channel unless you explicitly request a
 prerelease. Do not use an unpinned beta in automation: pin the exact version
 and record it with the deployment or drill report.</p>
-<h3 id="stable-020">Stable <code>0.2.0</code><a class="headerlink" href="#stable-020" title="Permanent link">&para;</a></h3>
+<h3 id="stable-030">Stable <code>0.3.0</code><a class="headerlink" href="#stable-030" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--user<span class="w"> </span>pipx
 python3<span class="w"> </span>-m<span class="w"> </span>pipx<span class="w"> </span>ensurepath
-pipx<span class="w"> </span>install<span class="w"> </span><span class="s1">&#39;odooctl==0.2.0&#39;</span>
+pipx<span class="w"> </span>install<span class="w"> </span><span class="s1">&#39;odooctl==0.3.0&#39;</span>
 odooctl<span class="w"> </span>--version
 </code></pre></div>
 <p>With uv instead:</p>
-<div class="highlight"><pre><span></span><code>uv<span class="w"> </span>tool<span class="w"> </span>install<span class="w"> </span><span class="s1">&#39;odooctl==0.2.0&#39;</span>
+<div class="highlight"><pre><span></span><code>uv<span class="w"> </span>tool<span class="w"> </span>install<span class="w"> </span><span class="s1">&#39;odooctl==0.3.0&#39;</span>
 odooctl<span class="w"> </span>--version
 </code></pre></div>
 <h3 id="explicit-beta-030b1">Explicit beta <code>0.3.0b1</code><a class="headerlink" href="#explicit-beta-030b1" title="Permanent link">&para;</a></h3>
@@ -1751,7 +1807,7 @@ odooctl<span class="w"> </span>--version
 before <code>0.3.0</code> final; consult the beta docs selector rather than assuming a
 stable command is unchanged.</p>
 <h3 id="return-from-beta-to-stable">Return from beta to stable<a class="headerlink" href="#return-from-beta-to-stable" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code>pipx<span class="w"> </span>install<span class="w"> </span>--force<span class="w"> </span><span class="s1">&#39;odooctl==0.2.0&#39;</span>
+<div class="highlight"><pre><span></span><code>pipx<span class="w"> </span>install<span class="w"> </span>--force<span class="w"> </span><span class="s1">&#39;odooctl==0.3.0&#39;</span>
 <span class="c1"># or: uv tool install --force &#39;odooctl==0.2.0&#39;</span>
 odooctl<span class="w"> </span>--version
 </code></pre></div>

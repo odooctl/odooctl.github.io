@@ -6,13 +6,17 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="CLI-first, Odoo-aware control plane for self-hosted Odoo on Docker Compose">
+        <meta name="description" content="CLI-first, Odoo-aware control plane for self-hosted Odoo on Compose and Kubernetes">
       
       
       
-        <link rel="canonical" href="https://odooctl.github.io/docs/0.2.0/SECURITY/">
+        <link rel="canonical" href="https://odooctl.github.io/docs/dev/users-and-access/">
       
       
+        <link rel="prev" href="../security/">
+      
+      
+        <link rel="next" href="../rbac/">
       
       
         
@@ -23,7 +27,7 @@
     
     
       
-        <title>Security Policy - odooctl</title>
+        <title>Users & access - odooctl</title>
       
     
     
@@ -76,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#security-policy" class="md-skip">
+        <a href="#user-accounts-sessions-and-ownership" class="md-skip">
           Skip to content
         </a>
       
@@ -87,8 +91,10 @@
           <div class="md-banner__inner md-grid md-typeset">
             
             
-<div class="odooctl-version-banner" data-docs-channel="stable">
-  <span><strong>odooctl 0.2.0</strong> · stable documentation</span>
+<div class="odooctl-version-banner" data-docs-channel="dev">
+  <span><strong>odooctl 0.3.0</strong> · dev documentation</span>
+  
+  <span>This is unreleased development documentation and may not match any published package.</span>
   
   <label class="odooctl-version-picker" for="odooctl-version-selector">
     Version
@@ -128,7 +134,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Security Policy
+              Users & access
             
           </span>
         </div>
@@ -555,6 +561,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../git-sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git sync (CI/CD)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../backup-restore/" class="md-nav__link">
         
   
@@ -563,6 +597,62 @@
     
   
     Backup & restore
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pitr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PostgreSQL PITR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../filestore-storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Object-storage filestores
   
 
     
@@ -731,6 +821,34 @@
     
   
     Odoo versions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../documentation-versions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documentation versions
   
 
     
@@ -922,6 +1040,118 @@
   
   
     <li class="md-nav__item">
+      <a href="../kubernetes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kubernetes runtime
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gitops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitOps & PR environments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../progressive-deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Progressive deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-simulation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    k3d + Tilt simulation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../domains-ssl/" class="md-nav__link">
         
   
@@ -982,8 +1212,10 @@
       
   
   
+    
   
   
+  
     
     
     
@@ -994,11 +1226,11 @@
       
     
     
-    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
         
           
           <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
@@ -1019,7 +1251,7 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
           <label class="md-nav__title" for="__nav_5">
             <span class="md-nav__icon md-icon"></span>
             
@@ -1053,6 +1285,136 @@
   
 
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Users & access
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Users & access
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#accounts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Accounts
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#two-credentials-sessions-and-tokens" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two credentials: sessions and tokens
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ownership-who-owns-what" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ownership: who owns what
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#attribution-who-did-what" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Attribution: who did what
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#google-oidc-login" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Google / OIDC login
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
     </li>
   
 
@@ -1263,10 +1625,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#supported-versions" class="md-nav__link">
+  <a href="#accounts" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Supported versions
+        Accounts
       
     </span>
   </a>
@@ -1274,10 +1636,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#reporting-a-vulnerability" class="md-nav__link">
+  <a href="#two-credentials-sessions-and-tokens" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Reporting a vulnerability
+        Two credentials: sessions and tokens
       
     </span>
   </a>
@@ -1285,10 +1647,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#scope" class="md-nav__link">
+  <a href="#ownership-who-owns-what" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Scope
+        Ownership: who owns what
       
     </span>
   </a>
@@ -1296,10 +1658,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#secret-handling" class="md-nav__link">
+  <a href="#attribution-who-did-what" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Secret handling
+        Attribution: who did what
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#google-oidc-login" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Google / OIDC login
       
     </span>
   </a>
@@ -1326,79 +1699,110 @@
   
 
 
-<h1 id="security-policy">Security Policy<a class="headerlink" href="#security-policy" title="Permanent link">&para;</a></h1>
-<p><code>odooctl</code> operates production Odoo databases, filestores, and Docker
-infrastructure. We take security reports seriously and ask reporters to follow
-the coordinated disclosure process below.</p>
-<h2 id="supported-versions">Supported versions<a class="headerlink" href="#supported-versions" title="Permanent link">&para;</a></h2>
-<p><code>odooctl</code> is pre-1.0. Security fixes are issued against the latest released
-version on the <code>master</code> branch only.</p>
+<h1 id="user-accounts-sessions-and-ownership">User accounts, sessions, and ownership<a class="headerlink" href="#user-accounts-sessions-and-ownership" title="Permanent link">&para;</a></h1>
+<p>odooctl is a multi-user system: the API/UI knows <em>who</em> is acting, <em>what they
+may do</em> (RBAC), and <em>who owns what</em>. This page covers the account layer. The
+role → action matrix itself is documented in <a href="../rbac/">RBAC</a>.</p>
+<h2 id="accounts">Accounts<a class="headerlink" href="#accounts" title="Permanent link">&para;</a></h2>
+<p>User accounts are <strong>server-level</strong>, like the project registry: one odooctl
+host has one set of accounts spanning every registered project. They are
+stored next to the registry (<code>~/.config/odooctl/users.json</code>) with owner-only
+file permissions; passwords are hashed (salted scrypt — the hash format is
+scheme-prefixed so the algorithm can be upgraded without invalidating stored
+hashes).</p>
+<p>Manage accounts from the server shell:</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># First admin after install (password prompted, or --stdin / --password-env)</span>
+odooctl<span class="w"> </span>user<span class="w"> </span>add<span class="w"> </span>alice@example.com<span class="w"> </span>--role<span class="w"> </span>admin<span class="w"> </span>--name<span class="w"> </span><span class="s2">&quot;Alice&quot;</span>
+
+odooctl<span class="w"> </span>user<span class="w"> </span>list
+odooctl<span class="w"> </span>user<span class="w"> </span>role<span class="w"> </span>alice@example.com<span class="w"> </span>--role<span class="w"> </span>operator<span class="w">   </span><span class="c1"># replace roles</span>
+odooctl<span class="w"> </span>user<span class="w"> </span>passwd<span class="w"> </span>alice@example.com<span class="w">                 </span><span class="c1"># reset + revoke sessions</span>
+odooctl<span class="w"> </span>user<span class="w"> </span>disable<span class="w"> </span>alice@example.com<span class="w">                </span><span class="c1"># blocks login AND live sessions</span>
+odooctl<span class="w"> </span>user<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>alice@example.com
+odooctl<span class="w"> </span>user<span class="w"> </span>remove<span class="w"> </span>alice@example.com<span class="w"> </span>--yes
+</code></pre></div>
+<p>Admins can do the same from the web UI (<strong>Access → User accounts</strong>) or the API
+(<code>/users</code>); the granted role can never exceed your own, you cannot modify an
+account that outranks you, and you cannot disable or delete yourself.</p>
+<p>A shell on the server is the local-admin principal — <code>odooctl user ...</code>
+commands take no login. Protect the box itself; see <a href="../security/">Security</a>.</p>
+<h2 id="two-credentials-sessions-and-tokens">Two credentials: sessions and tokens<a class="headerlink" href="#two-credentials-sessions-and-tokens" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
-<th>Version</th>
-<th>Supported</th>
+<th></th>
+<th>Browser session</th>
+<th>Bearer token</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0.2.x</td>
-<td>:white_check_mark:</td>
+<td>For</td>
+<td>humans in the web UI</td>
+<td>CLI, CI, scripts</td>
 </tr>
 <tr>
-<td>&lt; 0.2</td>
-<td>:x:</td>
+<td>Created by</td>
+<td><code>POST /auth/login</code> (email + password)</td>
+<td><code>odooctl security token mint</code> / <code>POST /tokens</code></td>
+</tr>
+<tr>
+<td>Carried as</td>
+<td><code>odooctl_session</code> cookie (HttpOnly, SameSite=Lax)</td>
+<td><code>Authorization: Bearer ...</code> header</td>
+</tr>
+<tr>
+<td>Roles</td>
+<td>read from the user store <strong>on every request</strong> — role changes and disables apply immediately</td>
+<td>embedded in the token payload</td>
+</tr>
+<tr>
+<td>Revocable</td>
+<td>yes (logout, disable, password change)</td>
+<td>no — keep TTLs short (max 7 days)</td>
+</tr>
+<tr>
+<td>Lifetime</td>
+<td>12 hours</td>
+<td>chosen at mint time</td>
 </tr>
 </tbody>
 </table>
-<h2 id="reporting-a-vulnerability">Reporting a vulnerability<a class="headerlink" href="#reporting-a-vulnerability" title="Permanent link">&para;</a></h2>
-<p><strong>Do not open a public GitHub issue for security vulnerabilities.</strong></p>
-<p>Report privately via GitHub's
-<a href="https://github.com/odooctl/odooctl/security/advisories/new">private vulnerability reporting</a>
-on the <code>odooctl/odooctl</code> repository. This is the coordinated channel — it keeps
-the report confidential until a fix is released and lets us credit you in the
-advisory.</p>
-<p>Please include:</p>
+<p>The server never stores session ids in the clear (only SHA-256 digests) and
+never stores minted tokens at all.</p>
+<p>Login is throttled per email address (5 failures / 15 minutes), and failed
+logins do not reveal whether the email exists.</p>
+<h2 id="ownership-who-owns-what">Ownership: who owns what<a class="headerlink" href="#ownership-who-owns-what" title="Permanent link">&para;</a></h2>
+<p>Two informational owner fields answer "who owns what" in the API and UI.
+They are attribution, not an access-control boundary — RBAC roles still
+decide who may act:</p>
 <ul>
-<li>A description of the issue and the impact you observed.</li>
-<li>Steps to reproduce or a minimal proof of concept.</li>
-<li>The <code>odooctl</code> version, Python version, host OS, and execution mode
-  (<code>host</code> or <code>docker</code>) you used.</li>
-<li>Any relevant logs, redacted of real secrets.</li>
+<li><strong>Project owner</strong> — stored in the machine-local registry.
+  <code>odooctl project add &lt;name&gt; --owner alice@example.com</code>,
+  <code>odooctl project owner &lt;name&gt; alice@example.com</code> (empty string clears), or
+  <code>PATCH /projects/{project}/owner</code> (admin+).</li>
+<li><strong>Environment owner</strong> — the optional <code>owner:</code> key on an environment in
+  <code>odooctl.yml</code> (an email or team label, e.g. <code>platform-team</code>). Shared with
+  the team via git, shown on environment cards and in
+  <code>GET /projects/{p}/environments</code>.</li>
 </ul>
-<p>We aim to acknowledge new reports within five business days and to provide an
-initial assessment within ten business days. Coordinated disclosure timelines
-are agreed with the reporter once the issue has been triaged.</p>
-<h2 id="scope">Scope<a class="headerlink" href="#scope" title="Permanent link">&para;</a></h2>
-<p>In scope:</p>
+<h2 id="attribution-who-did-what">Attribution: who did what<a class="headerlink" href="#attribution-who-did-what" title="Permanent link">&para;</a></h2>
+<p>Every operation and audit record carries the acting principal:</p>
 <ul>
-<li>Issues in the <code>odooctl</code> CLI, adapters, sanitization SQL, backup/restore
-  pipeline, schedule generation, project/env registry, and the optional S3
-  adapter.</li>
-<li>Issues in shipped documentation that would cause an operator to expose
-  secrets or run destructive commands against production.</li>
+<li><strong>API/UI</strong>: the authenticated identity — the user's email for session
+  logins, the token subject for bearer tokens.</li>
+<li><strong>CLI</strong>: <code>local:&lt;os-user&gt;</code> (the shell account that ran the command). Set
+  <code>ODOOCTL_ACTOR</code> to override, e.g. <code>ODOOCTL_ACTOR=ci:release-pipeline</code> in a
+  pipeline.</li>
+<li><strong><code>odooctl sync</code></strong> (systemd timer) records <code>sync</code>.</li>
 </ul>
-<p>Out of scope:</p>
-<ul>
-<li>Vulnerabilities in third-party software (Odoo itself, PostgreSQL, Docker,
-  the host OS). Report those upstream.</li>
-<li>Issues that require an attacker to already have shell or Docker socket
-  access on the host running <code>odooctl</code>.</li>
-</ul>
-<h2 id="secret-handling">Secret handling<a class="headerlink" href="#secret-handling" title="Permanent link">&para;</a></h2>
-<p><code>odooctl</code> is designed so that secrets never live in the repository or in
-checked-in configuration files:</p>
-<ul>
-<li>Secrets are referenced via environment variables and <code>*_env</code> config fields
-  (for example <code>password_env: ODOO_DB_PASSWORD</code>).</li>
-<li>Logs redact environment values whose variable names look secret-bearing
-  (<code>PASSWORD</code>, <code>SECRET</code>, <code>TOKEN</code>, <code>KEY</code>, <code>PASSWD</code>). The redaction policy and
-  ignored-value list are configurable; see <code>docs/security.md</code>.</li>
-<li><code>odooctl doctor</code> warns when referenced secrets are shorter than the
-  configured minimum or fall on the redaction ignore list.</li>
-</ul>
-<p>If you report a vulnerability that involves a captured log or trace, please
-redact any real production secrets before sending it.</p>
+<p>The audit trail (<code>odooctl ops audit</code>, <code>GET /projects/{p}/audit</code>) is an
+append-only hash chain; set <code>ODOOCTL_AUDIT_KEY</code> to make it HMAC-keyed
+(tamper-evident). See <a href="../security/">Security</a>.</p>
+<h2 id="google-oidc-login">Google / OIDC login<a class="headerlink" href="#google-oidc-login" title="Permanent link">&para;</a></h2>
+<p>The account layer is provider-pluggable (records carry a <code>provider</code> field);
+Google OIDC login is planned post-1.0 as configuration, not a refactor.
+Email/password is the only provider today.</p>
 
 
 

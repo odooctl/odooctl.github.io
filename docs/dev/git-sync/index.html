@@ -6,31 +6,35 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="CLI-first, Odoo-aware control plane for self-hosted Odoo on Docker Compose">
+        <meta name="description" content="CLI-first, Odoo-aware control plane for self-hosted Odoo on Compose and Kubernetes">
       
       
       
-        <link rel="canonical" href="https://odooctl.github.io/docs/0.2.0/operations/deploy-staging-production/">
+        <link rel="canonical" href="https://odooctl.github.io/docs/dev/git-sync/">
       
       
+        <link rel="prev" href="../deployment/">
+      
+      
+        <link rel="next" href="../backup-restore/">
       
       
         
       
       
-      <link rel="icon" href="../../assets/favicon.svg">
+      <link rel="icon" href="../assets/favicon.svg">
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
       
-        <title>Production, staging, and git workflow - odooctl</title>
+        <title>Git sync (CI/CD) - odooctl</title>
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
       
       
 
@@ -49,11 +53,11 @@
       
     
     
-      <link rel="stylesheet" href="../../stylesheets/vercel.css">
+      <link rel="stylesheet" href="../stylesheets/vercel.css">
     
-      <link rel="stylesheet" href="../../_versioning/versioning.css">
+      <link rel="stylesheet" href="../_versioning/versioning.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -76,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#production-staging-and-git-workflow" class="md-skip">
+        <a href="#git-sync-pull-based-cicd" class="md-skip">
           Skip to content
         </a>
       
@@ -87,8 +91,10 @@
           <div class="md-banner__inner md-grid md-typeset">
             
             
-<div class="odooctl-version-banner" data-docs-channel="stable">
-  <span><strong>odooctl 0.2.0</strong> · stable documentation</span>
+<div class="odooctl-version-banner" data-docs-channel="dev">
+  <span><strong>odooctl 0.3.0</strong> · dev documentation</span>
+  
+  <span>This is unreleased development documentation and may not match any published package.</span>
   
   <label class="odooctl-version-picker" for="odooctl-version-selector">
     Version
@@ -111,7 +117,7 @@
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="https://odooctl.github.io/" title="odooctl" class="md-header__button md-logo" aria-label="odooctl" data-md-component="logo">
       
-  <img src="../../assets/logo.svg" alt="logo">
+  <img src="../assets/logo.svg" alt="logo">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -128,7 +134,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Production, staging, and git workflow
+              Git sync (CI/CD)
             
           </span>
         </div>
@@ -222,7 +228,7 @@
   <label class="md-nav__title" for="__drawer">
     <a href="https://odooctl.github.io/" title="odooctl" class="md-nav__button md-logo" aria-label="odooctl" data-md-component="logo">
       
-  <img src="../../assets/logo.svg" alt="logo">
+  <img src="../assets/logo.svg" alt="logo">
 
     </a>
     odooctl
@@ -249,7 +255,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../.." class="md-nav__link">
+      <a href=".." class="md-nav__link">
         
   
   
@@ -328,7 +334,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../installation/" class="md-nav__link">
+      <a href="../installation/" class="md-nav__link">
         
   
   
@@ -356,7 +362,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../getting-started/" class="md-nav__link">
+      <a href="../getting-started/" class="md-nav__link">
         
   
   
@@ -384,7 +390,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../configuration/" class="md-nav__link">
+      <a href="../configuration/" class="md-nav__link">
         
   
   
@@ -412,7 +418,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../execution-modes/" class="md-nav__link">
+      <a href="../execution-modes/" class="md-nav__link">
         
   
   
@@ -440,7 +446,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../examples/" class="md-nav__link">
+      <a href="../examples/" class="md-nav__link">
         
   
   
@@ -472,8 +478,10 @@
       
   
   
+    
   
   
+  
     
     
     
@@ -484,11 +492,11 @@
       
     
     
-    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
         
           
           <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
@@ -509,7 +517,7 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
           <label class="md-nav__title" for="__nav_3">
             <span class="md-nav__icon md-icon"></span>
             
@@ -527,7 +535,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../deployment/" class="md-nav__link">
+      <a href="../deployment/" class="md-nav__link">
         
   
   
@@ -552,10 +560,129 @@
                 
   
   
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git sync (CI/CD)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git sync (CI/CD)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#how-it-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How it works
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#enabling-auto-deploy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Enabling auto-deploy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scheduling-the-poller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scheduling the poller
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#push-based-deploys-secondary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Push-based deploys (secondary)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
   
   
     <li class="md-nav__item">
-      <a href="../../backup-restore/" class="md-nav__link">
+      <a href="../backup-restore/" class="md-nav__link">
         
   
   
@@ -583,7 +710,63 @@
   
   
     <li class="md-nav__item">
-      <a href="../../staging-clone/" class="md-nav__link">
+      <a href="../pitr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PostgreSQL PITR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../filestore-storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Object-storage filestores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../staging-clone/" class="md-nav__link">
         
   
   
@@ -611,7 +794,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../rollback/" class="md-nav__link">
+      <a href="../rollback/" class="md-nav__link">
         
   
   
@@ -639,7 +822,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../environments/" class="md-nav__link">
+      <a href="../environments/" class="md-nav__link">
         
   
   
@@ -667,7 +850,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../doctor/" class="md-nav__link">
+      <a href="../doctor/" class="md-nav__link">
         
   
   
@@ -695,7 +878,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../disaster-recovery/" class="md-nav__link">
+      <a href="../disaster-recovery/" class="md-nav__link">
         
   
   
@@ -723,7 +906,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../odoo-versions/" class="md-nav__link">
+      <a href="../odoo-versions/" class="md-nav__link">
         
   
   
@@ -751,7 +934,35 @@
   
   
     <li class="md-nav__item">
-      <a href="../../migration/" class="md-nav__link">
+      <a href="../documentation-versions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documentation versions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../migration/" class="md-nav__link">
         
   
   
@@ -838,7 +1049,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../web-ui/" class="md-nav__link">
+      <a href="../web-ui/" class="md-nav__link">
         
   
   
@@ -866,7 +1077,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../api/" class="md-nav__link">
+      <a href="../api/" class="md-nav__link">
         
   
   
@@ -894,7 +1105,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../runner-architecture/" class="md-nav__link">
+      <a href="../runner-architecture/" class="md-nav__link">
         
   
   
@@ -922,7 +1133,119 @@
   
   
     <li class="md-nav__item">
-      <a href="../../domains-ssl/" class="md-nav__link">
+      <a href="../kubernetes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kubernetes runtime
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gitops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitOps & PR environments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../progressive-deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Progressive deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-simulation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    k3d + Tilt simulation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../domains-ssl/" class="md-nav__link">
         
   
   
@@ -950,7 +1273,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../catalog/" class="md-nav__link">
+      <a href="../catalog/" class="md-nav__link">
         
   
   
@@ -1037,7 +1360,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../security/" class="md-nav__link">
+      <a href="../security/" class="md-nav__link">
         
   
   
@@ -1065,7 +1388,35 @@
   
   
     <li class="md-nav__item">
-      <a href="../../rbac/" class="md-nav__link">
+      <a href="../users-and-access/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Users & access
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rbac/" class="md-nav__link">
         
   
   
@@ -1152,7 +1503,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../CONTRIBUTING/" class="md-nav__link">
+      <a href="../CONTRIBUTING/" class="md-nav__link">
         
   
   
@@ -1180,7 +1531,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../CODE_OF_CONDUCT/" class="md-nav__link">
+      <a href="../CODE_OF_CONDUCT/" class="md-nav__link">
         
   
   
@@ -1208,7 +1559,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../security-policy/" class="md-nav__link">
+      <a href="../security-policy/" class="md-nav__link">
         
   
   
@@ -1263,10 +1614,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#source-of-truth" class="md-nav__link">
+  <a href="#how-it-works" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Source of truth
+        How it works
       
     </span>
   </a>
@@ -1274,71 +1625,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#recommended-flow" class="md-nav__link">
+  <a href="#enabling-auto-deploy" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Recommended flow
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Recommended flow">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#1-prepare-code" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        1) Prepare code
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#2-deploy-staging-first" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2) Deploy staging first
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#3-promote-to-production" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3) Promote to production
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#4-rollback-decision" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        4) Rollback decision
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#git-repo-integration" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Git repo integration
+        Enabling auto-deploy
       
     </span>
   </a>
@@ -1346,10 +1636,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#operator-checklist" class="md-nav__link">
+  <a href="#scheduling-the-poller" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Operator checklist
+        Scheduling the poller
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#push-based-deploys-secondary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Push-based deploys (secondary)
       
     </span>
   </a>
@@ -1376,70 +1677,159 @@
   
 
 
-<h1 id="production-staging-and-git-workflow">Production, staging, and git workflow<a class="headerlink" href="#production-staging-and-git-workflow" title="Permanent link">&para;</a></h1>
-<p>This is the working model for <code>odooctl</code> deployments.</p>
-<h2 id="source-of-truth">Source of truth<a class="headerlink" href="#source-of-truth" title="Permanent link">&para;</a></h2>
+<h1 id="git-sync-pull-based-cicd">Git sync (pull-based CI/CD)<a class="headerlink" href="#git-sync-pull-based-cicd" title="Permanent link">&para;</a></h1>
+<p>Pull-based sync is odooctl's <strong>primary CI/CD model</strong>: the server itself polls
+the git remote and deploys when its branch has new commits. This is the ArgoCD
+model at Docker Compose scale —</p>
 <ul>
-<li><strong>Git branch</strong> decides what code is deployable.</li>
-<li><strong>Environment config</strong> decides where it goes.</li>
-<li><strong>Staging</strong> should clone from production unless explicitly configured otherwise.</li>
-<li><strong>Production</strong> is the release boundary and should be treated as immutable during rollback decisions.</li>
+<li>the server only needs a <strong>read-only deploy key</strong> to the repository,</li>
+<li><strong>no inbound secrets or SSH access</strong> have to be granted to a CI system,</li>
+<li>it <strong>works behind NAT</strong> and on machines with no public inbound access,</li>
+<li>every deploy runs the full odooctl pipeline: pre-deploy backup (protected
+  environments), fast-forward-only pull, compose pull/up, module updates,
+  health check, and an explicit rollback path.</li>
 </ul>
-<h2 id="recommended-flow">Recommended flow<a class="headerlink" href="#recommended-flow" title="Permanent link">&para;</a></h2>
-<h3 id="1-prepare-code">1) Prepare code<a class="headerlink" href="#1-prepare-code" title="Permanent link">&para;</a></h3>
-<ol>
-<li>Merge the feature branch into the environment branch.</li>
-<li>Run validation locally:</li>
-<li><code>odooctl validate</code></li>
-<li>Ensure the compose file, env vars, and filestore paths exist.</li>
-<li>Ensure the git worktree is clean before deploys or code rollbacks; commit or stash local edits first.</li>
-</ol>
-<h3 id="2-deploy-staging-first">2) Deploy staging first<a class="headerlink" href="#2-deploy-staging-first" title="Permanent link">&para;</a></h3>
-<ol>
-<li>Preview the clone first and confirm the printed mapping: source, target, <code>clone_from</code>, source branch, and target branch.</li>
-<li>Clone or refresh staging from the configured source environment.</li>
-<li>Apply sanitization.</li>
-<li>Restart the Odoo service.</li>
-<li>Run module updates if the environment requires them.</li>
-<li>Verify the healthcheck URL.</li>
-</ol>
-<h3 id="3-promote-to-production">3) Promote to production<a class="headerlink" href="#3-promote-to-production" title="Permanent link">&para;</a></h3>
-<ol>
-<li>Create a production backup first.</li>
-<li>Deploy the exact branch that production is pinned to.</li>
-<li>Pull the image / services.</li>
-<li>Run module updates.</li>
-<li>Check health.</li>
-<li>Record deployment metadata.</li>
-</ol>
-<h3 id="4-rollback-decision">4) Rollback decision<a class="headerlink" href="#4-rollback-decision" title="Permanent link">&para;</a></h3>
-<ul>
-<li>Use <strong>code rollback</strong> when the deploy failed or the new code is bad. It targets the last successful deployment commit recorded in metadata and refuses to run if no commit is available.</li>
-<li>Code rollback requires a clean git worktree before it checks out the recorded commit. Commit or stash local edits first.</li>
-<li>Use <strong>full rollback</strong> when database/filestore state must be restored.</li>
-<li>A failed production deploy may restart the Odoo service as a recovery attempt, but it does <strong>not</strong> automatically roll back code or data; run <code>odooctl rollback production --mode code</code> or <code>odooctl rollback production --mode full</code> deliberately after deciding which state must be restored.</li>
-<li>Keep the previous backup id and deployment metadata attached to the release.</li>
-</ul>
-<h2 id="git-repo-integration">Git repo integration<a class="headerlink" href="#git-repo-integration" title="Permanent link">&para;</a></h2>
-<p>A GitHub Actions workflow should:</p>
-<ul>
-<li>validate the config first,</li>
-<li>accept only the branch/environment pair that matches the config,</li>
-<li>run the deploy command with the chosen environment and branch,</li>
-<li>fail early if the pair is invalid.</li>
-</ul>
-<p>For manual ops, the branch used in deploy should always match the environment config. That prevents staging being pointed at production code or production being pointed at a feature branch.</p>
-<h2 id="operator-checklist">Operator checklist<a class="headerlink" href="#operator-checklist" title="Permanent link">&para;</a></h2>
-<ul>
-<li>[ ] Config validates cleanly</li>
-<li>[ ] Git worktree is clean; local edits are committed or stashed</li>
-<li>[ ] Branch matches environment mapping</li>
-<li>[ ] Each environment has a unique branch, database name, filestore path, and domain</li>
-<li>[ ] Staging clone source is correct</li>
-<li>[ ] Production backup completed</li>
-<li>[ ] Healthcheck endpoint is reachable</li>
-<li>[ ] Metadata saved for the deploy</li>
-</ul>
+<h2 id="how-it-works">How it works<a class="headerlink" href="#how-it-works" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>git push ──► remote (GitHub/GitLab/...)
+                 ▲
+                 │ git fetch (poll, every 5 min)
+                 │
+   VPS: odooctl sync &lt;env&gt;  ──►  behind + auto_deploy: true?
+                                   ├─ yes → odooctl deploy pipeline
+                                   └─ no  → no-op with a clear status
+</code></pre></div>
+<p><code>odooctl sync &lt;env&gt;</code> fetches, then compares the <strong>last deployed commit</strong>
+(from deployment metadata) with the <strong>remote tip</strong> of the environment's
+branch:</p>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Meaning</th>
+<th>Action</th>
+<th>Exit code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>up_to_date</code></td>
+<td>Deployed commit matches remote tip</td>
+<td>none</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>deployed</code></td>
+<td>Was behind; deploy pipeline ran</td>
+<td>deploy</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>disabled</code></td>
+<td>Behind, but <code>auto_deploy: false</code></td>
+<td>none (message)</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>never_deployed</code></td>
+<td>No deployment recorded yet</td>
+<td>none (run <code>odooctl deploy</code> once)</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>deploy_failed</code></td>
+<td>Last deploy failed and the remote hasn't moved</td>
+<td>none — push a fix (auto-retried) or deploy manually</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>dirty_worktree</code></td>
+<td>Behind, but the server worktree has uncommitted changes</td>
+<td>none — commit or stash them</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>diverged</code></td>
+<td>Deployed and remote history diverged</td>
+<td>none — resolve manually</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>no_remote</code></td>
+<td>No upstream/<code>origin/&lt;branch&gt;</code> ref</td>
+<td>none — fix remote config</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>fetch_failed</code></td>
+<td><code>git fetch</code> failed</td>
+<td>none — check network/deploy key</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>Attention states exit non-zero so a systemd timer marks the unit failed and
+the problem is visible in <code>systemctl list-timers</code> / <code>journalctl</code>.</p>
+<h2 id="enabling-auto-deploy">Enabling auto-deploy<a class="headerlink" href="#enabling-auto-deploy" title="Permanent link">&para;</a></h2>
+<p>Set <code>auto_deploy: true</code> on the environments that should self-update:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">environments</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">staging</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">branch</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">staging</span>
+<span class="w">    </span><span class="nt">auto_deploy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="c1"># ...</span>
+<span class="w">  </span><span class="nt">production</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">branch</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">main</span>
+<span class="w">    </span><span class="nt">auto_deploy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">   </span><span class="c1"># protected env: sync still takes a pre-deploy backup</span>
+<span class="w">    </span><span class="c1"># ...</span>
+</code></pre></div>
+<p>Without <code>auto_deploy: true</code>, <code>odooctl sync</code> reports drift but never deploys
+(use <code>odooctl sync &lt;env&gt; --force</code> for a one-off override, or keep deploying
+explicitly with <code>odooctl deploy</code>).</p>
+<h2 id="scheduling-the-poller">Scheduling the poller<a class="headerlink" href="#scheduling-the-poller" title="Permanent link">&para;</a></h2>
+<p>Generate a systemd service + timer (default: every 5 minutes):</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>odooctl<span class="w"> </span>schedule<span class="w"> </span>sync<span class="w"> </span>--env<span class="w"> </span>staging
+<span class="gp"># </span>/etc/systemd/system/odooctl-sync-staging.service
+<span class="gp"># </span>/etc/systemd/system/odooctl-sync-staging.timer<span class="w">  </span><span class="o">(</span><span class="nv">OnCalendar</span><span class="o">=</span>*:0/5<span class="o">)</span>
+</code></pre></div>
+<p>The service unit runs with a minimal environment: add an <code>EnvironmentFile=</code>
+line (or <code>Environment=</code> entries) to the <code>[Service]</code> section supplying the
+environment variables your config references (e.g. <code>ODOO_DB_PASSWORD</code>), the
+same as for scheduled backups. Install the rendered units, then:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>sudo<span class="w"> </span>systemctl<span class="w"> </span>daemon-reload
+<span class="gp">$ </span>sudo<span class="w"> </span>systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>--now<span class="w"> </span>odooctl-sync-staging.timer
+</code></pre></div>
+<p>A cron variant is available with <code>--format cron</code> (renders <code>*/5 * * * *</code> by
+default), and <code>--interval</code> overrides the cadence (systemd <code>OnCalendar</code> value
+or cron expression, e.g. <code>--interval "*:0/2"</code> for every 2 minutes).</p>
+<p>Manual checks any time:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>odooctl<span class="w"> </span>sync<span class="w"> </span>staging<span class="w">            </span><span class="c1"># human-readable status</span>
+<span class="gp">$ </span>odooctl<span class="w"> </span>sync<span class="w"> </span>staging<span class="w"> </span>--json<span class="w">     </span><span class="c1"># machine-readable</span>
+<span class="gp">$ </span>odooctl<span class="w"> </span>branch<span class="w"> </span>status<span class="w">           </span><span class="c1"># drift table across all environments</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Config changes lag one deploy</p>
+<p>The deploy pipeline reads <code>odooctl.yml</code> <strong>before</strong> pulling, so a pushed
+commit that changes <code>odooctl.yml</code> itself is deployed using the previous
+config; the new config takes effect from the next deploy on. If such a
+deploy ends in <code>deploy_failed</code> (e.g. the old healthcheck settings no
+longer match), run <code>odooctl deploy &lt;env&gt;</code> manually — it re-reads the
+updated config from the already-pulled worktree.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Machine-local overlay and sync</p>
+<p>A server-side <a href="../configuration/#machine-local-overlay-odooctllocalyml"><code>odooctl.local.yml</code> overlay</a>
+is unaffected by pulls (git never touches it), so server-specific settings
+survive every sync. It <strong>must be gitignored</strong>: an untracked-but-not-ignored
+overlay makes <code>git status</code> dirty and blocks sync with <code>dirty_worktree</code>.
+<code>odooctl validate</code> warns about this.</p>
+</div>
+<h2 id="push-based-deploys-secondary">Push-based deploys (secondary)<a class="headerlink" href="#push-based-deploys-secondary" title="Permanent link">&para;</a></h2>
+<p><code>odooctl github-actions</code> generates a manual-dispatch GitHub Actions workflow
+as a <strong>secondary</strong> model. It requires a <strong>self-hosted runner</strong> on (or with
+Docker access to) your server — GitHub-hosted runners (<code>ubuntu-latest</code>)
+cannot reach your VPS Docker daemon. Prefer pull-based sync unless you
+specifically need deploys driven from GitHub (e.g. approvals in PR flow);
+a post-1.0 webhook trigger on <code>odooctl serve</code> is planned as a latency
+optimization, with polling remaining the source of truth.</p>
 
 
 
@@ -1495,12 +1885,12 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "content.code.copy", "search.suggest"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "content.code.copy", "search.suggest"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
       
-        <script src="../../_versioning/versioning.js"></script>
+        <script src="../_versioning/versioning.js"></script>
       
     
   </body>

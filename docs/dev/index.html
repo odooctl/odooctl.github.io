@@ -90,7 +90,7 @@
             
             
 <div class="odooctl-version-banner" data-docs-channel="dev">
-  <span><strong>odooctl 0.3.0b1</strong> · dev documentation</span>
+  <span><strong>odooctl 0.3.0</strong> · dev documentation</span>
   
   <span>This is unreleased development documentation and may not match any published package.</span>
   
@@ -724,6 +724,34 @@
     
   
     Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="git-sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git sync (CI/CD)
   
 
     
@@ -1450,6 +1478,34 @@
   
   
     <li class="md-nav__item">
+      <a href="users-and-access/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Users & access
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="rbac/" class="md-nav__link">
         
   
@@ -2001,16 +2057,14 @@ odooctl<span class="w"> </span>serve<span class="w">            </span><span cla
 <p>Odoo <strong>17, 18, and 19</strong> (Community) are integration-tested: a disposable-stack harness in <code>tests/integration/</code> runs the full operator lifecycle against real <code>odoo:17</code>/<code>odoo:18</code>/<code>odoo:19</code> images. See <a href="odoo-versions/">docs/odoo-versions.md</a> for per-version notes.</p>
 <h2 id="install">Install<a class="headerlink" href="#install" title="Permanent link">&para;</a></h2>
 <p>Install the stable release from PyPI:</p>
-<div class="highlight"><pre><span></span><code>pipx<span class="w"> </span>install<span class="w"> </span><span class="s1">&#39;odooctl==0.2.0&#39;</span>
-<span class="c1"># or: uv tool install &#39;odooctl==0.2.0&#39;</span>
+<div class="highlight"><pre><span></span><code>pipx<span class="w"> </span>install<span class="w"> </span><span class="s1">&#39;odooctl==0.3.0&#39;</span>
+<span class="c1"># or: uv tool install &#39;odooctl==0.3.0&#39;</span>
 odooctl<span class="w"> </span>--version
 </code></pre></div>
-<p><code>0.3.0b1</code> is an explicit prerelease opt-in; it is never the ordinary upgrade
-path for a stable installation. The host also needs Docker Engine with the
-Compose plugin and <code>tar</code>. With the recommended <code>execution_mode: docker</code>,
-PostgreSQL client tools run inside your DB container, so the host needs none.
-See <a href="installation/">docs/installation.md</a> for beta upgrade and rollback
-commands.</p>
+<p>The host also needs Docker Engine with the Compose plugin and <code>tar</code>. With the
+recommended <code>execution_mode: docker</code>, PostgreSQL client tools run inside your
+DB container, so the host needs none. See
+<a href="installation/">docs/installation.md</a> for upgrade and rollback commands.</p>
 <h2 id="development">Development<a class="headerlink" href="#development" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>uv<span class="w"> </span>sync<span class="w"> </span>--frozen<span class="w"> </span>--extra<span class="w"> </span>dev<span class="w"> </span>--extra<span class="w"> </span>api<span class="w">           </span><span class="c1"># exactly what CI installs</span>
 uv<span class="w"> </span>run<span class="w"> </span>--frozen<span class="w"> </span>pytest<span class="w"> </span>-q<span class="w">                          </span><span class="c1"># unit suite</span>

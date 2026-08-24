@@ -92,7 +92,7 @@
             
             
 <div class="odooctl-version-banner" data-docs-channel="dev">
-  <span><strong>odooctl 0.3.0b1</strong> · dev documentation</span>
+  <span><strong>odooctl 0.3.0</strong> · dev documentation</span>
   
   <span>This is unreleased development documentation and may not match any published package.</span>
   
@@ -678,6 +678,34 @@
     
   
     Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../git-sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git sync (CI/CD)
   
 
     
@@ -1404,6 +1432,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../users-and-access/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Users & access
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../rbac/" class="md-nav__link">
         
   
@@ -1713,12 +1769,12 @@
 <p>This guide takes a globally installed <code>odooctl</code> from zero to a first verified Docker Compose project.</p>
 <h2 id="1-install">1. Install<a class="headerlink" href="#1-install" title="Permanent link">&para;</a></h2>
 <p>Install the current stable release from PyPI:</p>
-<div class="highlight"><pre><span></span><code>pipx<span class="w"> </span>install<span class="w"> </span><span class="s1">&#39;odooctl==0.2.0&#39;</span>
-<span class="c1"># or: uv tool install &#39;odooctl==0.2.0&#39;</span>
+<div class="highlight"><pre><span></span><code>pipx<span class="w"> </span>install<span class="w"> </span><span class="s1">&#39;odooctl==0.3.0&#39;</span>
+<span class="c1"># or: uv tool install &#39;odooctl==0.3.0&#39;</span>
 odooctl<span class="w"> </span>--version
 </code></pre></div>
-<p>The <code>0.3.0b1</code> beta is opt-in and never an implicit stable upgrade. Use the
-exact beta/rollback commands in <a href="../installation/#release-channels">Installation</a>.</p>
+<p>The <code>0.3.0b1</code> beta remains an immutable prerelease snapshot. Use the stable
+upgrade and rollback commands in <a href="../installation/#release-channels">Installation</a>.</p>
 <p>Install optional S3 support only when you need remote backup uploads:</p>
 <div class="highlight"><pre><span></span><code>pipx<span class="w"> </span>install<span class="w"> </span><span class="s1">&#39;odooctl[s3]&#39;</span>
 <span class="c1"># or</span>
@@ -1727,6 +1783,7 @@ uv<span class="w"> </span>tool<span class="w"> </span>install<span class="w"> </
 <h2 id="2-prepare-a-project-repo">2. Prepare a project repo<a class="headerlink" href="#2-prepare-a-project-repo" title="Permanent link">&para;</a></h2>
 <p>Run <code>odooctl</code> from a tracked Odoo project directory that contains your <code>docker-compose.yml</code>, addons, Odoo config, and <code>odooctl.yml</code>.</p>
 <p>You do not have to write <code>odooctl.yml</code> by hand: <code>odooctl import &lt;path&gt;</code> generates it from an existing Docker Compose deployment (read-only preview first, <code>--yes</code> to write), and <code>odooctl setup</code> scaffolds it for a brand-new project from a catalog stack template.</p>
+<p>Machine-specific values (ports, TLS off, local paths) belong in a gitignored <a href="../configuration/#machine-local-overlay-odooctllocalyml"><code>odooctl.local.yml</code> overlay</a>, not in the shared config.</p>
 <p>For Docker Compose deployments, prefer Docker-native execution mode so operators do not need host PostgreSQL clients:</p>
 <div class="highlight"><pre><span></span><code><span class="nt">runtime</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">docker_compose</span>

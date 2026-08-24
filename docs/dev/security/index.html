@@ -16,7 +16,7 @@
         <link rel="prev" href="../catalog/">
       
       
-        <link rel="next" href="../rbac/">
+        <link rel="next" href="../users-and-access/">
       
       
         
@@ -92,7 +92,7 @@
             
             
 <div class="odooctl-version-banner" data-docs-channel="dev">
-  <span><strong>odooctl 0.3.0b1</strong> · dev documentation</span>
+  <span><strong>odooctl 0.3.0</strong> · dev documentation</span>
   
   <span>This is unreleased development documentation and may not match any published package.</span>
   
@@ -541,6 +541,34 @@
     
   
     Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../git-sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git sync (CI/CD)
   
 
     
@@ -1388,6 +1416,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../users-and-access/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Users & access
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../rbac/" class="md-nav__link">
         
   
@@ -1705,6 +1761,11 @@ finding, so it is stated here explicitly.</p>
 <li>Consequently, protect <code>odooctl.yml</code> like you protect the compose file:
   repository write access, host filesystem permissions, and code review are
   the controls. <code>odooctl</code> will never mitigate a hostile config author.</li>
+<li>The <a href="../configuration/#machine-local-overlay-odooctllocalyml">machine-local overlay</a>
+  (<code>odooctl.local.yml</code>) is merged with the same authority as the main config
+  and carries the same trust: anyone who can write it is an operator. Because
+  it is untracked by design, repository review does <strong>not</strong> cover it — host
+  filesystem permissions are the sole control for the overlay.</li>
 <li>Defense in depth still applies: config values that flow into subprocess
   arguments, container paths, volume names, or reverse-proxy rules are
   validated at load time (charset/length/hostname rules), and no code path

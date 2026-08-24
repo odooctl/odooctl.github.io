@@ -13,7 +13,7 @@
         <link rel="canonical" href="https://odooctl.github.io/docs/dev/rbac/">
       
       
-        <link rel="prev" href="../security/">
+        <link rel="prev" href="../users-and-access/">
       
       
         <link rel="next" href="../CONTRIBUTING/">
@@ -92,7 +92,7 @@
             
             
 <div class="odooctl-version-banner" data-docs-channel="dev">
-  <span><strong>odooctl 0.3.0b1</strong> · dev documentation</span>
+  <span><strong>odooctl 0.3.0</strong> · dev documentation</span>
   
   <span>This is unreleased development documentation and may not match any published package.</span>
   
@@ -541,6 +541,34 @@
     
   
     Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../git-sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git sync (CI/CD)
   
 
     
@@ -1266,6 +1294,34 @@
                 
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../users-and-access/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Users & access
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
     
   
   
@@ -1367,6 +1423,17 @@
     <span class="md-ellipsis">
       
         Protected / production escalation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#managing-access-from-the-web-ui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Managing access from the web UI
       
     </span>
   </a>
@@ -1686,6 +1753,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#managing-access-from-the-web-ui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Managing access from the web UI
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1795,9 +1873,13 @@ API/runner boundary. This document describes the identity model, the role →
 action matrix, secret handling, and capability tokens. It complements
 <a href="../runner-architecture/"><code>runner-architecture.md</code></a>, which covers the
 web/API vs. privileged runner split.</p>
-<p>Current scope note: these checks are implemented as reusable primitives and are
-not yet wired into every existing CLI mutating command path. API/runner callers
-must invoke <code>rbac.require(...)</code> before enqueuing or executing protected work.</p>
+<p>Enforcement scope: every mutating API route authenticates a principal and
+checks the matrix (a test asserts this for all mutating routes), and the
+privileged runner re-checks the capability token's roles before executing.
+The local CLI is the local-admin principal — a shell on the server outranks
+any API role — so CLI commands are attributed (<code>local:&lt;os-user&gt;</code>) but not
+role-gated. User accounts and sessions are covered in
+<a href="../users-and-access/">Users &amp; access</a>.</p>
 <p>The implementation lives in <code>odooctl/security/</code>:</p>
 <table>
 <thead>
@@ -2006,6 +2088,17 @@ CLI renders it with <code>odooctl security rbac</code>.</p>
 </code></pre></div>
 <p><code>require()</code> raises <code>AccessDenied</code> (a <code>PermissionError</code> subclass) whose message
 names the principal and action but contains no secret material.</p>
+<p>Some operation kinds have a <strong>project-wide blast radius</strong> because compose
+services are shared by every environment: <code>rbac.kind_protected(cfg, kind, env)</code>
+computes the effective protected flag, and for <code>service_restart</code> it returns
+true when <em>any</em> environment in the project is protected — an operator cannot
+bounce the container serving production by targeting staging. Both the API
+enqueue path and the runner's defensive re-check use this helper.</p>
+<h3 id="managing-access-from-the-web-ui">Managing access from the web UI<a class="headerlink" href="#managing-access-from-the-web-ui" title="Permanent link">&para;</a></h3>
+<p>The web UI's <strong>Access</strong> page (<code>#/access</code>) renders this matrix live from
+<code>GET /rbac/matrix</code> and lets admins mint scoped bearer tokens via
+<code>POST /tokens</code> (minted role capped at the minter's own rank, TTL ≤ 7 days,
+token shown once). See <code>docs/web-ui.md</code>.</p>
 <h2 id="secrets">Secrets<a class="headerlink" href="#secrets" title="Permanent link">&para;</a></h2>
 <p>The secret store (<code>secrets.py</code>) supports two sources:</p>
 <ul>

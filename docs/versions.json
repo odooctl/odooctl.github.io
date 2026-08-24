@@ -5,7 +5,7 @@
       "channel": "stable",
       "ref": "v0.2.0",
       "commit": "1b482535f060054d98efc258ce4cc61384a465e4",
-      "published_at": "2026-08-22T22:35:03+00:00",
+      "published_at": "2026-08-24T13:36:38+00:00",
       "canonical_url": "/docs/0.2.0/"
     },
     {
@@ -13,20 +13,19 @@
       "channel": "beta",
       "ref": "v0.3.0b1",
       "commit": "ea14df128ad4377f52ded427156e0b7383408f5e",
-      "published_at": "2026-08-22T22:35:03+00:00",
+      "published_at": "2026-08-24T13:36:38+00:00",
       "canonical_url": "/docs/0.3.0b1/"
     },
     {
-      "version": "0.3.0b1",
+      "version": "0.3.0",
       "channel": "dev",
       "ref": "master",
-      "commit": "824278a2198e5839935f8dcbbf9fe0bdb687a2a6",
-      "published_at": "2026-08-22T22:35:03+00:00",
+      "commit": "ed65b3736e14797e8877cdb9ba6104eae6456a71",
+      "published_at": "2026-08-24T13:36:38+00:00",
       "canonical_url": "/docs/dev/"
     }
   ],
   "aliases": {
-    "stable": "0.2.0",
     "beta": "0.3.0b1"
   },
   "default": "0.2.0",

@@ -16,7 +16,7 @@
         <link rel="prev" href="../examples/">
       
       
-        <link rel="next" href="../backup-restore/">
+        <link rel="next" href="../git-sync/">
       
       
         
@@ -92,7 +92,7 @@
             
             
 <div class="odooctl-version-banner" data-docs-channel="dev">
-  <span><strong>odooctl 0.3.0b1</strong> · dev documentation</span>
+  <span><strong>odooctl 0.3.0</strong> · dev documentation</span>
   
   <span>This is unreleased development documentation and may not match any published package.</span>
   
@@ -561,6 +561,34 @@
 
       </a>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../git-sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git sync (CI/CD)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -1279,6 +1307,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../users-and-access/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Users & access
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../rbac/" class="md-nav__link">
         
   
@@ -1512,7 +1568,7 @@ backup. See <a href="../disaster-recovery/">Disaster recovery</a>.</p>
 <p>If a production deploy fails, <code>odooctl deploy</code> may restart the service as a recovery attempt, but it does not automatically roll back code or data; use <code>odooctl rollback production --mode code</code> or <code>odooctl rollback production --mode full</code> for an explicit rollback.</p>
 <p><code>odooctl deploy staging --branch staging</code> follows the same flow without mandatory production backup.</p>
 <p><code>odooctl restore staging --backup latest</code> restores the selected backup, verifies checksums, runs the health check, and prints the restored backup id.</p>
-<p>For CI/CD, <code>odooctl github-actions</code> generates a starter GitHub Actions workflow that exposes staging/production deploys as a manual dispatch job.</p>
+<p>For CI/CD, the primary model is pull-based: <code>odooctl sync &lt;env&gt;</code> on a systemd timer deploys automatically when the environment's branch has new commits and <code>auto_deploy: true</code> — see <a href="../git-sync/">Git sync (CI/CD)</a>. As a secondary, push-based option, <code>odooctl github-actions</code> generates a starter GitHub Actions workflow that exposes staging/production deploys as a manual dispatch job (requires a self-hosted runner).</p>
 <p>See <code>docs/operations/deploy-staging-production.md</code> for the operator workflow and branch/environment rules.</p>
 
 
