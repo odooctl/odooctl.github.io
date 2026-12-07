@@ -5,7 +5,7 @@
       "channel": "stable",
       "ref": "v0.2.0",
       "commit": "1b482535f060054d98efc258ce4cc61384a465e4",
-      "published_at": "2026-08-24T13:44:40+00:00",
+      "published_at": "2026-12-07T07:30:23+00:00",
       "canonical_url": "/docs/0.2.0/"
     },
     {
@@ -13,7 +13,7 @@
       "channel": "beta",
       "ref": "v0.3.0b1",
       "commit": "ea14df128ad4377f52ded427156e0b7383408f5e",
-      "published_at": "2026-08-24T13:44:40+00:00",
+      "published_at": "2026-12-07T07:30:23+00:00",
       "canonical_url": "/docs/0.3.0b1/"
     },
     {
@@ -21,15 +21,15 @@
       "channel": "stable",
       "ref": "v0.3.0",
       "commit": "ed65b3736e14797e8877cdb9ba6104eae6456a71",
-      "published_at": "2026-08-24T13:44:40+00:00",
+      "published_at": "2026-12-07T07:30:23+00:00",
       "canonical_url": "/docs/0.3.0/"
     },
     {
       "version": "0.3.0",
       "channel": "dev",
       "ref": "master",
-      "commit": "ed65b3736e14797e8877cdb9ba6104eae6456a71",
-      "published_at": "2026-08-24T13:44:40+00:00",
+      "commit": "b062c9d8513054e5586f929158e14e332d6ad187",
+      "published_at": "2026-12-07T07:30:23+00:00",
       "canonical_url": "/docs/dev/"
     }
   ],

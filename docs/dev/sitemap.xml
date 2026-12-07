@@ -2,174 +2,174 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
          <loc>https://odooctl.github.io/docs/dev/</loc>
-         <lastmod>2026-08-24</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://odooctl.github.io/docs/dev/CODE_OF_CONDUCT/</loc>
-         <lastmod>2026-08-24</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://odooctl.github.io/docs/dev/CONTRIBUTING/</loc>
-         <lastmod>2026-08-24</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://odooctl.github.io/docs/dev/LICENSING/</loc>
-         <lastmod>2026-08-24</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://odooctl.github.io/docs/dev/SECURITY/</loc>
-         <lastmod>2026-08-24</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://odooctl.github.io/docs/dev/SUPPORT/</loc>
-         <lastmod>2026-08-24</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://odooctl.github.io/docs/dev/api/</loc>
-         <lastmod>2026-08-24</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://odooctl.github.io/docs/dev/backup-restore/</loc>
-         <lastmod>2026-08-24</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://odooctl.github.io/docs/dev/catalog/</loc>
-         <lastmod>2026-08-24</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://odooctl.github.io/docs/dev/configuration/</loc>
-         <lastmod>2026-08-24</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://odooctl.github.io/docs/dev/deployment/</loc>
-         <lastmod>2026-08-24</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://odooctl.github.io/docs/dev/disaster-recovery/</loc>
-         <lastmod>2026-08-24</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://odooctl.github.io/docs/dev/doctor/</loc>
-         <lastmod>2026-08-24</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://odooctl.github.io/docs/dev/documentation-versions/</loc>
-         <lastmod>2026-08-24</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://odooctl.github.io/docs/dev/domains-ssl/</loc>
-         <lastmod>2026-08-24</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://odooctl.github.io/docs/dev/environments/</loc>
-         <lastmod>2026-08-24</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://odooctl.github.io/docs/dev/examples/</loc>
-         <lastmod>2026-08-24</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://odooctl.github.io/docs/dev/execution-modes/</loc>
-         <lastmod>2026-08-24</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://odooctl.github.io/docs/dev/filestore-storage/</loc>
-         <lastmod>2026-08-24</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://odooctl.github.io/docs/dev/getting-started/</loc>
-         <lastmod>2026-08-24</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://odooctl.github.io/docs/dev/git-sync/</loc>
-         <lastmod>2026-08-24</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://odooctl.github.io/docs/dev/gitops/</loc>
-         <lastmod>2026-08-24</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://odooctl.github.io/docs/dev/installation/</loc>
-         <lastmod>2026-08-24</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://odooctl.github.io/docs/dev/kubernetes/</loc>
-         <lastmod>2026-08-24</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://odooctl.github.io/docs/dev/local-simulation/</loc>
-         <lastmod>2026-08-24</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://odooctl.github.io/docs/dev/migration/</loc>
-         <lastmod>2026-08-24</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://odooctl.github.io/docs/dev/odoo-versions/</loc>
-         <lastmod>2026-08-24</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://odooctl.github.io/docs/dev/pitr/</loc>
-         <lastmod>2026-08-24</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://odooctl.github.io/docs/dev/progressive-deployment/</loc>
-         <lastmod>2026-08-24</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://odooctl.github.io/docs/dev/rbac/</loc>
-         <lastmod>2026-08-24</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://odooctl.github.io/docs/dev/rollback/</loc>
-         <lastmod>2026-08-24</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://odooctl.github.io/docs/dev/runner-architecture/</loc>
-         <lastmod>2026-08-24</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://odooctl.github.io/docs/dev/security-policy/</loc>
-         <lastmod>2026-08-24</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://odooctl.github.io/docs/dev/security/</loc>
-         <lastmod>2026-08-24</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://odooctl.github.io/docs/dev/staging-clone/</loc>
-         <lastmod>2026-08-24</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://odooctl.github.io/docs/dev/users-and-access/</loc>
-         <lastmod>2026-08-24</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://odooctl.github.io/docs/dev/web-ui/</loc>
-         <lastmod>2026-08-24</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://odooctl.github.io/docs/dev/operations/deploy-staging-production/</loc>
-         <lastmod>2026-08-24</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://odooctl.github.io/docs/dev/operations/integration-status/</loc>
-         <lastmod>2026-08-24</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://odooctl.github.io/docs/dev/operations/integration-testing/</loc>
-         <lastmod>2026-08-24</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://odooctl.github.io/docs/dev/plans/001-reddit-enhancements/</loc>
-         <lastmod>2026-08-24</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://odooctl.github.io/docs/dev/plans/002-documentation-versioning-audit-2026-08-08/</loc>
-         <lastmod>2026-08-24</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://odooctl.github.io/docs/dev/plans/003-pr-29-readiness/</loc>
-         <lastmod>2026-08-24</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
 </urlset>
